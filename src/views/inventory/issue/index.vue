@@ -33,30 +33,58 @@
     </a-card>
 
     <!-- 新增领料单弹窗 -->
-    <a-modal v-model:open="showModal" title="新增领料单" @ok="onSubmit" :confirm-loading="submitting" width="800" :body-style="{ maxHeight: '70vh', overflow: 'auto' }">
+    <a-modal v-model:open="showModal" :title="'新增领料单 - ' + issueModeMap[formData.issueMode]" @ok="onSubmit" :confirm-loading="submitting" width="800" :body-style="{ maxHeight: '70vh', overflow: 'auto' }">
       <a-form layout="vertical">
         <a-row :gutter="16">
-          <a-col :span="12">
+          <a-col :span="8">
             <a-form-item label="领料单号"><a-input v-model:value="formData.docNo" disabled /></a-form-item>
           </a-col>
-          <a-col :span="12">
+          <a-col :span="8">
+            <a-form-item label="发料模式">
+              <a-select v-model:value="formData.issueMode" :options="issueModeOptions" @change="onModeChange" />
+            </a-form-item>
+          </a-col>
+          <a-col :span="8">
             <a-form-item label="领料仓库"><a-select v-model:value="formData.warehouse" :options="warehouseOptions" placeholder="请选择仓库" /></a-form-item>
           </a-col>
         </a-row>
-        <a-form-item label="选择工单" :rules="[{ required: true }]">
-          <a-select v-model:value="formData.orderNo" placeholder="请选择生产工单" :options="orderOptions" @change="onOrderChange" show-search option-filter-prop="label" />
-        </a-form-item>
+
+        <!-- 模式1：单工单按行发料（默认） -->
+        <template v-if="formData.issueMode === 'single'">
+          <a-form-item label="选择工单" :rules="[{ required: true }]">
+            <a-select v-model:value="formData.orderNo" placeholder="请选择生产工单" :options="orderOptions" @change="onOrderChange" show-search option-filter-prop="label" />
+          </a-form-item>
+        </template>
+
+        <!-- 模式2：多工单合并发料 -->
+        <template v-if="formData.issueMode === 'merge'">
+          <a-form-item label="选择工单（可多选，相同物料自动合并）">
+            <a-select v-model:value="formData.selectedOrders" mode="multiple" placeholder="请选择多个工单" :options="orderOptions" @change="onMergeOrderChange" show-search />
+          </a-form-item>
+        </template>
+
+        <!-- 模式3：完工倒冲（无需手动选择工单，报工时自动触发） -->
+        <template v-if="formData.issueMode === 'backflush'">
+          <a-alert type="info" message="完工倒冲模式" description="该模式无需手动创建领料单，在移动端/PC端报工提交时，系统根据BOM自动扣减库存并生成倒冲记录。" show-icon style="margin-bottom:12px" />
+          <a-form-item label="选择工单">
+            <a-select v-model:value="formData.orderNo" placeholder="请选择要倒冲的工单" :options="orderOptions" @change="onOrderChange" show-search />
+          </a-form-item>
+        </template>
+
         <a-form-item label="领料人"><a-input v-model:value="formData.receiver" placeholder="请输入领料人姓名" /></a-form-item>
         <a-form-item label="备注"><a-textarea v-model:value="formData.remark" :rows="2" placeholder="请输入备注信息" /></a-form-item>
 
-        <a-divider>发料清单（根据BOM自动计算）</a-divider>
+        <a-divider>发料清单</a-divider>
         <a-table :data-source="bomItems" :columns="bomColumns" row-key="materialNo" :pagination="false" size="small" bordered>
           <template #bodyCell="{ column, record }">
             <template v-if="column.dataIndex === 'stock'">
               <span :style="{ color: record.stock < record.issueQty ? '#ff4d4f' : '#333' }">{{ record.stock }}</span>
             </template>
-            <template v-if="column.dataIndex === 'issueQty'">
+            <template v-if="column.dataIndex === 'issueQty' && formData.issueMode !== 'backflush'">
               <a-input-number v-model:value="record.issueQty" :min="0" :max="record.needQty" style="width:80px" size="small" />
+            </template>
+            <template v-if="column.dataIndex === 'issueQty' && formData.issueMode === 'backflush'">
+              <span style="font-weight:600;color:#1890ff">{{ record.issueQty }}</span>
             </template>
           </template>
         </a-table>
@@ -76,12 +104,24 @@
           <a-descriptions-item label="领料单号">{{ detailData.docNo }}</a-descriptions-item>
           <a-descriptions-item label="工单号">{{ detailData.orderNo }}</a-descriptions-item>
           <a-descriptions-item label="状态"><a-tag :color="detailData.status === '已领料' ? 'success' : 'warning'">{{ detailData.status }}</a-tag></a-descriptions-item>
+          <a-descriptions-item label="发料模式">{{ issueModeMap[detailData.issueMode] || '按行发料' }}</a-descriptions-item>
           <a-descriptions-item label="领料仓库">{{ detailData.warehouse }}</a-descriptions-item>
           <a-descriptions-item label="领料人">{{ detailData.receiver || '-' }}</a-descriptions-item>
-          <a-descriptions-item label="领料时间">{{ detailData.issueTime || '-' }}</a-descriptions-item>
         </a-descriptions>
+
+        <a-alert v-if="detailData.issueMode === 'backflush'" type="info" message="此单为系统自动生成的完工倒冲单" show-icon style="margin-bottom:12px" :description="`倒冲时间: ${detailData.issueTime || '-'}`" />
+
         <a-divider>物料明细</a-divider>
-        <a-table :data-source="detailItems" :columns="bomColumns" row-key="materialNo" :pagination="false" size="small" bordered />
+        <a-table :data-source="detailItems" :columns="detailColumns" row-key="materialNo" :pagination="false" size="small" bordered>
+          <template #bodyCell="{ column, record }">
+            <template v-if="column.dataIndex === 'consumeQty'">
+              <span style="font-weight:600;color:#1890ff">{{ record.consumeQty }}</span>
+            </template>
+          </template>
+        </a-table>
+        <div v-if="detailData.issueMode === 'backflush' && detailItems.length === 0" style="text-align:center;padding:24px;color:#999">
+          该倒冲单暂无可展示的物料明细
+        </div>
       </template>
     </a-modal>
   </div>
@@ -110,9 +150,15 @@ const { tableData, loading, pagination, onSearch, onRefresh, onPageChange } = us
 
 const showModal = ref(false)
 const submitting = ref(false)
-const formData = reactive({ orderNo: '', docNo: '', warehouse: '线边仓', receiver: '', remark: '' })
+const formData = reactive({ orderNo: '', docNo: '', warehouse: '线边仓', receiver: '', remark: '', issueMode: 'single', selectedOrders: [] })
 const bomItems = ref([])
 const orderOptions = ref([])
+const issueModeOptions = [
+  { label: '① 按行发料（单工单）', value: 'single' },
+  { label: '② 合并发料（多工单）', value: 'merge' },
+  { label: '③ 完工倒冲（自动扣库）', value: 'backflush' },
+]
+const issueModeMap = { single: '按行发料', merge: '合并发料', backflush: '完工倒冲' }
 
 const detailVisible = ref(false)
 const detailData = ref(null)
@@ -142,7 +188,7 @@ const columns = [
   { title: '操作', dataIndex: 'action', width: 120, fixed: 'right' },
 ]
 
-const bomColumns = [
+const detailColumns = [
   { title: '物料编码', dataIndex: 'materialNo', width: 140 },
   { title: '物料名称', dataIndex: 'materialName', width: 180 },
   { title: '需用量', dataIndex: 'needQty', width: 80 },
@@ -155,8 +201,16 @@ function onAdd() {
   formData.docNo = 'ISS' + Date.now().toString().slice(-8)
   formData.receiver = ''
   formData.remark = ''
+  formData.issueMode = 'single'
+  formData.selectedOrders = []
   bomItems.value = []
   showModal.value = true
+}
+
+function onModeChange() {
+  bomItems.value = []
+  formData.orderNo = ''
+  formData.selectedOrders = []
 }
 
 function onOrderChange(orderNo) {
@@ -177,6 +231,31 @@ function onOrderChange(orderNo) {
       })
     })
     bomItems.value = items
+  })
+}
+
+function onMergeOrderChange(selectedNos) {
+  if (!selectedNos || selectedNos.length === 0) { bomItems.value = []; return }
+  const orders = selectedNos.map(no => orderOptions.value.find(o => o.value === no)?._raw).filter(Boolean)
+  getBomList().then(res => {
+    const allBoms = res.records || []
+    const mergeMap = {}
+    orders.forEach(order => {
+      const boms = allBoms.filter(b => b.productNo === order.materialNo && b.items)
+      boms.forEach(bom => {
+        ;(bom.items || []).forEach(item => {
+          const key = item.materialNo
+          if (!mergeMap[key]) {
+            mergeMap[key] = { materialNo: key, materialName: item.materialName, needQty: 0, stock: 0, issueQty: 0 }
+          }
+          mergeMap[key].needQty += item.qty * (order.qty || 1)
+          mergeMap[key].issueQty += item.qty * (order.qty || 1)
+        })
+      })
+    })
+    // 模拟库存
+    Object.values(mergeMap).forEach(item => { item.stock = Math.floor(Math.random() * 500) + 100 })
+    bomItems.value = Object.values(mergeMap)
   })
 }
 
@@ -202,12 +281,22 @@ async function onSubmit() {
 
 function onViewDetail(record) {
   detailData.value = record
-  detailItems.value = [
-    { materialNo: '330000025', materialName: '外壳筒身', needQty: 50, stock: 320, issueQty: 50 },
-    { materialNo: '330000026', materialName: '内胆组件', needQty: 50, stock: 180, issueQty: 50 },
-    { materialNo: '440000010', materialName: '压缩机', needQty: 50, stock: 85, issueQty: 50 },
-    { materialNo: '550000003', materialName: '控制器主板', needQty: 50, stock: 60, issueQty: 50 },
-  ]
+  if (record.items && record.items.length > 0) {
+    detailItems.value = record.items.map(i => ({
+      materialNo: i.materialNo,
+      materialName: i.materialName,
+      needQty: i.consumeQty || i.needQty || 0,
+      stock: i.stock || 0,
+      issueQty: i.consumeQty || i.issueQty || 0,
+      consumeQty: i.consumeQty || 0,
+    }))
+  } else {
+    // 手工创建的领料单无items明细，使用默认数据
+    detailItems.value = [
+      { materialNo: '330000025', materialName: '外壳筒身', needQty: 50, stock: 320, issueQty: 50 },
+      { materialNo: '302202135', materialName: '内胆组件', needQty: 50, stock: 180, issueQty: 50 },
+    ]
+  }
   detailVisible.value = true
 }
 

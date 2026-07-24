@@ -276,13 +276,14 @@ export function getDailyReportList(params) {
   return ok(list)
 }
 
-/* ========== 工单报工（含库存入库）========== */
+/* ========== 工单报工（含库存入库 + 完工倒冲）========== */
 export function reportWorkOrderComplete(data) {
   const wo = [...d.mockPreProcessWorkOrderList, ...d.mockAssemblyWorkOrderList].find(o => o.orderNo === data.orderNo)
   if (wo) {
     wo.completedQty = Math.min((wo.completedQty || 0) + (data.qty || 1), wo.qty)
     if (wo.completedQty >= wo.qty) wo.status = '已完工'
   }
+  // 完工入库
   const invItem = d.mockInventoryList.find(i => i.materialNo === data.materialNo)
   const balance = invItem ? invItem.stock + (data.qty || 1) : (data.qty || 1)
   d.mockInventoryLogList.unshift({
@@ -295,7 +296,46 @@ export function reportWorkOrderComplete(data) {
   else {
     d.mockInventoryList.push({ id: Date.now(), materialNo: data.materialNo, materialName: data.materialName, category: '半成品', spec: '', warehouse: data.workshop === '总装车间' ? '成品仓' : '半成品仓', location: 'L99999', batchNo: data.batchNo || data.orderNo, stock: data.qty || 1, safeStock: 0, unit: '件' })
   }
+  // ===== 完工倒冲：根据BOM自动扣减子件库存 =====
+  backflushMaterial(wo || data, data.qty || 1, data.batchNo || '')
   return done()
+}
+
+/** 完工倒冲：查BOM → 扣库存 → 写日志 → 创建倒冲领料单 */
+function backflushMaterial(order, completedQty, batchNo) {
+  if (!order?.materialNo) return
+  const boms = d.mockBomList.filter(b => b.productNo === order.materialNo && b.items && b.status === '启用')
+  const backflushItems = []
+  boms.forEach(bom => {
+    ;(bom.items || []).forEach(item => {
+      const consumeQty = item.qty * completedQty
+      const invItem = d.mockInventoryList.find(i => i.materialNo === item.materialNo)
+      const oldStock = invItem ? invItem.stock : 0
+      const newStock = Math.max(0, oldStock - consumeQty)
+      if (invItem) invItem.stock = newStock
+      // 库存日志
+      d.mockInventoryLogList.unshift({
+        id: Date.now() + Math.random(), createTime: now(), docNo: `BF${String(Date.now()).slice(-8)}`,
+        bizType: '完工倒冲', materialNo: item.materialNo, materialName: item.materialName,
+        warehouse: '线边仓', qty: -consumeQty, balance: newStock,
+        orderNo: order.orderNo || '', operator: '系统自动',
+      })
+      backflushItems.push({ materialNo: item.materialNo, materialName: item.materialName, consumeQty })
+    })
+  })
+  // 生成倒冲领料单
+  if (backflushItems.length > 0) {
+    const totalQty = backflushItems.reduce((s, i) => s + i.consumeQty, 0)
+    const names = backflushItems.map(i => i.materialName).join('、')
+    d.mockIssueOrderList.unshift({
+      id: Date.now() + Math.random(), docNo: `BF${String(Date.now()).slice(-8)}`,
+      orderNo: order.orderNo || '', materialName: names,
+      warehouse: '线边仓', qty: totalQty, issueTime: now(),
+      receiver: '系统自动', status: '已领料', remark: '完工倒冲',
+      issueMode: 'backflush',
+      items: backflushItems,
+    })
+  }
 }
 
 /* ========== 批次报工记录 ========== */

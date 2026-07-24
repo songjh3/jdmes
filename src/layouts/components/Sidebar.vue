@@ -109,7 +109,7 @@
         <a-menu-item key="/inventory/log">库存日志</a-menu-item>
         <a-menu-item key="/inventory/location">库位管理</a-menu-item>
         <a-menu-item key="/inventory/purchase">采购入库单</a-menu-item>
-        <a-menu-item key="/inventory/issue">生产领料</a-menu-item>
+        <a-menu-item key="/inventory/issue">生产发料</a-menu-item>
         <a-menu-item key="/inventory/receipt">完工入库</a-menu-item>
         <a-menu-item key="/inventory/check">库存盘点</a-menu-item>
         <a-menu-item key="/inventory/transfer">库存调拨</a-menu-item>

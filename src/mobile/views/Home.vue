@@ -80,6 +80,12 @@
         </div>
         <span>模具保养</span>
       </div>
+      <div class="grid-item" @click="$router.push('/mobile/material-issue')">
+        <div class="grid-icon" style="background:linear-gradient(135deg,#722ed1,#531dab)">
+          <inbox-outlined />
+        </div>
+        <span>生产发料</span>
+      </div>
     </div>
   </div>
 </template>
@@ -89,7 +95,7 @@ import { ref, computed, onMounted } from 'vue'
 import {
   FormOutlined, ScanOutlined,
   CheckCircleOutlined, AlertOutlined, SearchOutlined,
-  ToolOutlined, EyeOutlined, SkinOutlined,
+  ToolOutlined, EyeOutlined, SkinOutlined, InboxOutlined,
 } from '@ant-design/icons-vue'
 import SwapOutlined from '@ant-design/icons-vue/es/icons/SwapOutlined'
 import { getPreProcessWorkOrderList, getAssemblyWorkOrderList } from '@/api/modules/production'

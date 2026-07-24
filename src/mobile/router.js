@@ -24,6 +24,7 @@ const mobileRoutes = [
       { path: 'mold-maintenance', name: 'MobileMoldMaintenance', component: () => import('./views/MoldMaintenance.vue'), meta: { title: '模具保养', back: true } },
       { path: 'andon-call', name: 'MobileAndonCall', component: () => import('./views/AndonCall.vue'), meta: { title: '安灯呼叫', back: true } },
       { path: 'traceability', name: 'MobileTraceability', component: () => import('./views/Traceability.vue'), meta: { title: '产品追溯', back: true } },
+      { path: 'material-issue', name: 'MobileMaterialIssue', component: () => import('./views/MaterialIssue.vue'), meta: { title: '生产发料', back: true } },
     ],
   },
 ]
