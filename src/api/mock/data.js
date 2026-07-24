@@ -482,11 +482,11 @@ export const mockInventoryList = [
 /* ---- 库存日志 ---- */
 export const mockInventoryLogList = [
   { id: 1, createTime: '2026-07-23 08:00:00', docNo: 'IN20260723001', bizType: '完工入库', materialNo: '330000168', materialName: '内框左盖组件', warehouse: '半成品仓', qty: 176, balance: 500, orderNo: 'WO2025110001', operator: '张三' },
-  { id: 2, createTime: '2026-07-23 08:15:00', docNo: 'OUT20260723001', bizType: '工单领用', materialNo: '330000025', materialName: '外壳筒身', warehouse: '半成品仓', qty: -50, balance: 120, orderNo: 'ASWO202606001', operator: '李四' },
+  { id: 2, createTime: '2026-07-23 08:15:00', docNo: 'OUT20260723001', bizType: '完工倒冲', materialNo: '330000025', materialName: '外壳筒身', warehouse: '半成品仓', qty: -50, balance: 120, orderNo: 'ASWO202606001', operator: '李四' },
   { id: 3, createTime: '2026-07-23 09:00:00', docNo: 'IN20260723002', bizType: '完工入库', materialNo: '0032001005000005', materialName: '热泵热水机', warehouse: '成品仓', qty: 25, balance: 25, orderNo: 'ASWO202606001', operator: '王五' },
-  { id: 4, createTime: '2026-07-23 09:30:00', docNo: 'OUT20260723002', bizType: '工单领用', materialNo: '302202135', materialName: '内胆组件', warehouse: '半成品仓', qty: -30, balance: 80, orderNo: 'ASWO202606003', operator: '李四' },
+  { id: 4, createTime: '2026-07-23 09:30:00', docNo: 'OUT20260723002', bizType: '完工倒冲', materialNo: '302202135', materialName: '内胆组件', warehouse: '半成品仓', qty: -30, balance: 80, orderNo: 'ASWO202606003', operator: '李四' },
   { id: 5, createTime: '2026-07-23 10:00:00', docNo: 'IN20260723003', bizType: '完工入库', materialNo: '330000168', materialName: '内框左盖组件', warehouse: '半成品仓', qty: 150, balance: 650, orderNo: 'WO2025110006', operator: '张三' },
-  { id: 6, createTime: '2026-07-23 10:30:00', docNo: 'OUT20260723003', bizType: '工单领用', materialNo: '124210028X01', materialName: '控制器主板', warehouse: '原材料仓', qty: -40, balance: 60, orderNo: 'ASWO202606002', operator: '赵六' },
+  { id: 6, createTime: '2026-07-23 10:30:00', docNo: 'OUT20260723003', bizType: '完工倒冲', materialNo: '124210028X01', materialName: '控制器主板', warehouse: '原材料仓', qty: -40, balance: 60, orderNo: 'ASWO202606002', operator: '赵六' },
   { id: 7, createTime: '2026-07-23 11:00:00', docNo: 'IN20260723004', bizType: '完工入库', materialNo: '0032004004000004', materialName: '热泵户式采暖(8KW)', warehouse: '成品仓', qty: 15, balance: 15, orderNo: 'ASWO202606004', operator: '王五' },
   { id: 8, createTime: '2026-07-23 13:00:00', docNo: 'PUR20260723001', bizType: '采购入库', materialNo: '124210028X01', materialName: '控制器主板', warehouse: '原材料仓', qty: 100, balance: 160, orderNo: '', operator: '孙七' },
   { id: 9, createTime: '2026-07-23 14:00:00', docNo: 'ADJ20260723001', bizType: '盘点调整', materialNo: '330000024', materialName: '外壳筒身(60L)', warehouse: '半成品仓', qty: -5, balance: 30, orderNo: '', operator: 'admin' },

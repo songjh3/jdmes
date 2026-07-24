@@ -10,7 +10,7 @@
       <AppTable :data-source="tableData" :columns="columns" :loading="loading" :pagination="pagination" @change="onPageChange">
         <template #bodyCell="{ column, record }">
           <template v-if="column.dataIndex === 'qty'"><span :style="{color: record.qty > 0 ? '#52c41a' : '#ff4d4f', fontWeight: 600}">{{ record.qty > 0 ? `+${record.qty}` : record.qty }}</span></template>
-          <template v-if="column.dataIndex === 'bizType'"><a-tag :color="record.bizType === '完工入库' ? 'success' : record.bizType === '工单领用' ? 'blue' : record.bizType === '销售出库' ? 'orange' : 'default'">{{ record.bizType }}</a-tag></template>
+          <template v-if="column.dataIndex === 'bizType'"><a-tag :color="record.bizType === '完工入库' ? 'success' : record.bizType === '完工倒冲' ? 'blue' : record.bizType === '销售出库' ? 'orange' : 'default'">{{ record.bizType }}</a-tag></template>
         </template>
       </AppTable>
     </a-card>
@@ -25,7 +25,7 @@ import { getInventoryLogList } from '@/api/modules/basic-data'
 const query = reactive({ materialNo: '', bizType: '', warehouse: '' })
 const bizTypeOptions = [
   { label: '全部', value: '' }, { label: '完工入库', value: '完工入库' },
-  { label: '工单领用', value: '工单领用' }, { label: '采购入库', value: '采购入库' },
+  { label: '完工倒冲', value: '完工倒冲' }, { label: '采购入库', value: '采购入库' },
   { label: '销售出库', value: '销售出库' }, { label: '盘点调整', value: '盘点调整' },
   { label: '返工领用', value: '返工领用' }, { label: '报废出库', value: '报废出库' },
 ]

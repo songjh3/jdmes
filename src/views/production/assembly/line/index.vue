@@ -9,7 +9,7 @@
     </SearchPanel>
 
     <a-card class="table-card" :bordered="false">
-      <AppTable :data-source="tableData" :columns="columns" :loading="loading" :pagination="pagination" @change="onPageChange">
+      <AppTable :data-source="filteredTableData" :columns="columns" :loading="loading" :pagination="pagination" @change="onPageChange">
         <template #bodyCell="{ column, record }">
           <template v-if="column.dataIndex === 'status'">
             <StatusTag :status="record.status" />
@@ -44,7 +44,7 @@
 </template>
 
 <script setup >
-import { ref, reactive } from 'vue'
+import { ref, reactive, computed } from 'vue'
 import { message } from 'ant-design-vue'
 import SearchPanel from '@/components/SearchPanel.vue'
 import AppTable from '@/components/AppTable.vue'
@@ -52,14 +52,14 @@ import StatusTag from '@/components/StatusTag.vue'
 import FormModal from '@/components/FormModal.vue'
 import { useTableData } from '@/composables/useTableData'
 import { useFormModal } from '@/composables/useFormModal'
-import { getAssemblyLineList, getAssemblyWorkshopList, createAssemblyLine, updateAssemblyLine, deleteAssemblyLine } from '@/api/modules/production'
+import { getAssemblyLineList, getAssemblyWorkshopList, getAssemblyWorkstationList, createAssemblyLine, updateAssemblyLine, deleteAssemblyLine } from '@/api/modules/production'
 import { STATUS_OPTIONS } from '@/utils/constants'
 
 const query = reactive({ name: '', status: '' })
 const statusOptions = STATUS_OPTIONS
 const workshopOptions = ref([])
 
-const { tableData, loading, pagination, onSearch, onRefresh, onPageChange } = useTableData(getAssemblyLineList)
+const { tableData, loading, pagination, onSearch: _onSearch, onRefresh: _onRefresh, onPageChange } = useTableData(getAssemblyLineList)
 const { visible: showModal, submitting, formData, open, close, handleSubmit } = useFormModal({
   onSubmit: async (data) => {
     if (editId.value) await updateAssemblyLine(editId.value, data)
@@ -68,6 +68,35 @@ const { visible: showModal, submitting, formData, open, close, handleSubmit } = 
   },
 })
 const editId = ref(null)
+const workstationLines = ref(new Set())
+
+// 获取有工位的产线名单
+async function loadWorkstationLines() {
+  try {
+    const res = await getAssemblyWorkstationList()
+    const list = res.records || res.data || res || []
+    workstationLines.value = new Set(list.map(w => w.line))
+  } catch {
+    workstationLines.value = new Set()
+  }
+}
+
+// 重写 onRefresh：获取后过滤掉无工位的产线
+async function onRefresh() {
+  await loadWorkstationLines()
+  _onRefresh()
+}
+
+// 重写 onSearch：获取后过滤掉无工位的产线
+async function onSearch(params) {
+  await loadWorkstationLines()
+  _onSearch(params)
+}
+
+// 数据源：过滤掉没有工位的产线
+const filteredTableData = computed(() => {
+  return tableData.value.filter(r => workstationLines.value.has(r.name))
+})
 
 const columns = [
   { title: '产线编号', dataIndex: 'code', width: 120 },

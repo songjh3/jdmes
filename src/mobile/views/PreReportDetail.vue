@@ -70,9 +70,6 @@
             <a-select-option value="printer-03">打印机03 - 仓库</a-select-option>
           </a-select>
         </a-form-item>
-        <a-form-item label="操作人">
-          <a-input v-model:value="operator" size="large" placeholder="请输入工号" />
-        </a-form-item>
       </a-form>
     </a-modal>
 
@@ -106,7 +103,6 @@ const newBatchIds = ref(new Set())
 const showReportModal = ref(false)
 const reportQty = ref(1)
 const selectedPrinter = ref('')
-const operator = ref('')
 const submitting = ref(false)
 const successVisible = ref(false)
 const lastBatchNo = ref('')
@@ -135,7 +131,6 @@ async function loadBatchList() {
 async function onSubmit() {
   if (!reportQty.value || reportQty.value <= 0) { message.warning('请输入报工数量'); return }
   if (reportQty.value > order.value.qty - order.value.completedQty) { message.warning('数量超过剩余'); return }
-  if (!operator.value) { message.warning('请输入操作人'); return }
   submitting.value = true
   try {
     const bn = nextBatchNo.value
@@ -156,7 +151,6 @@ async function onSubmit() {
       materialName: order.value.materialName,
       qty: reportQty.value,
       printer: selectedPrinter.value || '',
-      operator: operator.value,
       workshop: order.value.workshop,
       section: order.value.section,
       team: order.value.team,

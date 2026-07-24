@@ -20,7 +20,7 @@ function deductBomOnStart(order) {
     // 写入库存日志
     d.mockInventoryLogList.unshift({
       id: Date.now() + Math.random(), createTime: now(), docNo: `OUT${String(Date.now()).slice(-8)}`,
-      bizType: '工单领用', materialNo: bom.materialNo, materialName: bom.materialName,
+      bizType: '完工倒冲', materialNo: bom.materialNo, materialName: bom.materialName,
       warehouse: '原材料仓', qty: -needQty, balance: invItem ? invItem.stock : -needQty,
       orderNo: order.orderNo, operator: '系统',
     })

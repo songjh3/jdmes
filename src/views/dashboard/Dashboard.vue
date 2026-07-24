@@ -35,6 +35,72 @@
       </div>
     </div>
 
+    <!-- 移动端快捷入口 -->
+    <div class="mobile-entry-section">
+      <div class="mobile-entry-header">
+        <span><scan-outlined /> 移动端工位</span>
+        <a href="#/mobile" target="_blank" class="mobile-entry-btn">
+          进入移动工位 <right-outlined />
+        </a>
+      </div>
+      <div class="mobile-entry-grid">
+        <div class="mobile-entry-item" @click="openMobile('/mobile/pre-report')">
+          <div class="me-icon" style="background:linear-gradient(135deg,#1890ff,#096dd9)">
+            <form-outlined />
+          </div>
+          <div class="me-info">
+            <div class="me-name">前工序报工</div>
+            <div class="me-desc">扫码报工，实时录入产量</div>
+          </div>
+        </div>
+        <div class="mobile-entry-item" @click="openMobile('/mobile/asm-station')">
+          <div class="me-icon" style="background:linear-gradient(135deg,#52c41a,#389e0d)">
+            <scan-outlined />
+          </div>
+          <div class="me-info">
+            <div class="me-name">总装过站</div>
+            <div class="me-desc">扫码过站，记录生产流转</div>
+          </div>
+        </div>
+        <div class="mobile-entry-item" @click="openMobile('/mobile/quality-check')">
+          <div class="me-icon" style="background:linear-gradient(135deg,#13c2c2,#006d75)">
+            <check-circle-outlined />
+          </div>
+          <div class="me-info">
+            <div class="me-name">质检报检</div>
+            <div class="me-desc">现场检验，结果实时上报</div>
+          </div>
+        </div>
+        <div class="mobile-entry-item" @click="openMobile('/mobile/andon-call')">
+          <div class="me-icon" style="background:linear-gradient(135deg,#ff4d4f,#cf1322)">
+            <alert-outlined />
+          </div>
+          <div class="me-info">
+            <div class="me-name">安灯呼叫</div>
+            <div class="me-desc">异常呼叫，快速响应处理</div>
+          </div>
+        </div>
+        <div class="mobile-entry-item" @click="openMobile('/mobile/equipment-check')">
+          <div class="me-icon" style="background:linear-gradient(135deg,#2f54eb,#1d39c4)">
+            <tool-outlined />
+          </div>
+          <div class="me-info">
+            <div class="me-name">设备点检</div>
+            <div class="me-desc">逐项点检，设备状态掌控</div>
+          </div>
+        </div>
+        <div class="mobile-entry-item" @click="openMobile('/mobile/traceability')">
+          <div class="me-icon" style="background:linear-gradient(135deg,#eb2f96,#9254de)">
+            <search-outlined />
+          </div>
+          <div class="me-info">
+            <div class="me-name">产品追溯</div>
+            <div class="me-desc">扫码追溯，生产全链路查询</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <div class="dashboard-row">
       <div class="chart-panel">
         <div class="panel-header"><h3>产线实时状态</h3></div>
@@ -107,12 +173,24 @@
 
 <script setup>
 import { ref, computed, onMounted } from 'vue'
-import { AppstoreOutlined, ThunderboltOutlined, CheckCircleOutlined, AlertOutlined } from '@ant-design/icons-vue'
+import { useRouter } from 'vue-router'
+import {
+  AppstoreOutlined, ThunderboltOutlined, CheckCircleOutlined, AlertOutlined,
+  ScanOutlined, FormOutlined, ToolOutlined, SearchOutlined,
+  RightOutlined,
+} from '@ant-design/icons-vue'
 import StatusTag from '@/components/StatusTag.vue'
 import { getPreProcessWorkOrderList, getAssemblyWorkOrderList } from '@/api/modules/production'
 import { getEquipmentList } from '@/api/modules/equipment'
 import { getAlertList } from '@/api/modules/basic-data'
 import { getIncomingInspectionList, getProcessInspectionList, getOqcInspectionList } from '@/api/modules/quality'
+
+const router = useRouter()
+
+function openMobile(path) {
+  const baseUrl = window.location.origin + window.location.pathname.replace(/\/[^/]*$/, '/')
+  window.open(baseUrl + '#/mobile', '_blank')
+}
 
 const ppOrders = ref([])
 const asmOrders = ref([])
@@ -200,4 +278,68 @@ onMounted(async () => {
   tr:last-child td { border-bottom: none; }
   tr:hover td { background: #fafafa; }
 }
+/* 移动端快捷入口卡片 */
+.mobile-entry-section {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  margin-bottom: 16px;
+  padding: 16px 20px;
+}
+.mobile-entry-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+.mobile-entry-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #1890ff;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  padding: 4px 12px;
+  border: 1px solid #1890ff;
+  border-radius: 4px;
+  transition: all 0.3s;
+  &:hover { background: #1890ff; color: #fff; }
+}
+.mobile-entry-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.mobile-entry-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  &:hover {
+    background: #f0f5ff;
+    transform: translateY(-1px);
+  }
+  &:active { transform: scale(0.98); }
+}
+.me-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  color: #fff;
+  flex-shrink: 0;
+}
+.me-info { min-width: 0; }
+.me-name { font-size: 13px; font-weight: 600; color: #333; }
+.me-desc { font-size: 11px; color: #999; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 </style>

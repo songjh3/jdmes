@@ -10,9 +10,12 @@
     </div>
     <div class="header-right">
       <span class="current-time">{{ currentTime }}</span>
-      <a href="#/mobile/login" target="_blank" class="mobile-link">
-        <mobile-outlined /> 移动工位
-      </a>
+      <a-tooltip placement="bottom" title="在前工序报工、总装过站、质检报检、安灯呼叫等10项移动功能">
+        <a href="#/mobile" target="_blank" class="mobile-link">
+          <mobile-outlined />
+          <span class="mobile-link-text">移动端</span>
+        </a>
+      </a-tooltip>
       <a-dropdown>
         <a class="user-info" @click.prevent>
           <user-outlined />
@@ -187,14 +190,15 @@ onUnmounted(() => {
     display: flex;
     align-items: center;
     gap: 4px;
-    color: #1890ff;
+    color: #595959;
     font-size: 13px;
-    padding: 4px 12px;
-    border: 1px solid #1890ff;
+    padding: 4px 8px;
+    border: none;
     border-radius: 4px;
     text-decoration: none;
     transition: all 0.3s;
-    &:hover { background: #1890ff; color: #fff; }
+    &:hover { background: #f0f0f0; color: #1890ff; }
+    .mobile-link-text { font-weight: 500; }
   }
 }
 </style>
