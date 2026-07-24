@@ -1,0 +1,153 @@
+<template>
+  <div class="page-container">
+    <SearchPanel :search-model="query" @search="onSearch" @reset="onRefresh" @refresh="onRefresh">
+      <a-form-item label="设备编码"><a-input v-model:value="query.equipCode" placeholder="请输入设备编码" allow-clear /></a-form-item>
+      <a-form-item label="设备名称"><a-input v-model:value="query.equipName" placeholder="请输入设备名称" allow-clear /></a-form-item>
+      <a-form-item label="点检状态"><a-select v-model:value="query.status" placeholder="全部" style="width: 120px" :options="checkStatusOptions" allow-clear /></a-form-item>
+      <template #actions>
+        <a-button type="primary" @click="onAdd">新增点检</a-button>
+        <a-button>导出</a-button>
+      </template>
+    </SearchPanel>
+
+    <a-card class="table-card" :bordered="false">
+      <AppTable :data-source="tableData" :columns="columns" :loading="loading" :pagination="pagination" @change="onPageChange">
+        <template #bodyCell="{ column, record }">
+          <template v-if="column.dataIndex === 'result'">
+            <a-tag :color="record.result === '正常' ? 'success' : 'error'">{{ record.result }}</a-tag>
+          </template>
+          <template v-if="column.dataIndex === 'status'"><StatusTag :status="record.status" /></template>
+          <template v-if="column.dataIndex === 'action'">
+            <a-button type="link" size="small" @click="onView(record)">查看</a-button>
+          </template>
+        </template>
+      </AppTable>
+    </a-card>
+
+    <!-- 新增点检弹窗 -->
+    <a-modal v-model:open="showAdd" title="新增设备点检" @ok="onAddSubmit" :confirm-loading="submitting" width="600" :body-style="{ maxHeight: '70vh', overflow: 'auto' }">
+      <a-form layout="vertical">
+        <a-form-item label="选择设备" :rules="[{ required: true }]">
+          <a-select v-model:value="formData.equipCode" :options="equipOptions" placeholder="请选择设备" @change="onEquipChange" show-search />
+        </a-form-item>
+        <div v-if="currentEquipInfo" class="equip-info-bar">
+          <span>{{ currentEquipInfo.name }}</span>
+          <a-tag color="blue" size="small">{{ currentEquipInfo.type }}</a-tag>
+          <a-tag size="small">{{ currentEquipInfo.workshop }}</a-tag>
+        </div>
+        <a-divider v-if="checkItems.length > 0">点检项目（逐项PASS/NG）</a-divider>
+        <div v-for="(item, idx) in checkItems" :key="idx" class="check-item-row">
+          <div class="check-item-header">
+            <span class="check-item-name">{{ idx + 1 }}. {{ item.name }}</span>
+            <span class="check-item-standard">{{ item.standard }}</span>
+          </div>
+          <a-radio-group v-model:value="item.result" size="large">
+            <a-radio-button value="正常" style="color:#52c41a">PASS</a-radio-button>
+            <a-radio-button value="异常" style="color:#ff4d4f">NG</a-radio-button>
+          </a-radio-group>
+          <a-input v-if="item.result === '异常'" v-model:value="item.remark" placeholder="NG原因" size="small" style="margin-top:6px" />
+        </div>
+        <a-empty v-if="!formData.equipCode" description="请先选择设备" style="margin:20px 0" />
+      </a-form>
+    </a-modal>
+  </div>
+</template>
+
+<script setup>
+import { ref, reactive, onMounted } from 'vue'
+import { message } from 'ant-design-vue'
+import SearchPanel from '@/components/SearchPanel.vue'
+import AppTable from '@/components/AppTable.vue'
+import StatusTag from '@/components/StatusTag.vue'
+import { useTableData } from '@/composables/useTableData'
+import { getEquipmentCheckList, createEquipmentCheck, getEquipmentList } from '@/api/modules/equipment'
+import { getEquipmentCheckConfigList } from '@/api/modules/basic-data'
+import { CHECK_STATUS_OPTIONS } from '@/utils/constants'
+
+const query = reactive({ equipCode: '', equipName: '', status: '' })
+const checkStatusOptions = CHECK_STATUS_OPTIONS
+const equipOptions = ref([])
+const currentEquipInfo = ref(null)
+const checkItems = ref([])
+const showAdd = ref(false)
+const submitting = ref(false)
+const formData = reactive({ equipCode: '' })
+
+const { tableData, loading, pagination, onSearch, onRefresh, onPageChange } = useTableData(getEquipmentCheckList)
+
+const columns = [
+  { title: '点检单号', dataIndex: 'checkNo', width: 150 },
+  { title: '设备编码', dataIndex: 'equipCode', width: 110 },
+  { title: '设备名称', dataIndex: 'equipName', width: 130 },
+  { title: '点检项目', dataIndex: 'project', width: 120 },
+  { title: '点检标准', dataIndex: 'standard', width: 150 },
+  { title: '点检结果', dataIndex: 'result', width: 90 },
+  { title: '点检人', dataIndex: 'checker', width: 90 },
+  { title: '点检时间', dataIndex: 'checkTime', width: 170 },
+  { title: '状态', dataIndex: 'status', width: 80 },
+  { title: '备注', dataIndex: 'remark', ellipsis: true },
+  { title: '操作', dataIndex: 'action', width: 80, fixed: 'right' },
+]
+
+async function onEquipChange(code) {
+  currentEquipInfo.value = equipOptions.value.find(e => e.value === code) ? { code, name: equipOptions.value.find(e => e.value === code)?.label } : null
+  checkItems.value = []
+  if (!code) return
+  const res = await getEquipmentCheckConfigList({ page: 1, pageSize: 999 })
+  const config = (res.records || []).find(c => c.equipCode === code)
+  if (config) {
+    checkItems.value = config.checkStandard.split(',').map(name => ({ name: name.trim(), result: '', remark: '' }))
+  } else {
+    checkItems.value = [{ name: '日常点检', result: '', remark: '' }]
+  }
+}
+
+function onAdd() {
+  formData.equipCode = ''
+  currentEquipInfo.value = null
+  checkItems.value = []
+  showAdd.value = true
+}
+
+async function onAddSubmit() {
+  if (!formData.equipCode) { message.warning('请选择设备'); return }
+  if (checkItems.value.some(i => !i.result)) { message.warning('请完成所有点检项目'); return }
+  submitting.value = true
+  try {
+    const ngItems = checkItems.value.filter(i => i.result === '异常')
+    await createEquipmentCheck({
+      checkNo: `DEC${String(Date.now()).slice(-8)}`,
+      equipCode: formData.equipCode,
+      equipName: currentEquipInfo.value?.name || '',
+      project: '日常点检',
+      standard: checkItems.value.map(i => i.name).join(','),
+      result: ngItems.length > 0 ? '异常' : '正常',
+      checker: '',
+      checkTime: new Date().toISOString().replace('T', ' ').substring(0, 19),
+      status: '已完成',
+      remark: ngItems.map(i => `${i.name}:${i.remark}`).join('; '),
+    })
+    message.success('点检创建成功')
+    showAdd.value = false
+    onRefresh()
+  } catch {} finally { submitting.value = false }
+}
+
+function onView(record) { message.info(`设备:${record.equipName}，点检单:${record.checkNo}，结果:${record.result}`) }
+
+onMounted(async () => {
+  const res = await getEquipmentList({ page: 1, pageSize: 999 })
+  equipOptions.value = (res.records || []).map(r => ({ label: `${r.code} - ${r.name}`, value: r.code }))
+})
+
+onRefresh()
+</script>
+
+<style scoped>
+.equip-info-bar { background: #f6f8fa; padding: 8px 12px; border-radius: 6px; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.check-item-row { padding: 10px 0; border-bottom: 1px solid #f0f0f0; }
+.check-item-row:last-child { border-bottom: none; }
+.check-item-header { margin-bottom: 6px; }
+.check-item-name { font-weight: 600; color: #333; margin-right: 8px; }
+.check-item-standard { font-size: 12px; color: #999; }
+</style>
