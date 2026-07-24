@@ -8,8 +8,11 @@
     <a-card class="table-card" :bordered="false">
       <AppTable :data-source="tableData" :columns="columns" :loading="loading" :pagination="pagination" @change="onPageChange">
         <template #bodyCell="{ column, record }">
-          <template v-if="column.dataIndex === 'action'">
-            <a-button type="link" size="small" @click="onView(record)">查看</a-button>
+          <template v-if="column.dataIndex === 'actionType'">
+            <a-tag :color="record.action === '上机' ? 'blue' : 'orange'">{{ record.action }}</a-tag>
+          </template>
+          <template v-if="column.key === '_action'">
+            <a-button type="link" size="small" @click="onView(record)">详情</a-button>
           </template>
         </template>
       </AppTable>
@@ -51,7 +54,7 @@
     <a-modal v-model:open="showModal" title="上机/下机记录" @ok="onSubmit" :confirm-loading="submitting">
       <a-form layout="vertical">
         <a-form-item label="模具编号"><a-input v-model:value="formData.toolingCode" /></a-form-item>
-        <a-form-item label="操作类型"><a-select v-model:value="formData.action" :options="[{label:'上机',value:'上机'},{label:'下机',value:'下机'}]" /></a-form-item>
+        <a-form-item label="上下机"><a-select v-model:value="formData.action" :options="[{label:'上机',value:'上机'},{label:'下机',value:'下机'}]" /></a-form-item>
         <a-form-item label="产线/设备"><a-input v-model:value="formData.line" /></a-form-item>
         <a-form-item label="操作人"><a-input v-model:value="formData.operator" /></a-form-item>
       </a-form>
@@ -73,9 +76,9 @@ const detailData = ref(null)
 const columns = [
   { title: '模具编号', dataIndex: 'toolingCode', width: 120 },
   { title: '模具名称', dataIndex: 'toolingName', width: 160 },
-  { title: '操作类型', dataIndex: 'action', width: 80 },
+  { title: '操作类型', dataIndex: 'actionType', width: 80 },
   { title: '产线/设备', dataIndex: 'line', width: 130 },
-  { title: '操作', dataIndex: 'action', width: 80, fixed: 'right' },
+  { title: '操作', dataIndex: 'action', key: '_action', width: 80, fixed: 'right' },
 ]
 function onView(record) { detailData.value = record; detailVisible.value = true }
 function onAdd() { Object.keys(formData).forEach(k=>delete formData[k]); showModal.value = true }
