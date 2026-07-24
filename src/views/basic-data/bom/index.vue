@@ -33,7 +33,7 @@
     </a-modal>
 
     <!-- BOM详情树弹窗 -->
-    <a-modal v-model:open="detailVisible" :title="`BOM详情 - ${detailData?.bomNo || ''}`" :footer="null" :width="700">
+    <a-modal v-model:open="detailVisible" :title="`BOM详情 - ${detailData?.bomNo || ''}`" :footer="null" :width="900">
       <template v-if="detailData">
         <a-descriptions :column="3" size="small" bordered style="margin-bottom:16px">
           <a-descriptions-item label="成品物料">{{ detailData.productName }}</a-descriptions-item>
@@ -42,7 +42,11 @@
         </a-descriptions>
         <a-tree :tree-data="bomTreeData" default-expand-all :show-line="true" style="background:#fafafa;padding:12px;border-radius:6px">
           <template #title="{ title }">
-            <span style="font-size:13px">{{ title }}</span>
+            <span style="font-size:13px">
+              <a-tag color="blue" style="font-size:11px;line-height:18px;margin-right:6px">{{ title.code }}</a-tag>
+              {{ title.name }}
+              <span style="color:#999;margin-left:4px">× {{ title.qty }}</span>
+            </span>
           </template>
         </a-tree>
       </template>
@@ -80,7 +84,7 @@ function buildBomTree(record, depth = 0) {
     const childRecord = tableData.value.find((r) => r.productNo === item.materialNo)
     const children = childRecord ? buildBomTree(childRecord, depth + 1) : []
     return {
-      title: `${item.materialName}（${item.materialNo}） × ${item.qty}${children.length > 0 ? '' : ''}`,
+      title: { code: item.materialNo, name: item.materialName, qty: item.qty },
       key: `${record.id}-${item.materialNo}`,
       children,
     }
@@ -93,7 +97,7 @@ function onShowDetail(record) {
     const childRecord = tableData.value.find((r) => r.productNo === item.materialNo)
     const children = childRecord ? buildBomTree(childRecord, 1) : []
     return {
-      title: `${item.materialName}（${item.materialNo}） × ${item.qty}`,
+      title: { code: item.materialNo, name: item.materialName, qty: item.qty },
       key: `${record.id}-${item.materialNo}`,
       children,
     }

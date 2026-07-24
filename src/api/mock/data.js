@@ -694,16 +694,64 @@ export const mockTransportBoxList = [
 
 /* ---- BOM管理 ---- */
 export const mockBomList = [
-  { id: 1, bomNo: 'BOM001', productName: '热泵热水机(KR16/250DN5W-D8)', productNo: '0032001005000005', itemCount: 5, version: 'V1.0', status: '启用', remark: '', materialNo: '124210028X01', materialName: '控制器主板', qty: 1 },
-  { id: 2, bomNo: 'BOM002', productName: '热泵热水机(KR16/250DN5W-D8)', productNo: '0032001005000005', itemCount: 5, version: 'V1.0', status: '启用', remark: '', materialNo: '124210029X02', materialName: '压缩机KR16', qty: 1 },
-  { id: 3, bomNo: 'BOM003', productName: '热泵热水机(KR16/250DN5W-D8)', productNo: '0032001005000005', itemCount: 5, version: 'V1.0', status: '启用', remark: '', materialNo: '124210030X03', materialName: '换热器KR16', qty: 1 },
-  { id: 4, bomNo: 'BOM004', productName: '热泵热水机(KR16/250DN5W-D8)', productNo: '0032001005000005', itemCount: 5, version: 'V1.0', status: '启用', remark: '', materialNo: '330000168', materialName: '内框左盖组件', qty: 1 },
-  { id: 5, bomNo: 'BOM005', productName: '热泵热水机(KR16/250DN5W-D8)', productNo: '0032001005000005', itemCount: 5, version: 'V1.0', status: '启用', remark: '', materialNo: '330000025', materialName: '外壳筒身', qty: 1 },
-  { id: 6, bomNo: 'BOM006', productName: '热泵户式采暖(R290 12KW)', productNo: '0032004004000005', itemCount: 5, version: 'V1.0', status: '启用', remark: '', materialNo: '124210028X01', materialName: '控制器主板', qty: 1 },
-  { id: 7, bomNo: 'BOM007', productName: '热泵户式采暖(R290 12KW)', productNo: '0032004004000005', itemCount: 5, version: 'V1.0', status: '启用', remark: '', materialNo: '124210031X04', materialName: '压缩机KR12', qty: 1 },
-  { id: 8, bomNo: 'BOM008', productName: '热泵户式采暖(R290 12KW)', productNo: '0032004004000005', itemCount: 5, version: 'V1.0', status: '启用', remark: '', materialNo: '302202135', materialName: '内胆组件', qty: 1 },
-  { id: 9, bomNo: 'BOM009', productName: '热泵户式采暖(R290 12KW)', productNo: '0032004004000005', itemCount: 5, version: 'V1.0', status: '启用', remark: '', materialNo: '330000025', materialName: '外壳筒身', qty: 1 },
-  { id: 10, bomNo: 'BOM010', productName: '热泵户式采暖(R290 12KW)', productNo: '0032004004000005', itemCount: 5, version: 'V1.0', status: '启用', remark: '', materialNo: '302303014000013', materialName: '组合端盖', qty: 2 },
+  {
+    id: 1, bomNo: 'BOM001', productName: '热泵热水机(KR16/250DN5W-D8)', productNo: '0032001005000005',
+    itemCount: 5, version: 'V1.0', status: '启用', remark: '',
+    items: [
+      { id: 101, materialNo: '124210029X02', materialName: '压缩机组件KR16', qty: 1 },
+      { id: 102, materialNo: '124210030X03', materialName: '换热器组件KR16', qty: 1 },
+      { id: 103, materialNo: '124210028X01', materialName: '控制器主板', qty: 1 },
+      { id: 104, materialNo: '330000025', materialName: '外壳筒身', qty: 1 },
+      { id: 105, materialNo: '302303014000013', materialName: '组合端盖', qty: 2 },
+    ],
+  },
+  {
+    id: 2, bomNo: 'BOM002', productName: '压缩机组件KR16', productNo: '124210029X02',
+    itemCount: 3, version: 'V1.0', status: '启用', remark: '',
+    items: [
+      { id: 201, materialNo: '124210029X02-001', materialName: '涡旋压缩机KR16', qty: 1 },
+      { id: 202, materialNo: '124210029X02-002', materialName: '压缩机底脚减振垫', qty: 4 },
+      { id: 203, materialNo: '124210029X02-003', materialName: '排气管组件', qty: 1 },
+    ],
+  },
+  {
+    id: 3, bomNo: 'BOM003', productName: '换热器组件KR16', productNo: '124210030X03',
+    itemCount: 4, version: 'V1.0', status: '启用', remark: '',
+    items: [
+      { id: 301, materialNo: '124210030X03-001', materialName: '壳管换热器主体', qty: 1 },
+      { id: 302, materialNo: '124210030X03-002', materialName: '换热翅片', qty: 20 },
+      { id: 303, materialNo: '124210030X03-003', materialName: '铜管弯头', qty: 8 },
+      { id: 304, materialNo: '124210030X03-004', materialName: '制冷剂充注阀', qty: 1 },
+    ],
+  },
+  {
+    id: 4, bomNo: 'BOM004', productName: '热泵户式采暖(R290 12KW)', productNo: '0032004004000005',
+    itemCount: 4, version: 'V1.0', status: '启用', remark: '',
+    items: [
+      { id: 401, materialNo: '124210031X04', materialName: '压缩机KR12', qty: 1 },
+      { id: 402, materialNo: '302202135', materialName: '内胆组件', qty: 1 },
+      { id: 403, materialNo: '330000025', materialName: '外壳筒身', qty: 1 },
+      { id: 404, materialNo: '124210028X01', materialName: '控制器主板', qty: 1 },
+    ],
+  },
+  {
+    id: 5, bomNo: 'BOM005', productName: '内胆组件', productNo: '302202135',
+    itemCount: 3, version: 'V1.0', status: '启用', remark: '',
+    items: [
+      { id: 501, materialNo: '302202135-001', materialName: '不锈钢内胆', qty: 1 },
+      { id: 502, materialNo: '302202135-002', materialName: '镁棒阳极', qty: 1 },
+      { id: 503, materialNo: '302202135-003', materialName: '保温发泡层', qty: 1 },
+    ],
+  },
+  {
+    id: 6, bomNo: 'BOM006', productName: '控制器主板', productNo: '124210028X01',
+    itemCount: 3, version: 'V2.1', status: '启用', remark: '',
+    items: [
+      { id: 601, materialNo: '124210028X01-001', materialName: 'PCB电路板', qty: 1 },
+      { id: 602, materialNo: '124210028X01-002', materialName: '主控芯片STM32', qty: 1 },
+      { id: 603, materialNo: '124210028X01-003', materialName: 'LCD显示面板', qty: 1 },
+    ],
+  },
 ]
 
 /* ==================== 系统管理 ==================== */
