@@ -18,7 +18,7 @@
           <template v-if="column.dataIndex === 'action'">
             <a-space>
               <a-button type="link" size="small" @click="onEdit(record)">编辑</a-button>
-              <a-popconfirm title="确认删除?">
+              <a-popconfirm title="确认删除?" @confirm="onDelete(record)">
                 <a-button type="link" danger size="small">删除</a-button>
               </a-popconfirm>
             </a-space>
@@ -62,7 +62,7 @@ const roleOptions = [
 const showModal = ref(false)
 const submitting = ref(false)
 const editId = ref(null)
-const formData = reactive<Object>({})
+const formData = reactive({})
 
 // 模拟 API 函数 (后续替换为真实接口)
 const mockFetch = () => Promise.resolve({ records: mockData, total: mockData.length })
@@ -97,6 +97,12 @@ const columns = [
 function onAdd() { editId.value = null; Object.keys(formData).forEach(k => delete formData[k]); showModal.value = true }
 function onEdit(record) { editId.value = record.id; Object.assign(formData, record); showModal.value = true }
 function onSubmit() { message.success('保存成功'); showModal.value = false; onRefresh() }
+function onDelete(record) {
+  const idx = mockData.findIndex(d => d.id === record.id)
+  if (idx > -1) mockData.splice(idx, 1)
+  message.success('删除成功')
+  onRefresh()
+}
 
 onRefresh()
 </script>

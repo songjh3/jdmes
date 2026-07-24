@@ -82,7 +82,6 @@
         <a-menu-item key="/quality/oqc">OQC检验</a-menu-item>
         <a-menu-item key="/quality/ncr">不合格品处理</a-menu-item>
         <a-menu-item key="/quality/rework-order">返工工单</a-menu-item>
-        <a-menu-item key="/quality/config">检验配置</a-menu-item>
       </a-sub-menu>
 
       <!-- 设备管理 -->
@@ -100,7 +99,7 @@
         <template #title><span><skin-outlined /><span>模具管理</span></span></template>
         <a-menu-item key="/tooling">模具台账</a-menu-item>
         <a-menu-item key="/tooling/record">上/下机点检</a-menu-item>
-        <a-menu-item key="/tooling/maintenance">摸具保养</a-menu-item>
+        <a-menu-item key="/tooling/maintenance">模具保养</a-menu-item>
       </a-sub-menu>
 
       <!-- 库存管理 -->
@@ -110,6 +109,10 @@
         <a-menu-item key="/inventory/log">库存日志</a-menu-item>
         <a-menu-item key="/inventory/location">库位管理</a-menu-item>
         <a-menu-item key="/inventory/purchase">采购入库单</a-menu-item>
+        <a-menu-item key="/inventory/issue">生产领料</a-menu-item>
+        <a-menu-item key="/inventory/receipt">完工入库</a-menu-item>
+        <a-menu-item key="/inventory/check">库存盘点</a-menu-item>
+        <a-menu-item key="/inventory/transfer">库存调拨</a-menu-item>
       </a-sub-menu>
 
       <!-- 安灯管理 -->
@@ -142,6 +145,7 @@
         <template #title><span><bar-chart-outlined /><span>业务报表</span></span></template>
         <a-menu-item key="/production/daily-report">生产日报</a-menu-item>
         <a-menu-item key="/dashboard/production">生产看板</a-menu-item>
+        <a-menu-item key="/dashboard/performance">员工绩效</a-menu-item>
         <a-menu-item key="/reports/completion">工单完工统计</a-menu-item>
         <a-menu-item key="/reports/quality">质量统计报表</a-menu-item>
         <a-menu-item key="/reports/stock">库存周转报表</a-menu-item>
@@ -161,8 +165,9 @@
 </template>
 
 <script setup>
-import { ref, watch } from 'vue'
+import { ref, watch, computed } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
+import { useAppStore } from '@/stores/app'
 import {
   PieChartOutlined, ToolOutlined, SettingOutlined,
   DatabaseOutlined, UserOutlined, AppstoreOutlined,
@@ -173,7 +178,8 @@ import {
 
 const router = useRouter()
 const route = useRoute()
-const collapsed = ref(false)
+const appStore = useAppStore()
+const collapsed = computed(() => appStore.collapsed)
 const selectedKeys = ref([route.path])
 const openKeys = ref([])
 

@@ -36,7 +36,7 @@ export function useFormModal(options) {
       close()
       options.onSuccess?.()
     } catch (err) {
-      // request.js 已处理错误提示
+      message.error(err?.message || '操作失败，请重试')
     } finally {
       submitting.value = false
     }

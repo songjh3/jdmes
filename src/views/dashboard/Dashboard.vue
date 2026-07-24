@@ -188,14 +188,16 @@ import { getIncomingInspectionList, getProcessInspectionList, getOqcInspectionLi
 const router = useRouter()
 
 function openMobile(path) {
-  const baseUrl = window.location.origin + window.location.pathname.replace(/\/[^/]*$/, '/')
-  window.open(baseUrl + '#/mobile', '_blank')
+  window.open(`#${path}`, '_blank')
 }
 
 const ppOrders = ref([])
 const asmOrders = ref([])
 const equipList = ref([])
 const alertList = ref([])
+const iqcList = ref([])
+const pqcList = ref([])
+const oqcList = ref([])
 
 const stats = computed(() => {
   const pp = ppOrders.value, asm = asmOrders.value
@@ -205,8 +207,8 @@ const stats = computed(() => {
   const totalEquip = eq.length
   const runningEquip = eq.filter(e => e.status === '运行中').length
   const equipRate = totalEquip ? Math.round(runningEquip / totalEquip * 1000) / 10 : 0
-  // 色率从检验数据聚合
-  const allInspect = [...(window.__iqc || []), ...(window.__pqc || []), ...(window.__oqc || [])]
+  // 良率从检验数据聚合
+  const allInspect = [...iqcList.value, ...pqcList.value, ...oqcList.value]
   const totalInspect = allInspect.length || 1
   const passCount = allInspect.filter(i => i.checkResult === '合格' || i.result === '合格').length
   const qualityRate = Math.round(passCount / totalInspect * 1000) / 10
@@ -247,10 +249,9 @@ onMounted(async () => {
   asmOrders.value = asmRes.records || []
   equipList.value = eqRes.records || []
   alertList.value = alertRes.records || []
-  // 存到 window 供 stats 计算用
-  window.__iqc = iqcRes.records || []
-  window.__pqc = pqcRes.records || []
-  window.__oqc = oqcRes.records || []
+  iqcList.value = iqcRes.records || []
+  pqcList.value = pqcRes.records || []
+  oqcList.value = oqcRes.records || []
 })
 </script>
 

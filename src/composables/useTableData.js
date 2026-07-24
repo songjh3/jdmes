@@ -1,4 +1,5 @@
 import { ref } from 'vue'
+import { message } from 'ant-design-vue'
 import { usePagination } from './usePagination'
 
 export function useTableData(fetchFn, defaultParams = {}) {
@@ -20,7 +21,7 @@ export function useTableData(fetchFn, defaultParams = {}) {
       tableData.value = res.records || res.data?.records || res.data || []
       pagination.total = res.total || res.data?.total || 0
     } catch (err) {
-      console.error('加载数据失败:', err)
+      message.error('加载数据失败')
     } finally {
       loading.value = false
     }

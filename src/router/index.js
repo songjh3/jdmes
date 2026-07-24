@@ -41,6 +41,10 @@ const routes = [
       { path: 'inventory/log', name: 'InventoryLog', component: () => import('@/views/inventory/log/index.vue'), meta: { title: '库存日志' } },
       { path: 'inventory/location', name: 'InventoryLocation', component: () => import('@/views/inventory/location/index.vue'), meta: { title: '库位管理' } },
       { path: 'inventory/purchase', name: 'InventoryPurchase', component: () => import('@/views/inventory/purchase/index.vue'), meta: { title: '采购入库单' } },
+      { path: 'inventory/issue', name: 'InventoryIssue', component: () => import('@/views/inventory/issue/index.vue'), meta: { title: '生产领料' } },
+      { path: 'inventory/receipt', name: 'InventoryReceipt', component: () => import('@/views/inventory/receipt/index.vue'), meta: { title: '完工入库' } },
+      { path: 'inventory/check', name: 'InventoryCheck', component: () => import('@/views/inventory/check/index.vue'), meta: { title: '库存盘点' } },
+      { path: 'inventory/transfer', name: 'InventoryTransfer', component: () => import('@/views/inventory/transfer/index.vue'), meta: { title: '库存调拨' } },
 
       /* ===== 质量管理 ===== */
       { path: 'quality/incoming', name: 'IncomingInspection', component: () => import('@/views/quality/IncomingInspection.vue'), meta: { title: 'IQC来料检' } },
@@ -96,6 +100,7 @@ const routes = [
 
       /* ===== 生产看板 ===== */
       { path: 'dashboard/production', name: 'ProductionBoard', component: () => import('@/views/dashboard/production/index.vue'), meta: { title: '生产看板' } },
+      { path: 'dashboard/performance', name: 'PerformanceBoard', component: () => import('@/views/dashboard/performance.vue'), meta: { title: '员工绩效' } },
 
       /* ===== 预警通知 ===== */
       { path: 'alert', name: 'AlertCenter', component: () => import('@/views/alert/index.vue'), meta: { title: '预警通知' } },

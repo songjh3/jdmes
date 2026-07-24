@@ -777,6 +777,32 @@ export const mockLocationList = [
   { id: 10, code: 'L00009', name: '线边库位', type: '原材料库位', warehouse: '原材料仓', capacity: 500, status: '启用' },
 ]
 
+/* ---- 生产领料单 ---- */
+export const mockIssueOrderList = [
+  { id: 1, docNo: 'ISS20260723001', orderNo: 'PPWO202607001', materialNo: '330000168', materialName: '内框左盖组件', warehouse: '半成品仓', qty: 200, issueTime: '2026-07-23 08:00:00', receiver: '操作员A', status: '已领料' },
+  { id: 2, docNo: 'ISS20260723002', orderNo: 'PPWO202607002', materialNo: '330000025', materialName: '外壳筒身', warehouse: '半成品仓', qty: 60, issueTime: '2026-07-23 08:15:00', receiver: '操作员B', status: '已领料' },
+  { id: 3, docNo: 'ISS20260724001', orderNo: 'ASWO202607001', materialNo: '124210028X01', materialName: '控制器主板', warehouse: '原材料仓', qty: 30, issueTime: '', receiver: '', status: '待领料' },
+]
+
+/* ---- 完工入库单 ---- */
+export const mockReceiptOrderList = [
+  { id: 1, docNo: 'RCP20260723001', orderNo: 'PPWO202607001', materialNo: '330000168', materialName: '内框左盖组件', warehouse: '半成品仓', qty: 176, receiptTime: '2026-07-23 16:00:00', inspector: '质检员A', status: '已入库' },
+  { id: 2, docNo: 'RCP20260723002', orderNo: 'ASWO202606001', materialNo: '0032001005000005', materialName: '热泵热水机(KR16/250DN5W-D8)', warehouse: '成品仓', qty: 25, receiptTime: '2026-07-23 17:00:00', inspector: '质检员B', status: '已入库' },
+  { id: 3, docNo: 'RCP20260724001', orderNo: 'PPWO202607002', materialNo: '330000025', materialName: '外壳筒身', warehouse: '半成品仓', qty: 55, receiptTime: '', inspector: '', status: '待入库' },
+]
+
+/* ---- 库存盘点单 ---- */
+export const mockCheckOrderList = [
+  { id: 1, docNo: 'CHK202607001', warehouse: '半成品仓', checkTime: '2026-07-23 08:00:00', checker: '盘点员A', status: '已完成', diffCount: 2 },
+  { id: 2, docNo: 'CHK202607002', warehouse: '原材料仓', checkTime: '2026-07-23 14:00:00', checker: '盘点员B', status: '已完成', diffCount: 0 },
+]
+
+/* ---- 库存调拨单 ---- */
+export const mockTransferOrderList = [
+  { id: 1, docNo: 'TRF20260723001', materialNo: '330000168', materialName: '内框左盖组件', qty: 100, fromWarehouse: '半成品仓', toWarehouse: '线边仓', transferTime: '2026-07-23 10:00:00', operator: '仓管员A', status: '已完成' },
+  { id: 2, docNo: 'TRF20260724001', materialNo: '330000025', materialName: '外壳筒身', qty: 50, fromWarehouse: '半成品仓', toWarehouse: '线边仓', transferTime: '', operator: '', status: '待调拨' },
+]
+
 /* ---- 采购入库单 ---- */
 export const mockPurchaseOrderList = [
   { id: 1, docNo: 'PO20260723001', deliveryNo: 'DEL202607001', supplier: '佛山五金制品有限公司', warehouse: '原材料仓', planTime: '2026-07-23 08:00:00', status: '已入库', createTime: '2026-07-23 08:00:00',
