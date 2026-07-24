@@ -44,6 +44,39 @@
         <a-empty v-if="!formData.equipCode" description="请先选择设备" style="margin:20px 0" />
       </a-form>
     </a-modal>
+
+    <!-- 保养详情弹窗 -->
+    <a-modal v-model:open="detailVisible" title="保养详情" :footer="null" width="700">
+      <template v-if="detailData">
+        <a-descriptions :column="3" size="small" bordered style="margin-bottom:16px">
+          <a-descriptions-item label="保养单号" :span="2">{{ detailData.maintenanceNo }}</a-descriptions-item>
+          <a-descriptions-item label="状态"><StatusTag :status="detailData.status" /></a-descriptions-item>
+        </a-descriptions>
+        <table class="report-table">
+          <thead>
+            <tr>
+              <th style="width:80px">设备编码</th>
+              <th style="width:120px">设备名称</th>
+              <th style="width:80px">保养类型</th>
+              <th style="width:160px">保养内容</th>
+              <th style="width:60px">保养人</th>
+              <th>备注</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>{{ detailData.equipCode }}</td>
+              <td>{{ detailData.equipName }}</td>
+              <td>{{ detailData.maintenanceType }}</td>
+              <td style="font-size:11px">{{ detailData.maintenanceContent }}</td>
+              <td>{{ detailData.maintainer || '-' }}</td>
+              <td>{{ detailData.remark || '-' }}</td>
+            </tr>
+          </tbody>
+        </table>
+        <div style="margin-top:8px;font-size:12px;color:#999">保养时间：{{ detailData.maintenanceTime }}</div>
+      </template>
+    </a-modal>
   </div>
 </template>
 
@@ -68,6 +101,8 @@ const checkItems = ref([])
 const showAdd = ref(false)
 const submitting = ref(false)
 const formData = reactive({ equipCode: '', maintenanceType: '日常保养' })
+const detailVisible = ref(false)
+const detailData = ref(null)
 
 const { tableData, loading, pagination, onSearch, onRefresh, onPageChange } = useTableData(getEquipmentMaintenanceList)
 
@@ -125,7 +160,7 @@ async function onAddSubmit() {
   } catch {} finally { submitting.value = false }
 }
 
-function onView(record) { message.info(`保养单:${record.maintenanceNo}，设备:${record.equipName}`) }
+function onView(record) { detailData.value = record; detailVisible.value = true }
 
 onMounted(async () => {
   const res = await getEquipmentList({ page: 1, pageSize: 999 })

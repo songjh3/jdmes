@@ -2,7 +2,7 @@
   <div class="page-container">
     <SearchPanel @search="onSearch" @reset="onRefresh" @refresh="onRefresh">
       <a-form-item label="配置名称"><a-input v-model:value="query.configName" placeholder="请输入配置名称" allow-clear /></a-form-item>
-      <a-form-item label="设备编码"><a-input v-model:value="query.equipCode" placeholder="请输入设备编码" allow-clear /></a-form-item>
+      <a-form-item label="设备分类"><a-select v-model:value="query.equipCategory" placeholder="全部" style="width:150px" :options="categoryFilterOptions" allow-clear /></a-form-item>
       <template #actions>
         <a-button type="primary" @click="onAdd">新增配置</a-button>
       </template>
@@ -30,7 +30,7 @@
       <a-form layout="vertical">
         <a-form-item label="配置编号"><a-input v-model:value="formData.configNo" placeholder="请输入配置编号" /></a-form-item>
         <a-form-item label="配置名称"><a-input v-model:value="formData.configName" placeholder="请输入配置名称" /></a-form-item>
-        <a-form-item label="设备编码"><a-input v-model:value="formData.equipCode" placeholder="请输入设备编码" /></a-form-item>
+        <a-form-item label="设备分类" :rules="[{ required: true }]"><a-select v-model:value="formData.equipCategory" placeholder="请选择设备分类" :options="categoryFormOptions" @change="onCategoryChange" /></a-form-item>
         <a-form-item label="点检项目"><a-input v-model:value="formData.checkProject" placeholder="请输入点检项目" /></a-form-item>
         <a-form-item label="点检标准"><a-textarea v-model:value="formData.checkStandard" :rows="2" placeholder="请输入点检标准" /></a-form-item>
         <a-form-item label="点检周期(天)"><a-input-number v-model:value="formData.checkCycle" style="width: 100%" placeholder="请输入点检周期" /></a-form-item>
@@ -41,28 +41,30 @@
 </template>
 
 <script setup >
-import { ref, reactive } from 'vue'
+import { ref, reactive, onMounted } from 'vue'
 import { message } from 'ant-design-vue'
 import SearchPanel from '@/components/SearchPanel.vue'
 import AppTable from '@/components/AppTable.vue'
 import StatusTag from '@/components/StatusTag.vue'
 import { useTableData } from '@/composables/useTableData'
-import { getEquipmentCheckConfigList, createEquipmentCheckConfig, updateEquipmentCheckConfig, deleteEquipmentCheckConfig } from '@/api/modules/basic-data'
+import { getEquipmentCheckConfigList, createEquipmentCheckConfig, updateEquipmentCheckConfig, deleteEquipmentCheckConfig, getEquipmentCategoryList } from '@/api/modules/basic-data'
 import { STATUS_OPTIONS } from '@/utils/constants'
 
-const query = reactive({ configName: '', equipCode: '' })
+const query = reactive({ configName: '', equipCategory: '' })
 const statusOptions = STATUS_OPTIONS
+const categoryFilterOptions = ref([])
+const categoryFormOptions = ref([])
 const showModal = ref(false)
 const submitting = ref(false)
 const editId = ref(null)
-const formData = reactive<Object>({})
+const formData = reactive({ configNo: '', configName: '', equipCategory: '', categoryName: '', checkProject: '', checkStandard: '', checkCycle: '', status: '启用', remark: '' })
 
 const { tableData, loading, pagination, onSearch, onRefresh, onPageChange } = useTableData(getEquipmentCheckConfigList)
 
 const columns = [
   { title: '配置编号', dataIndex: 'configNo', width: 130 },
   { title: '配置名称', dataIndex: 'configName', width: 150 },
-  { title: '设备编码', dataIndex: 'equipCode', width: 120 },
+  { title: '设备分类', dataIndex: 'categoryName', width: 110 },
   { title: '点检项目', dataIndex: 'checkProject', width: 130 },
   { title: '点检标准', dataIndex: 'checkStandard', width: 180 },
   { title: '点检周期(天)', dataIndex: 'checkCycle', width: 110 },
@@ -70,7 +72,12 @@ const columns = [
   { title: '操作', dataIndex: 'action', width: 120, fixed: 'right' },
 ]
 
-function onAdd() { editId.value = null; Object.keys(formData).forEach(k => delete formData[k]); showModal.value = true }
+function onCategoryChange(val) {
+  const c = categoryFormOptions.value.find(o => o.value === val)
+  formData.categoryName = c ? c.label : ''
+}
+
+function onAdd() { editId.value = null; Object.assign(formData, { configNo: '', configName: '', equipCategory: '', categoryName: '', checkProject: '', checkStandard: '', checkCycle: '', status: '启用', remark: '' }); showModal.value = true }
 function onEdit(record) { editId.value = record.id; Object.assign(formData, record); showModal.value = true }
 async function onSubmit() {
   submitting.value = true
@@ -82,5 +89,11 @@ async function onSubmit() {
 }
 async function onDelete(id) { await deleteEquipmentCheckConfig(id); message.success('删除成功'); onRefresh() }
 
+onMounted(async () => {
+  const res = await getEquipmentCategoryList({ page: 1, pageSize: 999 })
+  const cats = (res.records || []).map(r => ({ label: r.name, value: r.code }))
+  categoryFilterOptions.value = [{ label: '全部', value: '' }, ...cats]
+  categoryFormOptions.value = cats
+})
 onRefresh()
 </script>

@@ -50,6 +50,41 @@
         <a-empty v-if="!formData.equipCode" description="请先选择设备" style="margin:20px 0" />
       </a-form>
     </a-modal>
+
+    <!-- 点检详情弹窗 -->
+    <a-modal v-model:open="detailVisible" title="点检详情" :footer="null" width="700">
+      <template v-if="detailData">
+        <a-descriptions :column="3" size="small" bordered style="margin-bottom:16px">
+          <a-descriptions-item label="点检单号" :span="2">{{ detailData.checkNo }}</a-descriptions-item>
+          <a-descriptions-item label="状态"><StatusTag :status="detailData.status" /></a-descriptions-item>
+        </a-descriptions>
+        <table class="report-table">
+          <thead>
+            <tr>
+              <th style="width:80px">设备编码</th>
+              <th style="width:120px">设备名称</th>
+              <th style="width:100px">点检项目</th>
+              <th style="width:140px">点检标准</th>
+              <th style="width:70px">结果</th>
+              <th style="width:70px">点检人</th>
+              <th>备注</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>{{ detailData.equipCode }}</td>
+              <td>{{ detailData.equipName }}</td>
+              <td>{{ detailData.project }}</td>
+              <td style="font-size:11px">{{ detailData.standard }}</td>
+              <td><a-tag :color="detailData.result === '正常' ? 'success' : 'error'">{{ detailData.result }}</a-tag></td>
+              <td>{{ detailData.checker }}</td>
+              <td>{{ detailData.remark || '-' }}</td>
+            </tr>
+          </tbody>
+        </table>
+        <div style="margin-top:8px;font-size:12px;color:#999">点检时间：{{ detailData.checkTime }}</div>
+      </template>
+    </a-modal>
   </div>
 </template>
 
@@ -72,6 +107,8 @@ const checkItems = ref([])
 const showAdd = ref(false)
 const submitting = ref(false)
 const formData = reactive({ equipCode: '' })
+const detailVisible = ref(false)
+const detailData = ref(null)
 
 const { tableData, loading, pagination, onSearch, onRefresh, onPageChange } = useTableData(getEquipmentCheckList)
 
@@ -133,7 +170,7 @@ async function onAddSubmit() {
   } catch {} finally { submitting.value = false }
 }
 
-function onView(record) { message.info(`设备:${record.equipName}，点检单:${record.checkNo}，结果:${record.result}`) }
+function onView(record) { detailData.value = record; detailVisible.value = true }
 
 onMounted(async () => {
   const res = await getEquipmentList({ page: 1, pageSize: 999 })

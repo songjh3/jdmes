@@ -147,6 +147,9 @@ export function createBom(data) { d.mockBomList.push({ ...data, id: Date.now() }
 export function updateBom(id, data) { const i = d.mockBomList.findIndex(r => r.id === id); if (i >= 0) Object.assign(d.mockBomList[i], data); return done() }
 export function deleteBom(id) { const i = d.mockBomList.findIndex(r => r.id === id); if (i >= 0) d.mockBomList.splice(i, 1); return done() }
 
+/* ========== 打印模板 ========== */
+export function getPrintTemplateList() { return ok(d.mockPrintTemplateList) }
+
 /* ========== 部门管理 ========== */
 export function getDepartmentList() { return ok(d.mockDepartmentList) }
 export function createDepartment(data) { d.mockDepartmentList.push({ ...data, id: Date.now() }); return done() }

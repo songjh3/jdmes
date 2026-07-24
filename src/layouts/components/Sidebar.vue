@@ -29,6 +29,7 @@
         <a-menu-item key="/basic-data/material">物料管理</a-menu-item>
         <a-menu-item key="/basic-data/material-category">物料分类</a-menu-item>
         <a-menu-item key="/basic-data/bom">BOM管理</a-menu-item>
+        <a-menu-item key="/basic-data/print-template">打印模板</a-menu-item>
         <a-menu-item key="/basic-data/inspection-standard">检验标准</a-menu-item>
         <a-menu-item key="/basic-data/sampling-rule">抽样规则</a-menu-item>
         <a-menu-item key="/basic-data/transport-box">周转箱定义</a-menu-item>

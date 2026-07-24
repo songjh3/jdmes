@@ -72,6 +72,7 @@ const routes = [
 	  { path: 'basic-data/transport-box', name: 'BasicDataTransportBox', component: () => import('@/views/basic-data/TransportBox.vue'), meta: { title: '周转箱定义' } },
       { path: 'basic-data/mold-category', name: 'MoldCategory', component: () => import('@/views/basic-data/MoldCategory.vue'), meta: { title: '模具分类' } },
 	  { path: 'basic-data/mold-location', name: 'MoldLocation', component: () => import('@/views/basic-data/MoldLocation.vue'), meta: { title: '模具库位' } },
+	  { path: 'basic-data/print-template', name: 'PrintTemplate', component: () => import('@/views/basic-data/print-template/index.vue'), meta: { title: '打印模板' } },
  
 
       /* ===== 系统管理 ===== */

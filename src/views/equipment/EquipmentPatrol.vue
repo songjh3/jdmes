@@ -51,6 +51,41 @@
         <a-empty v-if="!formData.equipCode" description="请先选择设备" style="margin:20px 0" />
       </a-form>
     </a-modal>
+
+    <!-- 巡检详情弹窗 -->
+    <a-modal v-model:open="detailVisible" title="巡检详情" :footer="null" width="700">
+      <template v-if="detailData">
+        <a-descriptions :column="3" size="small" bordered style="margin-bottom:16px">
+          <a-descriptions-item label="巡检单号" :span="2">{{ detailData.patrolNo }}</a-descriptions-item>
+          <a-descriptions-item label="状态"><StatusTag :status="detailData.status" /></a-descriptions-item>
+        </a-descriptions>
+        <table class="report-table">
+          <thead>
+            <tr>
+              <th style="width:80px">设备编码</th>
+              <th style="width:120px">设备名称</th>
+              <th style="width:80px">巡检类型</th>
+              <th style="width:160px">巡检内容</th>
+              <th style="width:60px">结果</th>
+              <th style="width:60px">巡检人</th>
+              <th>备注</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>{{ detailData.equipCode }}</td>
+              <td>{{ detailData.equipName }}</td>
+              <td>{{ detailData.patrolType }}</td>
+              <td style="font-size:11px">{{ detailData.patrolContent }}</td>
+              <td><a-tag :color="detailData.result === '正常' ? 'success' : 'error'">{{ detailData.result }}</a-tag></td>
+              <td>{{ detailData.patroler }}</td>
+              <td>{{ detailData.remark || '-' }}</td>
+            </tr>
+          </tbody>
+        </table>
+        <div style="margin-top:8px;font-size:12px;color:#999">巡检时间：{{ detailData.patrolTime }}</div>
+      </template>
+    </a-modal>
   </div>
 </template>
 
@@ -73,6 +108,8 @@ const checkItems = ref([])
 const showAdd = ref(false)
 const submitting = ref(false)
 const formData = reactive({ equipCode: '', patrolType: '定期巡检' })
+const detailVisible = ref(false)
+const detailData = ref(null)
 
 const { tableData, loading, pagination, onSearch, onRefresh, onPageChange } = useTableData(getEquipmentPatrolList)
 
@@ -133,7 +170,7 @@ async function onAddSubmit() {
   } catch {} finally { submitting.value = false }
 }
 
-function onView(record) { message.info(`巡检单:${record.patrolNo}，设备:${record.equipName}，结果:${record.result}`) }
+function onView(record) { detailData.value = record; detailVisible.value = true }
 
 onMounted(async () => {
   const res = await getEquipmentList({ page: 1, pageSize: 999 })

@@ -638,44 +638,44 @@ export const mockSamplingRuleList = [
 
 /* ---- 设备点检配置 ---- */
 export const mockEquipmentCheckConfigList = [
-  { id: 1, configNo: 'ECC001', configName: '冲床日常点检', equipCode: 'DJ001', equipmentType: '冲压设备', checkProject: '日常点检', checkStandard: '润滑油位,模具间隙,安全装置,气压', checkCycle: '1', status: '启用', remark: '' },
-  { id: 2, configNo: 'ECC002', configName: '折弯机日常点检', equipCode: 'DJ003', equipmentType: '折弯设备', checkProject: '日常点检', checkStandard: '液压油位,模具状态,安全光栅', checkCycle: '1', status: '启用', remark: '' },
-  { id: 3, configNo: 'ECC003', configName: '激光切割机日常点检', equipCode: 'DJ004', equipmentType: '切割设备', checkProject: '日常点检', checkStandard: '冷却水位,镜片清洁度,气体压力', checkCycle: '1', status: '启用', remark: '' },
-  { id: 4, configNo: 'ECC004', configName: '焊接设备日常点检', equipCode: 'DJ005', equipmentType: '焊接设备', checkProject: '日常点检', checkStandard: '电极头磨损,冷却水,气路', checkCycle: '1', status: '启用', remark: '' },
-  { id: 5, configNo: 'ECC005', configName: '喷涂设备日常点检', equipCode: 'DJ006', equipmentType: '喷涂设备', checkProject: '日常点检', checkStandard: '喷嘴状态,供粉系统,回收系统', checkCycle: '1', status: '启用', remark: '' },
-  { id: 6, configNo: 'ECC006', configName: '搪瓷炉日常点检', equipCode: 'DJ007', equipmentType: '搪瓷设备', checkProject: '日常点检', checkStandard: '温度曲线,炉门密封,排风系统', checkCycle: '1', status: '启用', remark: '' },
-  { id: 7, configNo: 'ECC007', configName: '冷媒充注机日常点检', equipCode: 'DJ008', equipmentType: '充注设备', checkProject: '日常点检', checkStandard: '冷媒压力,称重精度,管路密封', checkCycle: '1', status: '启用', remark: '' },
-  { id: 8, configNo: 'ECC008', configName: '检漏仪日常点检', equipCode: 'DJ009', equipmentType: '检测设备', checkProject: '日常点检', checkStandard: '灵敏度校准,探头清洁,气路', checkCycle: '1', status: '启用', remark: '' },
-  { id: 9, configNo: 'ECC009', configName: '打包机日常点检', equipCode: 'DJ010', equipmentType: '包装设备', checkProject: '日常点检', checkStandard: '打包带余量,加热温度,捆扎力度', checkCycle: '1', status: '启用', remark: '' },
-  { id: 10, configNo: 'ECC010', configName: '空压机日常点检', equipCode: 'DJ011', equipmentType: '辅助设备', checkProject: '日常点检', checkStandard: '油位,气压,滤芯状态', checkCycle: '1', status: '启用', remark: '' },
+  { id: 1, configNo: 'ECC001', configName: '冲压设备日常点检', equipCategory: 'EC001', categoryName: '冲压设备', checkProject: '日常点检', checkStandard: '润滑油位,模具间隙,安全装置,气压', checkCycle: '1', status: '启用', remark: '' },
+  { id: 2, configNo: 'ECC002', configName: '折弯设备日常点检', equipCategory: 'EC002', categoryName: '折弯设备', checkProject: '日常点检', checkStandard: '液压油位,模具状态,安全光栅', checkCycle: '1', status: '启用', remark: '' },
+  { id: 3, configNo: 'ECC003', configName: '切割设备日常点检', equipCategory: 'EC003', categoryName: '切割设备', checkProject: '日常点检', checkStandard: '冷却水位,镜片清洁度,气体压力', checkCycle: '1', status: '启用', remark: '' },
+  { id: 4, configNo: 'ECC004', configName: '焊接设备日常点检', equipCategory: 'EC004', categoryName: '焊接设备', checkProject: '日常点检', checkStandard: '电极头磨损,冷却水,气路', checkCycle: '1', status: '启用', remark: '' },
+  { id: 5, configNo: 'ECC005', configName: '喷涂设备日常点检', equipCategory: 'EC005', categoryName: '喷涂设备', checkProject: '日常点检', checkStandard: '喷嘴状态,供粉系统,回收系统', checkCycle: '1', status: '启用', remark: '' },
+  { id: 6, configNo: 'ECC006', configName: '搪瓷设备日常点检', equipCategory: 'EC006', categoryName: '搪瓷设备', checkProject: '日常点检', checkStandard: '温度曲线,炉门密封,排风系统', checkCycle: '1', status: '启用', remark: '' },
+  { id: 7, configNo: 'ECC007', configName: '充注设备日常点检', equipCategory: 'EC007', categoryName: '充注设备', checkProject: '日常点检', checkStandard: '冷媒压力,称重精度,管路密封', checkCycle: '1', status: '启用', remark: '' },
+  { id: 8, configNo: 'ECC008', configName: '检测设备日常点检', equipCategory: 'EC008', categoryName: '检测设备', checkProject: '日常点检', checkStandard: '灵敏度校准,探头清洁,气路', checkCycle: '1', status: '启用', remark: '' },
+  { id: 9, configNo: 'ECC009', configName: '包装设备日常点检', equipCategory: 'EC009', categoryName: '包装设备', checkProject: '日常点检', checkStandard: '打包带余量,加热温度,捆扎力度', checkCycle: '1', status: '启用', remark: '' },
+  { id: 10, configNo: 'ECC010', configName: '辅助设备日常点检', equipCategory: 'EC010', categoryName: '辅助设备', checkProject: '日常点检', checkStandard: '油位,气压,滤芯状态', checkCycle: '1', status: '启用', remark: '' },
 ]
 
 /* ---- 设备巡检配置 ---- */
 export const mockEquipmentPatrolConfigList = [
-  { id: 1, configNo: 'EPC001', configName: '冲压设备巡检', equipCode: 'DJ001', equipmentType: '冲压设备', patrolType: '定期巡检', patrolContent: '运行状态,异响,温度,振动', patrolCycle: '1', status: '启用', remark: '' },
-  { id: 2, configNo: 'EPC002', configName: '折弯设备巡检', equipCode: 'DJ003', equipmentType: '折弯设备', patrolType: '定期巡检', patrolContent: '液压系统,模具状态,精度', patrolCycle: '1', status: '启用', remark: '' },
-  { id: 3, configNo: 'EPC003', configName: '切割设备巡检', equipCode: 'DJ004', equipmentType: '切割设备', patrolType: '定期巡检', patrolContent: '光路系统,冷却系统,气路', patrolCycle: '1', status: '启用', remark: '' },
-  { id: 4, configNo: 'EPC004', configName: '焊接设备巡检', equipCode: 'DJ005', equipmentType: '焊接设备', patrolType: '定期巡检', patrolContent: '电极状态,冷却系统,接地', patrolCycle: '1', status: '启用', remark: '' },
-  { id: 5, configNo: 'EPC005', configName: '喷涂设备巡检', equipCode: 'DJ006', equipmentType: '喷涂设备', patrolType: '定期巡检', patrolContent: '喷嘴状态,供粉系统,通风', patrolCycle: '1', status: '启用', remark: '' },
-  { id: 6, configNo: 'EPC006', configName: '搪瓷设备巡检', equipCode: 'DJ007', equipmentType: '搪瓷设备', patrolType: '定期巡检', patrolContent: '炉温曲线,排风系统,安全装置', patrolCycle: '1', status: '启用', remark: '' },
-  { id: 7, configNo: 'EPC007', configName: '充注设备巡检', equipCode: 'DJ008', equipmentType: '充注设备', patrolType: '定期巡检', patrolContent: '管路密封,冷媒压力,称重精度', patrolCycle: '1', status: '启用', remark: '' },
-  { id: 8, configNo: 'EPC008', configName: '检测设备巡检', equipCode: 'DJ009', equipmentType: '检测设备', patrolType: '定期巡检', patrolContent: '灵敏度,校准状态,探头状态', patrolCycle: '1', status: '启用', remark: '' },
-  { id: 9, configNo: 'EPC009', configName: '包装设备巡检', equipCode: 'DJ010', equipmentType: '包装设备', patrolType: '定期巡检', patrolContent: '打包带余量,加热系统,捆扎质量', patrolCycle: '1', status: '启用', remark: '' },
-  { id: 10, configNo: 'EPC010', configName: '辅助设备巡检', equipCode: 'DJ011', equipmentType: '辅助设备', patrolType: '定期巡检', patrolContent: '运行状态,油位,气压', patrolCycle: '1', status: '启用', remark: '' },
+  { id: 1, configNo: 'EPC001', configName: '冲压设备巡检', equipCategory: 'EC001', categoryName: '冲压设备', patrolType: '定期巡检', patrolContent: '运行状态,异响,温度,振动', patrolCycle: '1', status: '启用', remark: '' },
+  { id: 2, configNo: 'EPC002', configName: '折弯设备巡检', equipCategory: 'EC002', categoryName: '折弯设备', patrolType: '定期巡检', patrolContent: '液压系统,模具状态,精度', patrolCycle: '1', status: '启用', remark: '' },
+  { id: 3, configNo: 'EPC003', configName: '切割设备巡检', equipCategory: 'EC003', categoryName: '切割设备', patrolType: '定期巡检', patrolContent: '光路系统,冷却系统,气路', patrolCycle: '1', status: '启用', remark: '' },
+  { id: 4, configNo: 'EPC004', configName: '焊接设备巡检', equipCategory: 'EC004', categoryName: '焊接设备', patrolType: '定期巡检', patrolContent: '电极状态,冷却系统,接地', patrolCycle: '1', status: '启用', remark: '' },
+  { id: 5, configNo: 'EPC005', configName: '喷涂设备巡检', equipCategory: 'EC005', categoryName: '喷涂设备', patrolType: '定期巡检', patrolContent: '喷嘴状态,供粉系统,通风', patrolCycle: '1', status: '启用', remark: '' },
+  { id: 6, configNo: 'EPC006', configName: '搪瓷设备巡检', equipCategory: 'EC006', categoryName: '搪瓷设备', patrolType: '定期巡检', patrolContent: '炉温曲线,排风系统,安全装置', patrolCycle: '1', status: '启用', remark: '' },
+  { id: 7, configNo: 'EPC007', configName: '充注设备巡检', equipCategory: 'EC007', categoryName: '充注设备', patrolType: '定期巡检', patrolContent: '管路密封,冷媒压力,称重精度', patrolCycle: '1', status: '启用', remark: '' },
+  { id: 8, configNo: 'EPC008', configName: '检测设备巡检', equipCategory: 'EC008', categoryName: '检测设备', patrolType: '定期巡检', patrolContent: '灵敏度,校准状态,探头状态', patrolCycle: '1', status: '启用', remark: '' },
+  { id: 9, configNo: 'EPC009', configName: '包装设备巡检', equipCategory: 'EC009', categoryName: '包装设备', patrolType: '定期巡检', patrolContent: '打包带余量,加热系统,捆扎质量', patrolCycle: '1', status: '启用', remark: '' },
+  { id: 10, configNo: 'EPC010', configName: '辅助设备巡检', equipCategory: 'EC010', categoryName: '辅助设备', patrolType: '定期巡检', patrolContent: '运行状态,油位,气压', patrolCycle: '1', status: '启用', remark: '' },
 ]
 
 /* ---- 设备维保定义 ---- */
 export const mockEquipmentMaintenanceDefList = [
-  { id: 1, defNo: 'EMD001', defName: '冲床日常保养', equipCode: 'DJ001', equipmentType: '冲压设备', maintenanceType: '日常保养', maintenanceContent: '清洁,润滑,紧固', maintenanceCycle: '1', remindBefore: 0, status: '启用', remark: '' },
-  { id: 2, defNo: 'EMD002', defName: '冲床一级保养', equipCode: 'DJ001', equipmentType: '冲压设备', maintenanceType: '一级保养', maintenanceContent: '清洗,润滑,调整,紧固', maintenanceCycle: '30', remindBefore: 3, status: '启用', remark: '' },
-  { id: 3, defNo: 'EMD003', defName: '折弯机日常保养', equipCode: 'DJ003', equipmentType: '折弯设备', maintenanceType: '日常保养', maintenanceContent: '清洁,润滑,检查', maintenanceCycle: '1', remindBefore: 0, status: '启用', remark: '' },
-  { id: 4, defNo: 'EMD004', defName: '折弯机一级保养', equipCode: 'DJ003', equipmentType: '折弯设备', maintenanceType: '一级保养', maintenanceContent: '清洗,润滑,调整', maintenanceCycle: '30', remindBefore: 3, status: '启用', remark: '' },
-  { id: 5, defNo: 'EMD005', defName: '激光切割机日常保养', equipCode: 'DJ004', equipmentType: '切割设备', maintenanceType: '日常保养', maintenanceContent: '清洁镜片,检查冷却水', maintenanceCycle: '1', remindBefore: 0, status: '启用', remark: '' },
-  { id: 6, defNo: 'EMD006', defName: '激光切割机一级保养', equipCode: 'DJ004', equipmentType: '切割设备', maintenanceType: '一级保养', maintenanceContent: '光路校准,冷却系统维护', maintenanceCycle: '30', remindBefore: 3, status: '启用', remark: '' },
-  { id: 7, defNo: 'EMD007', defName: '焊接设备日常保养', equipCode: 'DJ005', equipmentType: '焊接设备', maintenanceType: '日常保养', maintenanceContent: '清洁电极,检查冷却水', maintenanceCycle: '1', remindBefore: 0, status: '启用', remark: '' },
-  { id: 8, defNo: 'EMD008', defName: '喷涂设备日常保养', equipCode: 'DJ006', equipmentType: '喷涂设备', maintenanceType: '日常保养', maintenanceContent: '清洁喷嘴,清理回收系统', maintenanceCycle: '1', remindBefore: 0, status: '启用', remark: '' },
-  { id: 9, defNo: 'EMD009', defName: '搪瓷炉日常保养', equipCode: 'DJ007', equipmentType: '搪瓷设备', maintenanceType: '日常保养', maintenanceContent: '清洁炉膛,检查密封', maintenanceCycle: '1', remindBefore: 0, status: '启用', remark: '' },
-  { id: 10, defNo: 'EMD010', defName: '冷媒充注机日常保养', equipCode: 'DJ008', equipmentType: '充注设备', maintenanceType: '日常保养', maintenanceContent: '检查管路,校准称重', maintenanceCycle: '1', remindBefore: 0, status: '启用', remark: '' },
+  { id: 1, defNo: 'EMD001', defName: '冲压设备日常保养', equipCategory: 'EC001', categoryName: '冲压设备', maintenanceType: '日常保养', maintenanceContent: '清洁,润滑,紧固', maintenanceCycle: '1', remindBefore: 0, status: '启用', remark: '' },
+  { id: 2, defNo: 'EMD002', defName: '冲压设备一级保养', equipCategory: 'EC001', categoryName: '冲压设备', maintenanceType: '一级保养', maintenanceContent: '清洗,润滑,调整,紧固', maintenanceCycle: '30', remindBefore: 3, status: '启用', remark: '' },
+  { id: 3, defNo: 'EMD003', defName: '折弯设备日常保养', equipCategory: 'EC002', categoryName: '折弯设备', maintenanceType: '日常保养', maintenanceContent: '清洁,润滑,检查', maintenanceCycle: '1', remindBefore: 0, status: '启用', remark: '' },
+  { id: 4, defNo: 'EMD004', defName: '折弯设备一级保养', equipCategory: 'EC002', categoryName: '折弯设备', maintenanceType: '一级保养', maintenanceContent: '清洗,润滑,调整', maintenanceCycle: '30', remindBefore: 3, status: '启用', remark: '' },
+  { id: 5, defNo: 'EMD005', defName: '切割设备日常保养', equipCategory: 'EC003', categoryName: '切割设备', maintenanceType: '日常保养', maintenanceContent: '清洁镜片,检查冷却水', maintenanceCycle: '1', remindBefore: 0, status: '启用', remark: '' },
+  { id: 6, defNo: 'EMD006', defName: '切割设备一级保养', equipCategory: 'EC003', categoryName: '切割设备', maintenanceType: '一级保养', maintenanceContent: '光路校准,冷却系统维护', maintenanceCycle: '30', remindBefore: 3, status: '启用', remark: '' },
+  { id: 7, defNo: 'EMD007', defName: '焊接设备日常保养', equipCategory: 'EC004', categoryName: '焊接设备', maintenanceType: '日常保养', maintenanceContent: '清洁电极,检查冷却水', maintenanceCycle: '1', remindBefore: 0, status: '启用', remark: '' },
+  { id: 8, defNo: 'EMD008', defName: '喷涂设备日常保养', equipCategory: 'EC005', categoryName: '喷涂设备', maintenanceType: '日常保养', maintenanceContent: '清洁喷嘴,清理回收系统', maintenanceCycle: '1', remindBefore: 0, status: '启用', remark: '' },
+  { id: 9, defNo: 'EMD009', defName: '搪瓷设备日常保养', equipCategory: 'EC006', categoryName: '搪瓷设备', maintenanceType: '日常保养', maintenanceContent: '清洁炉膛,检查密封', maintenanceCycle: '1', remindBefore: 0, status: '启用', remark: '' },
+  { id: 10, defNo: 'EMD010', defName: '充注设备日常保养', equipCategory: 'EC007', categoryName: '充注设备', maintenanceType: '日常保养', maintenanceContent: '检查管路,校准称重', maintenanceCycle: '1', remindBefore: 0, status: '启用', remark: '' },
 ]
 
 /* ---- 周转箱定义 ---- */
@@ -752,6 +752,12 @@ export const mockBomList = [
       { id: 603, materialNo: '124210028X01-003', materialName: 'LCD显示面板', qty: 1 },
     ],
   },
+]
+
+/* ---- 打印模板 ---- */
+export const mockPrintTemplateList = [
+  { id: 1, code: 'PT001', name: '总装成品标签模板', category: '总装成品模板', scene: '总装工单打印条码、成品追溯', status: '启用', remark: '60mm×40mm 不干胶标签' },
+  { id: 2, code: 'PT002', name: '前工序流转卡模板', category: '前工序完工流转卡', scene: '前工序报工打印流转卡、随工单', status: '启用', remark: 'A5 卡片纸' },
 ]
 
 /* ==================== 系统管理 ==================== */
