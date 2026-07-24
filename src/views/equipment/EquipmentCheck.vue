@@ -52,44 +52,47 @@
     </a-modal>
 
     <!-- 点检详情弹窗 -->
-    <a-modal v-model:open="detailVisible" title="点检详情" :footer="null" width="700">
+    <a-modal v-model:open="detailVisible" title="点检详情" :footer="null" width="900">
       <template v-if="detailData">
-        <a-descriptions :column="3" size="small" bordered style="margin-bottom:16px">
+        <a-descriptions :column="4" size="small" bordered style="margin-bottom:16px">
           <a-descriptions-item label="点检单号" :span="2">{{ detailData.checkNo }}</a-descriptions-item>
+          <a-descriptions-item label="设备编码">{{ detailData.equipCode }}</a-descriptions-item>
+          <a-descriptions-item label="设备名称">{{ detailData.equipName }}</a-descriptions-item>
+          <a-descriptions-item label="结论" :span="2">
+            <span v-if="detailData.items?.every(i => i.result === '正常')" style="color:#52c41a;font-weight:600">全部 PASS</span>
+            <span v-else style="color:#ff4d4f;font-weight:600">有 NG 项</span>
+          </a-descriptions-item>
           <a-descriptions-item label="状态"><StatusTag :status="detailData.status" /></a-descriptions-item>
         </a-descriptions>
         <table class="report-table">
           <thead>
             <tr>
-              <th style="width:80px">设备编码</th>
-              <th style="width:120px">设备名称</th>
-              <th style="width:100px">点检项目</th>
-              <th style="width:140px">点检标准</th>
-              <th style="width:70px">结果</th>
-              <th style="width:70px">点检人</th>
-              <th>备注</th>
+              <th style="width:40px">序号</th>
+              <th style="min-width:110px">检验项目</th>
+              <th style="min-width:120px">检验标准</th>
+              <th style="width:90px">检验结论</th>
+              <th style="width:80px">检验人</th>
+              <th style="width:150px">检验时间</th>
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <td>{{ detailData.equipCode }}</td>
-              <td>{{ detailData.equipName }}</td>
-              <td>{{ detailData.project }}</td>
-              <td style="font-size:11px">{{ detailData.standard }}</td>
-              <td><a-tag :color="detailData.result === '正常' ? 'success' : 'error'">{{ detailData.result }}</a-tag></td>
-              <td>{{ detailData.checker }}</td>
-              <td>{{ detailData.remark || '-' }}</td>
+            <tr v-for="(item, idx) in detailData.items" :key="idx">
+              <td style="text-align:center">{{ idx + 1 }}</td>
+              <td>{{ item.project }}</td>
+              <td style="font-size:12px">{{ item.standard }}</td>
+              <td><a-tag :color="item.result === '正常' ? 'success' : 'error'">{{ item.result === '正常' ? 'PASS' : 'NG' }}</a-tag></td>
+              <td>{{ item.checker }}</td>
+              <td>{{ item.checkTime }}</td>
             </tr>
           </tbody>
         </table>
-        <div style="margin-top:8px;font-size:12px;color:#999">点检时间：{{ detailData.checkTime }}</div>
       </template>
     </a-modal>
   </div>
 </template>
 
 <script setup>
-import { ref, reactive, onMounted } from 'vue'
+import { ref, reactive, computed, onMounted } from 'vue'
 import { message } from 'ant-design-vue'
 import SearchPanel from '@/components/SearchPanel.vue'
 import AppTable from '@/components/AppTable.vue'
@@ -116,13 +119,9 @@ const columns = [
   { title: '点检单号', dataIndex: 'checkNo', width: 150 },
   { title: '设备编码', dataIndex: 'equipCode', width: 110 },
   { title: '设备名称', dataIndex: 'equipName', width: 130 },
-  { title: '点检项目', dataIndex: 'project', width: 120 },
-  { title: '点检标准', dataIndex: 'standard', width: 150 },
-  { title: '点检结果', dataIndex: 'result', width: 90 },
-  { title: '点检人', dataIndex: 'checker', width: 90 },
+  { title: '结论', dataIndex: 'result', width: 80 },
   { title: '点检时间', dataIndex: 'checkTime', width: 170 },
   { title: '状态', dataIndex: 'status', width: 80 },
-  { title: '备注', dataIndex: 'remark', ellipsis: true },
   { title: '操作', dataIndex: 'action', width: 80, fixed: 'right' },
 ]
 
@@ -181,6 +180,11 @@ onRefresh()
 </script>
 
 <style scoped>
+.report-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 12px; border-radius: 6px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+.report-table th { background: #f0f5ff; color: #1a1a1a; font-weight: 600; padding: 8px 10px; border-bottom: 2px solid #d6e4ff; text-align: center; font-size: 12px; }
+.report-table td { padding: 8px 10px; border-bottom: 1px solid #f0f0f0; text-align: center; color: #333; }
+.report-table tbody tr:last-child td { border-bottom: none; }
+.report-table tbody tr:hover td { background: #f5f5ff; }
 .equip-info-bar { background: #f6f8fa; padding: 8px 12px; border-radius: 6px; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; font-size: 13px; }
 .check-item-row { padding: 10px 0; border-bottom: 1px solid #f0f0f0; }
 .check-item-row:last-child { border-bottom: none; }

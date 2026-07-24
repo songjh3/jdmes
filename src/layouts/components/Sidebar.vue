@@ -99,9 +99,8 @@
       <a-sub-menu key="tooling">
         <template #title><span><skin-outlined /><span>模具管理</span></span></template>
         <a-menu-item key="/tooling">模具台账</a-menu-item>
-        <a-menu-item key="/tooling/record">上机/下机记录</a-menu-item>
-        <a-menu-item key="/tooling/check">模具点检</a-menu-item>
-        <a-menu-item key="/tooling/maintenance">维保计划</a-menu-item>
+        <a-menu-item key="/tooling/record">上/下机点检</a-menu-item>
+        <a-menu-item key="/tooling/maintenance">摸具保养</a-menu-item>
       </a-sub-menu>
 
       <!-- 库存管理 -->

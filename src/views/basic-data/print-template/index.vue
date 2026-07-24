@@ -18,6 +18,18 @@
         </template>
       </AppTable>
     </a-card>
+
+    <!-- 预览弹窗 -->
+    <a-modal v-model:open="previewVisible" :title="previewTitle" :width="800" :bodyStyle="{ padding: 0 }">
+      <iframe v-if="previewVisible" ref="iframeRef" :src="previewUrl" style="width:100%;height:70vh;border:none;" />
+      <template #footer>
+        <a-button @click="previewVisible = false">关闭</a-button>
+        <a-button type="primary" @click="onPrint">
+          <template #icon><printer-outlined /></template>
+          打印
+        </a-button>
+      </template>
+    </a-modal>
   </div>
 </template>
 
@@ -25,12 +37,14 @@
 import { ref, reactive } from 'vue'
 import { useRouter } from 'vue-router'
 import { message } from 'ant-design-vue'
+import { PrinterOutlined } from '@ant-design/icons-vue'
 import SearchPanel from '@/components/SearchPanel.vue'
 import AppTable from '@/components/AppTable.vue'
 import { useTableData } from '@/composables/useTableData'
 import { getPrintTemplateList } from '@/api/modules/basic-data'
 
 const router = useRouter()
+const iframeRef = ref(null)
 const query = reactive({ name: '', category: '' })
 const categoryOptions = [
   { label: '全部', value: '' },
@@ -49,11 +63,25 @@ const columns = [
   { title: '操作', dataIndex: 'action', width: 130, fixed: 'right' },
 ]
 
+const previewVisible = ref(false)
+const previewUrl = ref('')
+const previewTitle = ref('')
+
 function onPreview(record) {
   if (record.category === '总装成品模板') {
-    router.push('/basic-data/print-template/preview-assembly')
+    previewUrl.value = new URL('./template-assembly.html', import.meta.url).href
+    previewTitle.value = '总装成品标签 — 预览'
   } else {
-    router.push('/basic-data/print-template/preview-preprocess')
+    previewUrl.value = new URL('./template-preprocess.html', import.meta.url).href
+    previewTitle.value = '前工序完工流转卡 — 预览'
+  }
+  previewVisible.value = true
+}
+
+function onPrint() {
+  const iframe = iframeRef.value
+  if (iframe && iframe.contentWindow) {
+    iframe.contentWindow.print()
   }
 }
 

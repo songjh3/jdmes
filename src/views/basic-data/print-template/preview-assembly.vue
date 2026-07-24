@@ -1,9 +1,7 @@
 <template>
   <div class="preview-page">
-    <!-- 顶部操作栏 -->
     <div class="toolbar">
-      <a-button @click="$router.back()" style="margin-right:12px"><left-outlined /> 返回</a-button>
-      <span class="toolbar-title">总装成品模板 — 预览</span>
+      <span class="toolbar-title">总装成品标签 — 预览</span>
       <div style="flex:1"></div>
       <a-button type="primary" size="large" @click="onPrint" style="display:flex;align-items:center;gap:6px">
         <printer-outlined /> 打印
@@ -12,61 +10,112 @@
       <span style="margin-left:4px;color:#999;font-size:13px">份</span>
     </div>
 
-    <!-- 打印区域 -->
     <div ref="printArea" class="print-area">
-      <!-- 单个标签（模拟60×40不干胶, 横排2列） -->
-      <div v-for="n in (showAll ? printQty : 1)" :key="n" class="label-tag">
+      <div v-for="n in printQty" :key="n" class="label">
+        <!-- 顶部装饰条 -->
+        <div class="label-top-bar"></div>
+
+        <!-- 公司信息 -->
         <div class="label-header">
-          <div class="label-company">XX智能制造有限公司</div>
-          <div class="label-title">总装成品标签</div>
+          <div class="company-name">XX智能制造有限公司</div>
+          <div class="label-type">成品标签</div>
         </div>
-        <div class="label-barcode">
-          <svg viewBox="0 0 300 50" width="100%" height="40">
-            <rect x="0" y="0" width="3" height="40" fill="#000"/><rect x="5" y="0" width="1" height="40" fill="#000"/>
-            <rect x="8" y="0" width="4" height="40" fill="#000"/><rect x="14" y="0" width="1" height="40" fill="#000"/>
-            <rect x="17" y="0" width="2" height="40" fill="#000"/><rect x="21" y="0" width="3" height="40" fill="#000"/>
-            <rect x="26" y="0" width="1" height="40" fill="#000"/><rect x="29" y="0" width="4" height="40" fill="#000"/>
-            <rect x="35" y="0" width="1" height="40" fill="#000"/><rect x="38" y="0" width="2" height="40" fill="#000"/>
-            <rect x="42" y="0" width="3" height="40" fill="#000"/><rect x="47" y="0" width="1" height="40" fill="#000"/>
-            <rect x="50" y="0" width="4" height="40" fill="#000"/><rect x="56" y="0" width="1" height="40" fill="#000"/>
-            <rect x="59" y="0" width="2" height="40" fill="#000"/><rect x="63" y="0" width="3" height="40" fill="#000"/>
-            <rect x="68" y="0" width="1" height="40" fill="#000"/><rect x="71" y="0" width="4" height="40" fill="#000"/>
-            <rect x="77" y="0" width="2" height="40" fill="#000"/><rect x="81" y="0" width="3" height="40" fill="#000"/>
-            <rect x="86" y="0" width="1" height="40" fill="#000"/><rect x="89" y="0" width="2" height="40" fill="#000"/>
-            <rect x="93" y="0" width="4" height="40" fill="#000"/><rect x="99" y="0" width="1" height="40" fill="#000"/>
-            <rect x="102" y="0" width="3" height="40" fill="#000"/><rect x="107" y="0" width="2" height="40" fill="#000"/>
-            <rect x="111" y="0" width="1" height="40" fill="#000"/><rect x="114" y="0" width="4" height="40" fill="#000"/>
-            <rect x="120" y="0" width="1" height="40" fill="#000"/><rect x="123" y="0" width="3" height="40" fill="#000"/>
-            <rect x="128" y="0" width="2" height="40" fill="#000"/><rect x="132" y="0" width="1" height="40" fill="#000"/>
-            <rect x="135" y="0" width="4" height="40" fill="#000"/><rect x="141" y="0" width="2" height="40" fill="#000"/>
-            <rect x="145" y="0" width="3" height="40" fill="#000"/><rect x="150" y="0" width="1" height="40" fill="#000"/>
-            <rect x="153" y="0" width="2" height="40" fill="#000"/><rect x="157" y="0" width="4" height="40" fill="#000"/>
-            <rect x="163" y="0" width="1" height="40" fill="#000"/><rect x="166" y="0" width="3" height="40" fill="#000"/>
-            <rect x="171" y="0" width="2" height="40" fill="#000"/><rect x="175" y="0" width="1" height="40" fill="#000"/>
-            <rect x="178" y="0" width="4" height="40" fill="#000"/><rect x="184" y="0" width="1" height="40" fill="#000"/>
-            <rect x="187" y="0" width="3" height="40" fill="#000"/><rect x="192" y="0" width="2" height="40" fill="#000"/>
-            <rect x="196" y="0" width="1" height="40" fill="#000"/><rect x="199" y="0" width="4" height="40" fill="#000"/>
-            <rect x="205" y="0" width="2" height="40" fill="#000"/><rect x="209" y="0" width="3" height="40" fill="#000"/>
-            <rect x="214" y="0" width="1" height="40" fill="#000"/><rect x="217" y="0" width="2" height="40" fill="#000"/>
-            <rect x="221" y="0" width="4" height="40" fill="#000"/><rect x="227" y="0" width="1" height="40" fill="#000"/>
-            <rect x="230" y="0" width="3" height="40" fill="#000"/><rect x="235" y="0" width="2" height="40" fill="#000"/>
-            <rect x="239" y="0" width="1" height="40" fill="#000"/><rect x="242" y="0" width="4" height="40" fill="#000"/>
-            <rect x="248" y="0" width="1" height="40" fill="#000"/><rect x="251" y="0" width="3" height="40" fill="#000"/>
-            <rect x="256" y="0" width="2" height="40" fill="#000"/><rect x="260" y="0" width="1" height="40" fill="#000"/>
-            <rect x="263" y="0" width="4" height="40" fill="#000"/><rect x="269" y="0" width="2" height="40" fill="#000"/>
-            <rect x="273" y="0" width="3" height="40" fill="#000"/><rect x="278" y="0" width="1" height="40" fill="#000"/>
-            <rect x="281" y="0" width="2" height="40" fill="#000"/><rect x="285" y="0" width="4" height="40" fill="#000"/>
-            <rect x="291" y="0" width="2" height="40" fill="#000"/><rect x="295" y="0" width="3" height="40" fill="#000"/>
+
+        <!-- SN + 条形码 -->
+        <div class="barcode-section">
+          <svg class="barcode" viewBox="0 0 280 60" width="240" height="52">
+            <!-- 模拟真实条形码 -->
+            <rect x="0" y="0" width="2" height="50" fill="#000"/>
+            <rect x="4" y="0" width="1" height="50" fill="#000"/>
+            <rect x="7" y="0" width="3" height="50" fill="#000"/>
+            <rect x="12" y="0" width="1" height="50" fill="#000"/>
+            <rect x="15" y="0" width="2" height="50" fill="#000"/>
+            <rect x="19" y="0" width="1" height="50" fill="#000"/>
+            <rect x="22" y="0" width="3" height="50" fill="#000"/>
+            <rect x="27" y="0" width="2" height="50" fill="#000"/>
+            <rect x="31" y="0" width="1" height="50" fill="#000"/>
+            <rect x="34" y="0" width="2" height="50" fill="#000"/>
+            <rect x="38" y="0" width="3" height="50" fill="#000"/>
+            <rect x="43" y="0" width="1" height="50" fill="#000"/>
+            <rect x="46" y="0" width="2" height="50" fill="#000"/>
+            <rect x="50" y="0" width="1" height="50" fill="#000"/>
+            <rect x="53" y="0" width="3" height="50" fill="#000"/>
+            <rect x="58" y="0" width="2" height="50" fill="#000"/>
+            <rect x="62" y="0" width="1" height="50" fill="#000"/>
+            <rect x="65" y="0" width="2" height="50" fill="#000"/>
+            <rect x="69" y="0" width="3" height="50" fill="#000"/>
+            <rect x="74" y="0" width="1" height="50" fill="#000"/>
+            <rect x="77" y="0" width="2" height="50" fill="#000"/>
+            <rect x="81" y="0" width="1" height="50" fill="#000"/>
+            <rect x="84" y="0" width="3" height="50" fill="#000"/>
+            <rect x="89" y="0" width="2" height="50" fill="#000"/>
+            <rect x="93" y="0" width="1" height="50" fill="#000"/>
+            <rect x="96" y="0" width="2" height="50" fill="#000"/>
+            <rect x="100" y="0" width="3" height="50" fill="#000"/>
+            <rect x="105" y="0" width="1" height="50" fill="#000"/>
+            <rect x="108" y="0" width="2" height="50" fill="#000"/>
+            <rect x="112" y="0" width="1" height="50" fill="#000"/>
+            <rect x="115" y="0" width="3" height="50" fill="#000"/>
+            <rect x="120" y="0" width="2" height="50" fill="#000"/>
+            <rect x="124" y="0" width="1" height="50" fill="#000"/>
+            <rect x="127" y="0" width="2" height="50" fill="#000"/>
+            <rect x="131" y="0" width="3" height="50" fill="#000"/>
+            <rect x="136" y="0" width="1" height="50" fill="#000"/>
+            <rect x="139" y="0" width="2" height="50" fill="#000"/>
+            <rect x="143" y="0" width="1" height="50" fill="#000"/>
+            <rect x="146" y="0" width="3" height="50" fill="#000"/>
+            <rect x="151" y="0" width="2" height="50" fill="#000"/>
+            <rect x="155" y="0" width="1" height="50" fill="#000"/>
+            <rect x="158" y="0" width="2" height="50" fill="#000"/>
+            <rect x="162" y="0" width="3" height="50" fill="#000"/>
+            <rect x="167" y="0" width="1" height="50" fill="#000"/>
+            <rect x="170" y="0" width="2" height="50" fill="#000"/>
+            <rect x="174" y="0" width="1" height="50" fill="#000"/>
+            <rect x="177" y="0" width="3" height="50" fill="#000"/>
+            <rect x="182" y="0" width="2" height="50" fill="#000"/>
+            <rect x="186" y="0" width="1" height="50" fill="#000"/>
+            <rect x="189" y="0" width="2" height="50" fill="#000"/>
+            <rect x="193" y="0" width="3" height="50" fill="#000"/>
+            <rect x="198" y="0" width="1" height="50" fill="#000"/>
+            <rect x="201" y="0" width="2" height="50" fill="#000"/>
+            <rect x="205" y="0" width="1" height="50" fill="#000"/>
+            <rect x="208" y="0" width="3" height="50" fill="#000"/>
+            <rect x="213" y="0" width="2" height="50" fill="#000"/>
+            <rect x="217" y="0" width="1" height="50" fill="#000"/>
+            <rect x="220" y="0" width="2" height="50" fill="#000"/>
+            <rect x="224" y="0" width="3" height="50" fill="#000"/>
+            <rect x="229" y="0" width="1" height="50" fill="#000"/>
+            <rect x="232" y="0" width="2" height="50" fill="#000"/>
+            <rect x="236" y="0" width="1" height="50" fill="#000"/>
+            <rect x="239" y="0" width="3" height="50" fill="#000"/>
+            <rect x="244" y="0" width="2" height="50" fill="#000"/>
+            <rect x="248" y="0" width="1" height="50" fill="#000"/>
+            <rect x="251" y="0" width="2" height="50" fill="#000"/>
+            <rect x="255" y="0" width="3" height="50" fill="#000"/>
+            <rect x="260" y="0" width="1" height="50" fill="#000"/>
+            <rect x="263" y="0" width="2" height="50" fill="#000"/>
+            <rect x="267" y="0" width="1" height="50" fill="#000"/>
+            <rect x="270" y="0" width="3" height="50" fill="#000"/>
+            <rect x="275" y="0" width="2" height="50" fill="#000"/>
           </svg>
-          <div class="barcode-text">0032001005000005</div>
+          <div class="sn-text">SN: KR2026072400001</div>
         </div>
-        <div class="label-body">
-          <div class="label-row"><span class="label-key">成品名称</span><span class="label-val">热泵热水机(KR16/250DN5W-D8)</span></div>
-          <div class="label-row"><span class="label-key">物料编码</span><span class="label-val">0032001005000005</span></div>
-          <div class="label-row"><span class="label-key">工单号</span><span class="label-val">WO20260724001</span></div>
-          <div class="label-row"><span class="label-key">生产日期</span><span class="label-val">2026-07-24</span></div>
-          <div class="label-row"><span class="label-key">数量</span><span class="label-val">50</span><span style="color:#999;font-size:10px;margin-left:4px">台</span></div>
-          <div class="label-row"><span class="label-key">检验状态</span><span class="label-val" style="color:#52c41a">合格 ✔</span></div>
+
+        <!-- 信息区 -->
+        <div class="info-grid">
+          <div class="info-item">
+            <span class="info-label">产品型号</span>
+            <span class="info-value">KR16/250DN5W-D8</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">生产日期</span>
+            <span class="info-value">2026-07-24</span>
+          </div>
+        </div>
+
+        <!-- 底部装饰 -->
+        <div class="label-footer">
+          <span class="footer-text">检验合格</span>
         </div>
       </div>
     </div>
@@ -75,69 +124,127 @@
 
 <script setup>
 import { ref } from 'vue'
-import { LeftOutlined, PrinterOutlined } from '@ant-design/icons-vue'
+import { PrinterOutlined } from '@ant-design/icons-vue'
 
 const printArea = ref(null)
 const printQty = ref(1)
-const showAll = ref(false)
 
 function onPrint() {
-  showAll.value = true
-  // 打印份数用 CSS 重复
   document.title = '总装成品标签'
-  setTimeout(() => {
-    window.print()
-    showAll.value = false
-  }, 100)
+  setTimeout(() => window.print(), 100)
 }
 </script>
 
 <style scoped>
-.preview-page { background: #f0f2f5; min-height: 100vh; padding-bottom: 40px; }
+.preview-page {
+  background: #f5f5f5;
+  min-height: 100vh;
+}
 .toolbar {
-  background: #fff; padding: 12px 24px; display: flex; align-items: center;
-  position: sticky; top: 0; z-index: 100; box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  background: #fff;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
 }
 .toolbar-title { font-size: 16px; font-weight: 600; color: #333; }
 
 .print-area {
-  padding: 24px;
+  padding: 32px;
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 24px;
   justify-content: center;
 }
-.label-tag {
-  width: 280px;
+
+.label {
+  width: 300px;
   background: #fff;
-  border: 1px solid #e0e0e0;
-  border-radius: 4px;
-  padding: 12px;
-  font-size: 11px;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-  page-break-inside: avoid;
-  break-inside: avoid;
+  border: 1px solid #e8e8e8;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
 }
+
+.label-top-bar {
+  height: 6px;
+  background: linear-gradient(90deg, #1890ff, #36cfc9);
+}
+
 .label-header {
   text-align: center;
-  border-bottom: 1px dashed #ddd;
-  padding-bottom: 6px;
-  margin-bottom: 8px;
+  padding: 16px 16px 12px;
+  border-bottom: 1px dashed #e8e8e8;
 }
-.label-company { font-size: 10px; color: #999; }
-.label-title { font-size: 13px; font-weight: 700; color: #1a1a1a; margin-top: 2px; }
-.label-barcode { text-align: center; margin-bottom: 8px; }
-.barcode-text { font-family: 'Courier New', monospace; font-size: 11px; color: #333; letter-spacing: 2px; }
-.label-body { }
-.label-row { display: flex; justify-content: space-between; line-height: 20px; }
-.label-key { color: #999; }
-.label-val { color: #333; font-weight: 500; text-align: right; }
+.company-name {
+  font-size: 11px;
+  color: #999;
+  letter-spacing: 1px;
+}
+.label-type {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-top: 4px;
+}
 
-/* 打印样式 */
+.barcode-section {
+  padding: 16px;
+  text-align: center;
+  background: #fafafa;
+}
+.barcode { display: block; margin: 0 auto; }
+.sn-text {
+  font-family: 'Courier New', monospace;
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  margin-top: 8px;
+  letter-spacing: 1.5px;
+}
+
+.info-grid {
+  padding: 16px;
+}
+.info-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+.info-item:last-child { border-bottom: none; }
+.info-label {
+  font-size: 13px;
+  color: #999;
+}
+.info-value {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+}
+
+.label-footer {
+  padding: 10px 16px;
+  background: linear-gradient(90deg, #f6ffed, #e6fffb);
+  text-align: center;
+  border-top: 1px dashed #b7eb8f;
+}
+.footer-text {
+  font-size: 12px;
+  font-weight: 600;
+  color: #52c41a;
+  letter-spacing: 4px;
+}
+
 @media print {
   .toolbar { display: none !important; }
-  .preview-page { background: #fff; padding: 0; }
-  .print-area { padding: 8px; gap: 6px; }
-  .label-tag { border: 1px solid #ccc; box-shadow: none; page-break-inside: avoid; }
+  .preview-page { background: #fff; }
+  .print-area { padding: 12px; gap: 12px; }
+  .label { box-shadow: none; border: 1px solid #ccc; page-break-inside: avoid; }
 }
 </style>

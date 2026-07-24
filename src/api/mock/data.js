@@ -407,44 +407,314 @@ export const mockEquipmentList = [
 
 /* ---- 设备点检 ---- */
 export const mockEquipmentCheckList = [
-  { id: 1, checkNo: 'DEC202607001', equipCode: 'DJ001', equipName: '数控冲床1号', project: '日常点检', standard: '润滑油位,模具间隙,安全装置', result: '正常', checker: '操作员A', checkTime: '2026-07-23 08:00:00', status: '已完成', remark: '' },
-  { id: 2, checkNo: 'DEC202607002', equipCode: 'DJ002', equipName: '数控冲床2号', project: '日常点检', standard: '润滑油位,模具间隙,安全装置', result: '正常', checker: '操作员B', checkTime: '2026-07-23 08:00:00', status: '已完成', remark: '' },
-  { id: 3, checkNo: 'DEC202607003', equipCode: 'DJ003', equipName: '液压折弯机', project: '日常点检', standard: '液压油位,模具状态,安全光栅', result: '异常', checker: '操作员C', checkTime: '2026-07-23 08:15:00', status: '已完成', remark: '液压油位偏低' },
-  { id: 4, checkNo: 'DEC202607004', equipCode: 'DJ004', equipName: '激光切割机', project: '日常点检', standard: '冷却水位,镜片清洁度,气体压力', result: '正常', checker: '操作员A', checkTime: '2026-07-23 08:30:00', status: '已完成', remark: '' },
-  { id: 5, checkNo: 'DEC202607005', equipCode: 'DJ005', equipName: '点焊机1号', project: '日常点检', standard: '电极头磨损,冷却水,气路', result: '正常', checker: '操作员D', checkTime: '2026-07-23 08:00:00', status: '已完成', remark: '' },
-  { id: 6, checkNo: 'DEC202607006', equipCode: 'DJ006', equipName: '喷涂线1号', project: '日常点检', standard: '喷嘴状态,供粉系统,回收系统', result: '正常', checker: '操作员E', checkTime: '2026-07-23 08:00:00', status: '已完成', remark: '' },
-  { id: 7, checkNo: 'DEC202607007', equipCode: 'DJ007', equipName: '搪瓷炉1号', project: '日常点检', standard: '温度曲线,炉门密封,排风系统', result: '正常', checker: '操作员F', checkTime: '2026-07-23 08:00:00', status: '已完成', remark: '' },
-  { id: 8, checkNo: 'DEC202607008', equipCode: 'DJ008', equipName: '冷媒充注机', project: '日常点检', standard: '冷媒压力,称重精度,管路密封', result: '正常', checker: '操作员G', checkTime: '2026-07-23 08:00:00', status: '已完成', remark: '' },
-  { id: 9, checkNo: 'DEC202607009', equipCode: 'DJ010', equipName: '打包机1号', project: '日常点检', standard: '打包带余量,加热温度,捆扎力度', result: '正常', checker: '操作员H', checkTime: '2026-07-23 08:00:00', status: '已完成', remark: '' },
-  { id: 10, checkNo: 'DEC202607010', equipCode: 'DJ011', equipName: '空压机', project: '日常点检', standard: '油位,气压,滤芯状态', result: '正常', checker: '操作员A', checkTime: '2026-07-23 08:00:00', status: '已完成', remark: '' },
+  {
+    id: 1, checkNo: 'DEC202607001', equipCode: 'DJ001', equipName: '数控冲床1号', status: '已完成',
+    items: [
+      { project: '润滑油位检查', standard: '油位在标尺上下线之间', result: '正常', checker: '操作员A', checkTime: '2026-07-23 08:00:00' },
+      { project: '模具间隙检测', standard: '间隙≤0.5mm', result: '正常', checker: '操作员A', checkTime: '2026-07-23 08:02:00' },
+      { project: '安全装置测试', standard: '急停/光幕灵敏有效', result: '正常', checker: '操作员A', checkTime: '2026-07-23 08:05:00' },
+      { project: '气压检查', standard: '0.5-0.7MPa', result: '正常', checker: '操作员A', checkTime: '2026-07-23 08:08:00' },
+      { project: '运行声音检查', standard: '无异响、无异常振动', result: '正常', checker: '操作员A', checkTime: '2026-07-23 08:10:00' },
+    ],
+  },
+  {
+    id: 2, checkNo: 'DEC202607002', equipCode: 'DJ002', equipName: '数控冲床2号', status: '已完成',
+    items: [
+      { project: '润滑油位检查', standard: '油位在标尺上下线之间', result: '正常', checker: '操作员B', checkTime: '2026-07-23 08:00:00' },
+      { project: '模具间隙检测', standard: '间隙≤0.5mm', result: '正常', checker: '操作员B', checkTime: '2026-07-23 08:03:00' },
+      { project: '安全装置测试', standard: '急停/光幕灵敏有效', result: '正常', checker: '操作员B', checkTime: '2026-07-23 08:05:00' },
+      { project: '气压检查', standard: '0.5-0.7MPa', result: '正常', checker: '操作员B', checkTime: '2026-07-23 08:08:00' },
+      { project: '运行声音检查', standard: '无异响、无异常振动', result: '正常', checker: '操作员B', checkTime: '2026-07-23 08:10:00' },
+    ],
+  },
+  {
+    id: 3, checkNo: 'DEC202607003', equipCode: 'DJ003', equipName: '液压折弯机', status: '已完成',
+    items: [
+      { project: '液压油位检查', standard: '油位≥红线', result: '异常', checker: '操作员C', checkTime: '2026-07-23 08:15:00' },
+      { project: '模具状态确认', standard: '模具无裂纹/磨损', result: '正常', checker: '操作员C', checkTime: '2026-07-23 08:18:00' },
+      { project: '安全光栅测试', standard: '遮光时立即停机', result: '异常', checker: '操作员C', checkTime: '2026-07-23 08:20:00' },
+      { project: '油管密封检查', standard: '无渗漏', result: '正常', checker: '操作员C', checkTime: '2026-07-23 08:22:00' },
+      { project: '压力表校验', standard: '示值误差≤±1%', result: '正常', checker: '操作员C', checkTime: '2026-07-23 08:25:00' },
+    ],
+  },
+  {
+    id: 4, checkNo: 'DEC202607004', equipCode: 'DJ004', equipName: '激光切割机', status: '已完成',
+    items: [
+      { project: '冷却水位检查', standard: '水位在上下线之间', result: '正常', checker: '操作员A', checkTime: '2026-07-23 08:30:00' },
+      { project: '镜片清洁度确认', standard: '无污渍、无划痕', result: '正常', checker: '操作员A', checkTime: '2026-07-23 08:32:00' },
+      { project: '气体压力检测', standard: '0.8-1.2MPa', result: '正常', checker: '操作员A', checkTime: '2026-07-23 08:35:00' },
+      { project: '光路校准检查', standard: '焦点位置正确', result: '正常', checker: '操作员A', checkTime: '2026-07-23 08:38:00' },
+      { project: '排烟系统测试', standard: '排烟顺畅无堵塞', result: '正常', checker: '操作员A', checkTime: '2026-07-23 08:40:00' },
+    ],
+  },
+  {
+    id: 5, checkNo: 'DEC202607005', equipCode: 'DJ005', equipName: '点焊机1号', status: '已完成',
+    items: [
+      { project: '电极头磨损检查', standard: '电极头直径≥8mm', result: '正常', checker: '操作员D', checkTime: '2026-07-23 08:00:00' },
+      { project: '冷却水流量检测', standard: '流量≥5L/min', result: '正常', checker: '操作员D', checkTime: '2026-07-23 08:03:00' },
+      { project: '气路密封测试', standard: '保压30s不下降', result: '正常', checker: '操作员D', checkTime: '2026-07-23 08:06:00' },
+      { project: '焊接电流校准', standard: '偏差≤±5%', result: '正常', checker: '操作员D', checkTime: '2026-07-23 08:10:00' },
+      { project: '接地检查', standard: '接地电阻≤4Ω', result: '正常', checker: '操作员D', checkTime: '2026-07-23 08:12:00' },
+    ],
+  },
+  {
+    id: 6, checkNo: 'DEC202607006', equipCode: 'DJ006', equipName: '喷涂线1号', status: '已完成',
+    items: [
+      { project: '喷嘴状态检查', standard: '喷嘴无堵塞、雾化均匀', result: '正常', checker: '操作员E', checkTime: '2026-07-23 08:00:00' },
+      { project: '供粉系统压力检测', standard: '0.3-0.5MPa', result: '正常', checker: '操作员E', checkTime: '2026-07-23 08:05:00' },
+      { project: '回收系统测试', standard: '回收效率≥95%', result: '正常', checker: '操作员E', checkTime: '2026-07-23 08:10:00' },
+      { project: '通风排风检查', standard: '风速≥0.5m/s', result: '正常', checker: '操作员E', checkTime: '2026-07-23 08:15:00' },
+      { project: '输送链润滑', standard: '链条润滑良好无异响', result: '正常', checker: '操作员E', checkTime: '2026-07-23 08:18:00' },
+    ],
+  },
+  {
+    id: 7, checkNo: 'DEC202607007', equipCode: 'DJ007', equipName: '搪瓷炉1号', status: '已完成',
+    items: [
+      { project: '温度曲线校验', standard: '炉温偏差≤±5℃', result: '正常', checker: '操作员F', checkTime: '2026-07-23 08:00:00' },
+      { project: '炉门密封检查', standard: '密封条完好无破损', result: '正常', checker: '操作员F', checkTime: '2026-07-23 08:08:00' },
+      { project: '排风系统测试', standard: '排风量正常', result: '正常', checker: '操作员F', checkTime: '2026-07-23 08:12:00' },
+      { project: '加热元件检查', standard: '无烧损、电阻正常', result: '正常', checker: '操作员F', checkTime: '2026-07-23 08:15:00' },
+      { project: '保温层检查', standard: '保温层无脱落', result: '正常', checker: '操作员F', checkTime: '2026-07-23 08:18:00' },
+    ],
+  },
+  {
+    id: 8, checkNo: 'DEC202607008', equipCode: 'DJ008', equipName: '冷媒充注机', status: '已完成',
+    items: [
+      { project: '冷媒压力检测', standard: '0.3-0.8MPa', result: '正常', checker: '操作员G', checkTime: '2026-07-23 08:00:00' },
+      { project: '称重精度校准', standard: '偏差≤±5g', result: '正常', checker: '操作员G', checkTime: '2026-07-23 08:05:00' },
+      { project: '管路密封测试', standard: '保压无泄漏', result: '正常', checker: '操作员G', checkTime: '2026-07-23 08:10:00' },
+      { project: '真空度检查', standard: '真空度≤10Pa', result: '正常', checker: '操作员G', checkTime: '2026-07-23 08:15:00' },
+      { project: '安全阀校验', standard: '起跳压力正确', result: '正常', checker: '操作员G', checkTime: '2026-07-23 08:18:00' },
+    ],
+  },
+  {
+    id: 9, checkNo: 'DEC202607009', equipCode: 'DJ010', equipName: '打包机1号', status: '已完成',
+    items: [
+      { project: '打包带余量检查', standard: '余量≥整卷20%', result: '正常', checker: '操作员H', checkTime: '2026-07-23 08:00:00' },
+      { project: '加热温度检测', standard: '120±10℃', result: '正常', checker: '操作员H', checkTime: '2026-07-23 08:03:00' },
+      { project: '捆扎力度测试', standard: '拉力≥50N', result: '正常', checker: '操作员H', checkTime: '2026-07-23 08:06:00' },
+      { project: '切刀状态确认', standard: '刀口锋利无缺口', result: '正常', checker: '操作员H', checkTime: '2026-07-23 08:09:00' },
+      { project: '安全防护检查', standard: '防护罩完好', result: '正常', checker: '操作员H', checkTime: '2026-07-23 08:12:00' },
+    ],
+  },
+  {
+    id: 10, checkNo: 'DEC202607010', equipCode: 'DJ011', equipName: '空压机', status: '已完成',
+    items: [
+      { project: '油位检查', standard: '油位在上下线之间', result: '正常', checker: '操作员A', checkTime: '2026-07-23 08:00:00' },
+      { project: '气压检测', standard: '0.6-0.8MPa', result: '正常', checker: '操作员A', checkTime: '2026-07-23 08:05:00' },
+      { project: '滤芯状态检查', standard: '无堵塞、无破损', result: '正常', checker: '操作员A', checkTime: '2026-07-23 08:10:00' },
+      { project: '冷凝水排放', standard: '排放后无水流出', result: '正常', checker: '操作员A', checkTime: '2026-07-23 08:12:00' },
+      { project: '安全阀测试', standard: '起跳压力≤0.9MPa', result: '正常', checker: '操作员A', checkTime: '2026-07-23 08:15:00' },
+    ],
+  },
 ]
 
 /* ---- 设备巡检 ---- */
 export const mockEquipmentPatrolList = [
-  { id: 1, patrolNo: 'DEP202607001', equipCode: 'DJ001', equipName: '数控冲床1号', patrolType: '定期巡检', patrolContent: '运行状态,异响,温度,振动', result: '正常', patroler: '设备员A', patrolTime: '2026-07-23 10:00:00', status: '已完成', remark: '' },
-  { id: 2, patrolNo: 'DEP202607002', equipCode: 'DJ003', equipName: '液压折弯机', patrolType: '定期巡检', patrolContent: '液压系统,模具状态,精度', result: '异常', patroler: '设备员B', patrolTime: '2026-07-23 10:30:00', status: '已完成', remark: '液压系统压力偏低' },
-  { id: 3, patrolNo: 'DEP202607003', equipCode: 'DJ004', equipName: '激光切割机', patrolType: '定期巡检', patrolContent: '光路系统,冷却系统,气路', result: '正常', patroler: '设备员A', patrolTime: '2026-07-23 11:00:00', status: '已完成', remark: '' },
-  { id: 4, patrolNo: 'DEP202607004', equipCode: 'DJ006', equipName: '喷涂线1号', patrolType: '定期巡检', patrolContent: '喷嘴状态,供粉系统,通风', result: '正常', patroler: '设备员C', patrolTime: '2026-07-23 14:00:00', status: '已完成', remark: '' },
-  { id: 5, patrolNo: 'DEP202607005', equipCode: 'DJ007', equipName: '搪瓷炉1号', patrolType: '定期巡检', patrolContent: '炉温曲线,排风系统,安全装置', result: '正常', patroler: '设备员B', patrolTime: '2026-07-23 14:30:00', status: '已完成', remark: '' },
-  { id: 6, patrolNo: 'DEP202607006', equipCode: 'DJ008', equipName: '冷媒充注机', patrolType: '定期巡检', patrolContent: '管路密封,冷媒压力,称重精度', result: '正常', patroler: '设备员A', patrolTime: '2026-07-23 15:00:00', status: '已完成', remark: '' },
-  { id: 7, patrolNo: 'DEP202607007', equipCode: 'DJ011', equipName: '空压机', patrolType: '定期巡检', patrolContent: '运行状态,油位,气压', result: '正常', patroler: '设备员C', patrolTime: '2026-07-22 10:00:00', status: '已完成', remark: '' },
-  { id: 8, patrolNo: 'DEP202607008', equipCode: 'DJ001', equipName: '数控冲床1号', patrolType: '定期巡检', patrolContent: '运行状态,异响,温度,振动', result: '正常', patroler: '设备员A', patrolTime: '2026-07-22 10:30:00', status: '已完成', remark: '' },
-  { id: 9, patrolNo: 'DEP202607009', equipCode: 'DJ003', equipName: '液压折弯机', patrolType: '定期巡检', patrolContent: '液压系统,模具状态,精度', result: '正常', patroler: '设备员B', patrolTime: '2026-07-22 11:00:00', status: '已完成', remark: '' },
-  { id: 10, patrolNo: 'DEP202607010', equipCode: 'DJ004', equipName: '激光切割机', patrolType: '定期巡检', patrolContent: '光路系统,冷却系统,气路', result: '正常', patroler: '设备员A', patrolTime: '2026-07-22 14:00:00', status: '已完成', remark: '' },
+  {
+    id: 1, patrolNo: 'DEP202607001', equipCode: 'DJ001', equipName: '数控冲床1号', patrolType: '定期巡检', status: '已完成',
+    items: [
+      { project: '运行状态检查', standard: '设备运行平稳无异常', result: '正常', checker: '设备员A', checkTime: '2026-07-23 10:00:00' },
+      { project: '异响检测', standard: '无异常敲击/摩擦声', result: '正常', checker: '设备员A', checkTime: '2026-07-23 10:03:00' },
+      { project: '温度测量', standard: '轴承温度≤75℃', result: '正常', checker: '设备员A', checkTime: '2026-07-23 10:06:00' },
+      { project: '振动检测', standard: '振动值≤4.5mm/s', result: '正常', checker: '设备员A', checkTime: '2026-07-23 10:08:00' },
+      { project: '润滑检查', standard: '润滑油位正常、油质良好', result: '正常', checker: '设备员A', checkTime: '2026-07-23 10:10:00' },
+    ],
+  },
+  {
+    id: 2, patrolNo: 'DEP202607002', equipCode: 'DJ003', equipName: '液压折弯机', patrolType: '定期巡检', status: '已完成',
+    items: [
+      { project: '液压系统压力检查', standard: '系统压力12-15MPa', result: '异常', checker: '设备员B', checkTime: '2026-07-23 10:30:00' },
+      { project: '模具状态确认', standard: '模具无裂纹/磨损', result: '正常', checker: '设备员B', checkTime: '2026-07-23 10:33:00' },
+      { project: '精度检测', standard: '折弯角度偏差≤±0.5°', result: '正常', checker: '设备员B', checkTime: '2026-07-23 10:35:00' },
+      { project: '油温检查', standard: '油温≤60℃', result: '异常', checker: '设备员B', checkTime: '2026-07-23 10:38:00' },
+      { project: '管路密封检查', standard: '无渗漏', result: '正常', checker: '设备员B', checkTime: '2026-07-23 10:40:00' },
+    ],
+  },
+  {
+    id: 3, patrolNo: 'DEP202607003', equipCode: 'DJ004', equipName: '激光切割机', patrolType: '定期巡检', status: '已完成',
+    items: [
+      { project: '光路系统清洁度检查', standard: '镜片无污渍、光路通畅', result: '正常', checker: '设备员A', checkTime: '2026-07-23 11:00:00' },
+      { project: '冷却系统检查', standard: '冷却水温≤35℃', result: '正常', checker: '设备员A', checkTime: '2026-07-23 11:05:00' },
+      { project: '气路压力检测', standard: '0.8-1.2MPa', result: '正常', checker: '设备员A', checkTime: '2026-07-23 11:08:00' },
+      { project: '镜片状态确认', standard: '无烧损、无划痕', result: '正常', checker: '设备员A', checkTime: '2026-07-23 11:10:00' },
+      { project: '排烟系统测试', standard: '排烟顺畅无堵塞', result: '正常', checker: '设备员A', checkTime: '2026-07-23 11:12:00' },
+    ],
+  },
+  {
+    id: 4, patrolNo: 'DEP202607004', equipCode: 'DJ006', equipName: '喷涂线1号', patrolType: '定期巡检', status: '已完成',
+    items: [
+      { project: '喷嘴雾化状态检查', standard: '雾化均匀无滴漏', result: '正常', checker: '设备员C', checkTime: '2026-07-23 14:00:00' },
+      { project: '供粉系统压力检测', standard: '0.3-0.5MPa', result: '正常', checker: '设备员C', checkTime: '2026-07-23 14:05:00' },
+      { project: '通风排风检查', standard: '风速≥0.5m/s', result: '正常', checker: '设备员C', checkTime: '2026-07-23 14:10:00' },
+      { project: '输送链运行检查', standard: '运行平稳无异响', result: '正常', checker: '设备员C', checkTime: '2026-07-23 14:15:00' },
+      { project: '回收系统测试', standard: '回收效率≥95%', result: '正常', checker: '设备员C', checkTime: '2026-07-23 14:18:00' },
+    ],
+  },
+  {
+    id: 5, patrolNo: 'DEP202607005', equipCode: 'DJ007', equipName: '搪瓷炉1号', patrolType: '定期巡检', status: '已完成',
+    items: [
+      { project: '炉温曲线校验', standard: '炉温偏差≤±5℃', result: '正常', checker: '设备员B', checkTime: '2026-07-23 14:30:00' },
+      { project: '排风系统测试', standard: '排风量正常', result: '正常', checker: '设备员B', checkTime: '2026-07-23 14:33:00' },
+      { project: '炉门密封检查', standard: '密封条完好无破损', result: '正常', checker: '设备员B', checkTime: '2026-07-23 14:36:00' },
+      { project: '加热元件检查', standard: '无烧损、电阻正常', result: '正常', checker: '设备员B', checkTime: '2026-07-23 14:40:00' },
+      { project: '保温层检查', standard: '保温层无脱落', result: '正常', checker: '设备员B', checkTime: '2026-07-23 14:42:00' },
+    ],
+  },
+  {
+    id: 6, patrolNo: 'DEP202607006', equipCode: 'DJ008', equipName: '冷媒充注机', patrolType: '定期巡检', status: '已完成',
+    items: [
+      { project: '管路密封测试', standard: '保压无泄漏', result: '正常', checker: '设备员A', checkTime: '2026-07-23 15:00:00' },
+      { project: '冷媒压力检测', standard: '0.3-0.8MPa', result: '正常', checker: '设备员A', checkTime: '2026-07-23 15:03:00' },
+      { project: '称重精度校准', standard: '偏差≤±5g', result: '正常', checker: '设备员A', checkTime: '2026-07-23 15:06:00' },
+      { project: '真空度检查', standard: '真空度≤10Pa', result: '正常', checker: '设备员A', checkTime: '2026-07-23 15:10:00' },
+      { project: '安全阀校验', standard: '起跳压力正确', result: '正常', checker: '设备员A', checkTime: '2026-07-23 15:12:00' },
+    ],
+  },
+  {
+    id: 7, patrolNo: 'DEP202607007', equipCode: 'DJ011', equipName: '空压机', patrolType: '定期巡检', status: '已完成',
+    items: [
+      { project: '运行状态检查', standard: '设备运行平稳无异常', result: '正常', checker: '设备员C', checkTime: '2026-07-22 10:00:00' },
+      { project: '油位检查', standard: '油位在上下线之间', result: '正常', checker: '设备员C', checkTime: '2026-07-22 10:03:00' },
+      { project: '气压检测', standard: '0.6-0.8MPa', result: '正常', checker: '设备员C', checkTime: '2026-07-22 10:06:00' },
+      { project: '冷凝水排放', standard: '排放后无水流出', result: '正常', checker: '设备员C', checkTime: '2026-07-22 10:08:00' },
+      { project: '滤芯状态检查', standard: '无堵塞、无破损', result: '正常', checker: '设备员C', checkTime: '2026-07-22 10:10:00' },
+    ],
+  },
+  {
+    id: 8, patrolNo: 'DEP202607008', equipCode: 'DJ001', equipName: '数控冲床1号', patrolType: '定期巡检', status: '已完成',
+    items: [
+      { project: '运行状态检查', standard: '设备运行平稳无异常', result: '正常', checker: '设备员A', checkTime: '2026-07-22 10:30:00' },
+      { project: '异响检测', standard: '无异常敲击/摩擦声', result: '正常', checker: '设备员A', checkTime: '2026-07-22 10:33:00' },
+      { project: '温度测量', standard: '轴承温度≤75℃', result: '正常', checker: '设备员A', checkTime: '2026-07-22 10:36:00' },
+      { project: '振动检测', standard: '振动值≤4.5mm/s', result: '正常', checker: '设备员A', checkTime: '2026-07-22 10:38:00' },
+      { project: '润滑检查', standard: '润滑油位正常、油质良好', result: '正常', checker: '设备员A', checkTime: '2026-07-22 10:40:00' },
+    ],
+  },
+  {
+    id: 9, patrolNo: 'DEP202607009', equipCode: 'DJ003', equipName: '液压折弯机', patrolType: '定期巡检', status: '已完成',
+    items: [
+      { project: '液压系统压力检查', standard: '系统压力12-15MPa', result: '正常', checker: '设备员B', checkTime: '2026-07-22 11:00:00' },
+      { project: '模具状态确认', standard: '模具无裂纹/磨损', result: '正常', checker: '设备员B', checkTime: '2026-07-22 11:03:00' },
+      { project: '精度检测', standard: '折弯角度偏差≤±0.5°', result: '正常', checker: '设备员B', checkTime: '2026-07-22 11:05:00' },
+      { project: '油温检查', standard: '油温≤60℃', result: '正常', checker: '设备员B', checkTime: '2026-07-22 11:08:00' },
+      { project: '管路密封检查', standard: '无渗漏', result: '正常', checker: '设备员B', checkTime: '2026-07-22 11:10:00' },
+    ],
+  },
+  {
+    id: 10, patrolNo: 'DEP202607010', equipCode: 'DJ004', equipName: '激光切割机', patrolType: '定期巡检', status: '已完成',
+    items: [
+      { project: '光路系统清洁度检查', standard: '镜片无污渍、光路通畅', result: '正常', checker: '设备员A', checkTime: '2026-07-22 14:00:00' },
+      { project: '冷却系统检查', standard: '冷却水温≤35℃', result: '正常', checker: '设备员A', checkTime: '2026-07-22 14:05:00' },
+      { project: '气路压力检测', standard: '0.8-1.2MPa', result: '正常', checker: '设备员A', checkTime: '2026-07-22 14:08:00' },
+      { project: '镜片状态确认', standard: '无烧损、无划痕', result: '正常', checker: '设备员A', checkTime: '2026-07-22 14:10:00' },
+      { project: '排烟系统测试', standard: '排烟顺畅无堵塞', result: '正常', checker: '设备员A', checkTime: '2026-07-22 14:12:00' },
+    ],
+  },
 ]
 
 /* ---- 设备保养 ---- */
 export const mockEquipmentMaintenanceList = [
-  { id: 1, maintenanceNo: 'BY202607001', equipCode: 'DJ001', equipName: '数控冲床1号', maintenanceType: '日常保养', maintenanceContent: '清洁,润滑,紧固', maintainer: '设备员A', maintenanceTime: '2026-07-23 16:00:00', nextMaintenanceTime: '2026-07-24 08:00:00', status: '已保养', remark: '' },
-  { id: 2, maintenanceNo: 'BY202607002', equipCode: 'DJ003', equipName: '液压折弯机', maintenanceType: '一级保养', maintenanceContent: '清洗,润滑,调整,紧固', maintainer: '', maintenanceTime: '', nextMaintenanceTime: '2026-07-25 08:00:00', status: '待保养', remark: '' },
-  { id: 3, maintenanceNo: 'BY202607003', equipCode: 'DJ004', equipName: '激光切割机', maintenanceType: '日常保养', maintenanceContent: '清洁镜片,检查冷却水', maintainer: '设备员B', maintenanceTime: '2026-07-23 16:00:00', nextMaintenanceTime: '2026-07-24 08:00:00', status: '已保养', remark: '' },
-  { id: 4, maintenanceNo: 'BY202607004', equipCode: 'DJ006', equipName: '喷涂线1号', maintenanceType: '二级保养', maintenanceContent: '全面检查,更换易损件', maintainer: '', maintenanceTime: '', nextMaintenanceTime: '2026-07-28 08:00:00', status: '待保养', remark: '' },
-  { id: 5, maintenanceNo: 'BY202607005', equipCode: 'DJ007', equipName: '搪瓷炉1号', maintenanceType: '日常保养', maintenanceContent: '清洁炉膛,检查密封', maintainer: '设备员C', maintenanceTime: '2026-07-23 16:00:00', nextMaintenanceTime: '2026-07-24 08:00:00', status: '已保养', remark: '' },
-  { id: 6, maintenanceNo: 'BY202607006', equipCode: 'DJ008', equipName: '冷媒充注机', maintenanceType: '一级保养', maintenanceContent: '检查管路,校准称重', maintainer: '', maintenanceTime: '', nextMaintenanceTime: '2026-07-26 08:00:00', status: '待保养', remark: '' },
-  { id: 7, maintenanceNo: 'BY202607007', equipCode: 'DJ010', equipName: '打包机1号', maintenanceType: '日常保养', maintenanceContent: '检查打包带,加热系统', maintainer: '设备员A', maintenanceTime: '2026-07-23 16:00:00', nextMaintenanceTime: '2026-07-24 08:00:00', status: '已保养', remark: '' },
-  { id: 8, maintenanceNo: 'BY202607008', equipCode: 'DJ011', equipName: '空压机', maintenanceType: '二级保养', maintenanceContent: '全面检查,更换易损件', maintainer: '', maintenanceTime: '', nextMaintenanceTime: '2026-07-30 08:00:00', status: '待保养', remark: '' },
-  { id: 9, maintenanceNo: 'BY202607009', equipCode: 'DJ001', equipName: '数控冲床1号', maintenanceType: '一级保养', maintenanceContent: '清洗,润滑,调整', maintainer: '设备员A', maintenanceTime: '2026-07-20 16:00:00', nextMaintenanceTime: '2026-07-23 08:00:00', status: '已保养', remark: '' },
-  { id: 10, maintenanceNo: 'BY202607010', equipCode: 'DJ003', equipName: '液压折弯机', maintenanceType: '日常保养', maintenanceContent: '清洁,润滑,检查', maintainer: '设备员B', maintenanceTime: '2026-07-23 16:00:00', nextMaintenanceTime: '2026-07-24 08:00:00', status: '已保养', remark: '' },
+  {
+    id: 1, maintenanceNo: 'BY202607001', equipCode: 'DJ001', equipName: '数控冲床1号', maintenanceType: '日常保养', status: '已保养',
+    items: [
+      { project: '设备表面清洁', standard: '无油污、无灰尘堆积', result: '正常', checker: '设备员A', checkTime: '2026-07-23 16:00:00' },
+      { project: '导轨润滑', standard: '润滑脂充足、涂抹均匀', result: '正常', checker: '设备员A', checkTime: '2026-07-23 16:05:00' },
+      { project: '螺栓紧固检查', standard: '无松动、力矩达标', result: '正常', checker: '设备员A', checkTime: '2026-07-23 16:10:00' },
+      { project: '电气线路检查', standard: '线路无破损、接头无氧化', result: '正常', checker: '设备员A', checkTime: '2026-07-23 16:15:00' },
+      { project: '安全防护检查', standard: '防护罩完好、急停有效', result: '正常', checker: '设备员A', checkTime: '2026-07-23 16:18:00' },
+    ],
+  },
+  {
+    id: 2, maintenanceNo: 'BY202607002', equipCode: 'DJ003', equipName: '液压折弯机', maintenanceType: '一级保养', status: '待保养',
+    items: [
+      { project: '液压油更换', standard: '油品型号正确、加注量达标', result: '正常', checker: '', checkTime: '' },
+      { project: '滤芯清洗', standard: '滤芯无堵塞', result: '正常', checker: '', checkTime: '' },
+      { project: '导轨调整', standard: '导轨间隙≤0.03mm', result: '正常', checker: '', checkTime: '' },
+      { project: '精度校准', standard: '折弯角度偏差≤±0.5°', result: '正常', checker: '', checkTime: '' },
+      { project: '管路紧固', standard: '所有接头紧固无松动', result: '正常', checker: '', checkTime: '' },
+    ],
+  },
+  {
+    id: 3, maintenanceNo: 'BY202607003', equipCode: 'DJ004', equipName: '激光切割机', maintenanceType: '日常保养', status: '已保养',
+    items: [
+      { project: '镜片清洁', standard: '镜片无尘无油污', result: '正常', checker: '设备员B', checkTime: '2026-07-23 16:00:00' },
+      { project: '冷却水更换', standard: '水质清澈、水位正常', result: '正常', checker: '设备员B', checkTime: '2026-07-23 16:05:00' },
+      { project: '气路滤芯检查', standard: '滤芯无堵塞、无破损', result: '正常', checker: '设备员B', checkTime: '2026-07-23 16:08:00' },
+      { project: '导轨清洁', standard: '导轨面无切屑、润滑良好', result: '正常', checker: '设备员B', checkTime: '2026-07-23 16:12:00' },
+      { project: '排烟滤网清洗', standard: '滤网无堵塞', result: '正常', checker: '设备员B', checkTime: '2026-07-23 16:15:00' },
+    ],
+  },
+  {
+    id: 4, maintenanceNo: 'BY202607004', equipCode: 'DJ006', equipName: '喷涂线1号', maintenanceType: '二级保养', status: '待保养',
+    items: [
+      { project: '喷嘴更换', standard: '新喷嘴型号匹配、雾化测试合格', result: '正常', checker: '', checkTime: '' },
+      { project: '供粉系统清洗', standard: '管道无积粉', result: '正常', checker: '', checkTime: '' },
+      { project: '回收系统检查', standard: '回收效率≥95%', result: '正常', checker: '', checkTime: '' },
+      { project: '输送链润滑', standard: '润滑良好无异响', result: '正常', checker: '', checkTime: '' },
+      { project: '电气系统检修', standard: '线路无老化、接触良好', result: '正常', checker: '', checkTime: '' },
+    ],
+  },
+  {
+    id: 5, maintenanceNo: 'BY202607005', equipCode: 'DJ007', equipName: '搪瓷炉1号', maintenanceType: '日常保养', status: '已保养',
+    items: [
+      { project: '炉膛清洁', standard: '炉膛内无积灰', result: '正常', checker: '设备员C', checkTime: '2026-07-23 16:00:00' },
+      { project: '炉门密封条检查', standard: '密封条完好无破损', result: '正常', checker: '设备员C', checkTime: '2026-07-23 16:05:00' },
+      { project: '排风管道清理', standard: '管道无积灰堵塞', result: '正常', checker: '设备员C', checkTime: '2026-07-23 16:10:00' },
+      { project: '温控探头校准', standard: '示值偏差≤±2℃', result: '正常', checker: '设备员C', checkTime: '2026-07-23 16:15:00' },
+      { project: '保温层检查', standard: '保温层无脱落', result: '正常', checker: '设备员C', checkTime: '2026-07-23 16:18:00' },
+    ],
+  },
+  {
+    id: 6, maintenanceNo: 'BY202607006', equipCode: 'DJ008', equipName: '冷媒充注机', maintenanceType: '一级保养', status: '待保养',
+    items: [
+      { project: '管路清洗', standard: '管路内无残渣', result: '正常', checker: '', checkTime: '' },
+      { project: '过滤器更换', standard: '新过滤器型号匹配', result: '正常', checker: '', checkTime: '' },
+      { project: '称重传感器校准', standard: '偏差≤±2g', result: '正常', checker: '', checkTime: '' },
+      { project: '真空泵油更换', standard: '油位在标尺内', result: '正常', checker: '', checkTime: '' },
+      { project: '安全阀测试', standard: '起跳压力正确', result: '正常', checker: '', checkTime: '' },
+    ],
+  },
+  {
+    id: 7, maintenanceNo: 'BY202607007', equipCode: 'DJ010', equipName: '打包机1号', maintenanceType: '日常保养', status: '已保养',
+    items: [
+      { project: '切刀清洁调整', standard: '刀口锋利、间隙正确', result: '正常', checker: '设备员A', checkTime: '2026-07-23 16:00:00' },
+      { project: '加热片检查', standard: '加热均匀、温度达标', result: '正常', checker: '设备员A', checkTime: '2026-07-23 16:05:00' },
+      { project: '打包带通道清理', standard: '通道无残带堵塞', result: '正常', checker: '设备员A', checkTime: '2026-07-23 16:08:00' },
+      { project: '送带轮润滑', standard: '转动灵活无异响', result: '正常', checker: '设备员A', checkTime: '2026-07-23 16:12:00' },
+      { project: '安全防护检查', standard: '防护罩完好', result: '正常', checker: '设备员A', checkTime: '2026-07-23 16:15:00' },
+    ],
+  },
+  {
+    id: 8, maintenanceNo: 'BY202607008', equipCode: 'DJ011', equipName: '空压机', maintenanceType: '二级保养', status: '待保养',
+    items: [
+      { project: '主机轴承更换', standard: '新轴承型号规格正确', result: '正常', checker: '', checkTime: '' },
+      { project: '冷却器清洗', standard: '散热片无堵塞', result: '正常', checker: '', checkTime: '' },
+      { project: '阀组检修', standard: '阀片无磨损、密封良好', result: '正常', checker: '', checkTime: '' },
+      { project: '安全阀校验', standard: '起跳压力≤0.9MPa', result: '正常', checker: '', checkTime: '' },
+      { project: '电气系统检测', standard: '绝缘电阻≥1MΩ', result: '正常', checker: '', checkTime: '' },
+    ],
+  },
+  {
+    id: 9, maintenanceNo: 'BY202607009', equipCode: 'DJ001', equipName: '数控冲床1号', maintenanceType: '一级保养', status: '已保养',
+    items: [
+      { project: '冲头研磨', standard: '刃口锋利、无崩刃', result: '正常', checker: '设备员A', checkTime: '2026-07-20 16:00:00' },
+      { project: '导轨精度调整', standard: '间隙≤0.02mm', result: '正常', checker: '设备员A', checkTime: '2026-07-20 16:10:00' },
+      { project: '润滑系统清洗', standard: '油路通畅无堵塞', result: '正常', checker: '设备员A', checkTime: '2026-07-20 16:20:00' },
+      { project: '电气柜除尘', standard: '柜内无灰尘', result: '正常', checker: '设备员A', checkTime: '2026-07-20 16:30:00' },
+      { project: '液压系统检查', standard: '油压正常、无渗漏', result: '正常', checker: '设备员A', checkTime: '2026-07-20 16:35:00' },
+    ],
+  },
+  {
+    id: 10, maintenanceNo: 'BY202607010', equipCode: 'DJ003', equipName: '液压折弯机', maintenanceType: '日常保养', status: '已保养',
+    items: [
+      { project: '设备表面清洁', standard: '无油污、无灰尘堆积', result: '正常', checker: '设备员B', checkTime: '2026-07-23 16:00:00' },
+      { project: '导轨润滑', standard: '润滑脂充足', result: '正常', checker: '设备员B', checkTime: '2026-07-23 16:05:00' },
+      { project: '液压油位检查', standard: '油位在标尺上下线之间', result: '正常', checker: '设备员B', checkTime: '2026-07-23 16:08:00' },
+      { project: '模具状态检查', standard: '模具无裂纹、无磨损', result: '正常', checker: '设备员B', checkTime: '2026-07-23 16:12:00' },
+      { project: '安全装置测试', standard: '急停/光幕灵敏有效', result: '正常', checker: '设备员B', checkTime: '2026-07-23 16:15:00' },
+    ],
+  },
 ]
 
 /* ---- 备件管理 ---- */
@@ -969,32 +1239,260 @@ export const mockToolingList = [
 
 /* ---- 模具上机/下机记录 ---- */
 export const mockToolingRecordList = [
-  { id: 1, toolingCode: 'MOLD001', toolingName: '内框冲压模具', action: '上机', line: '冲压线1', operator: '操作员A', createTime: '2025-11-01 08:00:00' },
-  { id: 2, toolingCode: 'MOLD002', toolingName: '外壳冲压模具', action: '上机', line: '冲压线2', operator: '操作员B', createTime: '2025-11-01 08:30:00' },
-  { id: 3, toolingCode: 'MOLD003', toolingName: '端盖折弯模具', action: '上机', line: '折弯线1', operator: '操作员C', createTime: '2025-11-02 08:00:00' },
-  { id: 4, toolingCode: 'MOLD004', toolingName: '内胆冲压模具', action: '上机', line: '冲压线1', operator: '操作员A', createTime: '2025-11-02 08:30:00' },
-  { id: 5, toolingCode: 'MOLD005', toolingName: '筒身焊接模具', action: '上机', line: '焊接线1', operator: '操作员D', createTime: '2025-11-01 10:00:00' },
+  {
+    id: 1, toolingCode: 'MOLD001', toolingName: '内框冲压模具', action: '上机', line: '冲压线1',
+    items: [
+      { project: '模具编号核对', standard: '与工单一致', result: '正常', checker: '操作员A', checkTime: '2026-07-23 08:00:00' },
+      { project: '模具外观检查', standard: '无裂纹、无变形', result: '正常', checker: '操作员A', checkTime: '2026-07-23 08:03:00' },
+      { project: '安装面清洁', standard: '安装面无油污、无毛刺', result: '正常', checker: '操作员A', checkTime: '2026-07-23 08:05:00' },
+      { project: '吊装就位', standard: '平稳就位、无碰撞', result: '正常', checker: '操作员A', checkTime: '2026-07-23 08:08:00' },
+      { project: '固定螺栓锁紧', standard: '力矩达标、防松标记', result: '正常', checker: '操作员A', checkTime: '2026-07-23 08:12:00' },
+    ],
+  },
+  {
+    id: 2, toolingCode: 'MOLD002', toolingName: '外壳冲压模具', action: '上机', line: '冲压线2',
+    items: [
+      { project: '模具编号核对', standard: '与工单一致', result: '正常', checker: '操作员B', checkTime: '2026-07-23 08:30:00' },
+      { project: '模具外观检查', standard: '无裂纹、无变形', result: '正常', checker: '操作员B', checkTime: '2026-07-23 08:33:00' },
+      { project: '安装面清洁', standard: '安装面无油污、无毛刺', result: '正常', checker: '操作员B', checkTime: '2026-07-23 08:35:00' },
+      { project: '吊装就位', standard: '平稳就位、无碰撞', result: '正常', checker: '操作员B', checkTime: '2026-07-23 08:38:00' },
+      { project: '固定螺栓锁紧', standard: '力矩达标、防松标记', result: '正常', checker: '操作员B', checkTime: '2026-07-23 08:40:00' },
+    ],
+  },
+  {
+    id: 3, toolingCode: 'MOLD003', toolingName: '端盖折弯模具', action: '上机', line: '折弯线1',
+    items: [
+      { project: '模具编号核对', standard: '与工单一致', result: '正常', checker: '操作员C', checkTime: '2026-07-23 09:00:00' },
+      { project: '模具外观检查', standard: '无裂纹、无变形', result: '正常', checker: '操作员C', checkTime: '2026-07-23 09:03:00' },
+      { project: '安装面清洁', standard: '安装面无油污', result: '正常', checker: '操作员C', checkTime: '2026-07-23 09:05:00' },
+      { project: '吊装就位', standard: '平稳就位', result: '正常', checker: '操作员C', checkTime: '2026-07-23 09:08:00' },
+      { project: '固定螺栓锁紧', standard: '力矩达标', result: '正常', checker: '操作员C', checkTime: '2026-07-23 09:10:00' },
+    ],
+  },
+  {
+    id: 4, toolingCode: 'MOLD004', toolingName: '内胆冲压模具', action: '上机', line: '冲压线1',
+    items: [
+      { project: '模具编号核对', standard: '与工单一致', result: '正常', checker: '操作员A', checkTime: '2026-07-23 09:30:00' },
+      { project: '模具外观检查', standard: '无裂纹、无变形', result: '正常', checker: '操作员A', checkTime: '2026-07-23 09:33:00' },
+      { project: '安装面清洁', standard: '安装面无油污', result: '正常', checker: '操作员A', checkTime: '2026-07-23 09:35:00' },
+      { project: '吊装就位', standard: '平稳就位', result: '正常', checker: '操作员A', checkTime: '2026-07-23 09:38:00' },
+      { project: '固定螺栓锁紧', standard: '力矩达标', result: '正常', checker: '操作员A', checkTime: '2026-07-23 09:40:00' },
+    ],
+  },
+  {
+    id: 5, toolingCode: 'MOLD005', toolingName: '筒身焊接模具', action: '上机', line: '焊接线1',
+    items: [
+      { project: '模具编号核对', standard: '与工单一致', result: '正常', checker: '操作员D', checkTime: '2026-07-23 10:00:00' },
+      { project: '模具外观检查', standard: '无裂纹、无变形', result: '正常', checker: '操作员D', checkTime: '2026-07-23 10:03:00' },
+      { project: '定位面检查', standard: '定位面平整无毛刺', result: '正常', checker: '操作员D', checkTime: '2026-07-23 10:05:00' },
+      { project: '吊装就位', standard: '平稳就位', result: '正常', checker: '操作员D', checkTime: '2026-07-23 10:08:00' },
+      { project: '固定螺栓锁紧', standard: '力矩达标', result: '正常', checker: '操作员D', checkTime: '2026-07-23 10:10:00' },
+    ],
+  },
+  {
+    id: 6, toolingCode: 'MOLD001', toolingName: '内框冲压模具', action: '下机', line: '冲压线1',
+    items: [
+      { project: '模具表面清洁', standard: '无铁屑、无油污', result: '正常', checker: '操作员A', checkTime: '2026-07-23 16:00:00' },
+      { project: '刃口防护', standard: '刃口涂防锈油', result: '正常', checker: '操作员A', checkTime: '2026-07-23 16:03:00' },
+      { project: '固定螺栓松开', standard: '对角松开、无卡滞', result: '正常', checker: '操作员A', checkTime: '2026-07-23 16:06:00' },
+      { project: '模具吊出', standard: '平稳吊出、无碰撞', result: '正常', checker: '操作员A', checkTime: '2026-07-23 16:10:00' },
+      { project: '归位存放', standard: '存放位正确、标识清楚', result: '正常', checker: '操作员A', checkTime: '2026-07-23 16:12:00' },
+    ],
+  },
+  {
+    id: 7, toolingCode: 'MOLD002', toolingName: '外壳冲压模具', action: '下机', line: '冲压线2',
+    items: [
+      { project: '模具表面清洁', standard: '无铁屑、无油污', result: '正常', checker: '操作员B', checkTime: '2026-07-23 16:30:00' },
+      { project: '刃口防护', standard: '刃口涂防锈油', result: '正常', checker: '操作员B', checkTime: '2026-07-23 16:33:00' },
+      { project: '固定螺栓松开', standard: '对角松开', result: '正常', checker: '操作员B', checkTime: '2026-07-23 16:36:00' },
+      { project: '模具吊出', standard: '平稳吊出', result: '正常', checker: '操作员B', checkTime: '2026-07-23 16:38:00' },
+      { project: '归位存放', standard: '存放位正确', result: '正常', checker: '操作员B', checkTime: '2026-07-23 16:40:00' },
+    ],
+  },
+  {
+    id: 8, toolingCode: 'MOLD006', toolingName: '80L外壳冲压模具', action: '上机', line: '冲压线1',
+    items: [
+      { project: '模具编号核对', standard: '与工单一致', result: '正常', checker: '操作员A', checkTime: '2026-07-22 08:00:00' },
+      { project: '模具外观检查', standard: '无裂纹', result: '正常', checker: '操作员A', checkTime: '2026-07-22 08:03:00' },
+      { project: '安装面清洁', standard: '无油污', result: '正常', checker: '操作员A', checkTime: '2026-07-22 08:05:00' },
+      { project: '吊装就位', standard: '平稳就位', result: '正常', checker: '操作员A', checkTime: '2026-07-22 08:08:00' },
+      { project: '固定螺栓锁紧', standard: '力矩达标', result: '正常', checker: '操作员A', checkTime: '2026-07-22 08:10:00' },
+    ],
+  },
+  {
+    id: 9, toolingCode: 'MOLD007', toolingName: '侧板折弯模具', action: '上机', line: '折弯线2',
+    items: [
+      { project: '模具编号核对', standard: '与工单一致', result: '正常', checker: '操作员C', checkTime: '2026-07-22 08:30:00' },
+      { project: '模具外观检查', standard: '无裂纹', result: '正常', checker: '操作员C', checkTime: '2026-07-22 08:33:00' },
+      { project: '安装面清洁', standard: '无油污', result: '正常', checker: '操作员C', checkTime: '2026-07-22 08:35:00' },
+      { project: '吊装就位', standard: '平稳就位', result: '正常', checker: '操作员C', checkTime: '2026-07-22 08:38:00' },
+      { project: '固定螺栓锁紧', standard: '力矩达标', result: '正常', checker: '操作员C', checkTime: '2026-07-22 08:40:00' },
+    ],
+  },
+  {
+    id: 10, toolingCode: 'MOLD008', toolingName: '460内胆冲压模具', action: '上机', line: '冲压线2',
+    items: [
+      { project: '模具编号核对', standard: '与工单一致', result: '正常', checker: '操作员B', checkTime: '2026-07-22 09:00:00' },
+      { project: '模具外观检查', standard: '无裂纹', result: '正常', checker: '操作员B', checkTime: '2026-07-22 09:03:00' },
+      { project: '安装面清洁', standard: '无油污', result: '正常', checker: '操作员B', checkTime: '2026-07-22 09:05:00' },
+      { project: '吊装就位', standard: '平稳就位', result: '正常', checker: '操作员B', checkTime: '2026-07-22 09:08:00' },
+      { project: '固定螺栓锁紧', standard: '力矩达标', result: '正常', checker: '操作员B', checkTime: '2026-07-22 09:10:00' },
+    ],
+  },
 ]
 
 /* ---- 模具点检 ---- */
 export const mockToolingCheckList = [
-  { id: 1, toolingCode: 'MOLD001', toolingName: '内框冲压模具', project: '日常点检', result: '正常', checker: '操作员A', createTime: '2026-07-23 08:00:00' },
-  { id: 2, toolingCode: 'MOLD002', toolingName: '外壳冲压模具', project: '日常点检', result: '正常', checker: '操作员B', createTime: '2026-07-23 08:00:00' },
-  { id: 3, toolingCode: 'MOLD003', toolingName: '端盖折弯模具', project: '日常点检', result: '异常', checker: '操作员C', createTime: '2026-07-23 08:15:00' },
-  { id: 4, toolingCode: 'MOLD004', toolingName: '内胆冲压模具', project: '日常点检', result: '正常', checker: '操作员A', createTime: '2026-07-23 08:30:00' },
-  { id: 5, toolingCode: 'MOLD005', toolingName: '筒身焊接模具', project: '日常点检', result: '正常', checker: '操作员D', createTime: '2026-07-23 08:00:00' },
-  { id: 6, toolingCode: 'MOLD001', toolingName: '内框冲压模具', project: '日常点检', result: '正常', checker: '操作员A', createTime: '2026-07-22 08:00:00' },
-  { id: 7, toolingCode: 'MOLD002', toolingName: '外壳冲压模具', project: '日常点检', result: '正常', checker: '操作员B', createTime: '2026-07-22 08:00:00' },
-  { id: 8, toolingCode: 'MOLD003', toolingName: '端盖折弯模具', project: '日常点检', result: '正常', checker: '操作员C', createTime: '2026-07-22 08:15:00' },
-  { id: 9, toolingCode: 'MOLD004', toolingName: '内胆冲压模具', project: '日常点检', result: '正常', checker: '操作员A', createTime: '2026-07-22 08:30:00' },
-  { id: 10, toolingCode: 'MOLD006', toolingName: '80L外壳冲压模具', project: '日常点检', result: '正常', checker: '操作员B', createTime: '2026-07-22 08:00:00' },
+  {
+    id: 1, toolingCode: 'MOLD001', toolingName: '内框冲压模具',
+    items: [
+      { project: '模具安装牢固度', standard: '安装螺栓紧固、无松动', result: '正常', checker: '操作员A', checkTime: '2026-07-23 08:00:00' },
+      { project: '冲头刃口检查', standard: '刃口锋利、无崩刃', result: '正常', checker: '操作员A', checkTime: '2026-07-23 08:03:00' },
+      { project: '导向装置检查', standard: '导柱导套润滑良好、间隙正常', result: '正常', checker: '操作员A', checkTime: '2026-07-23 08:06:00' },
+      { project: '退料板检查', standard: '退料灵活、无卡滞', result: '正常', checker: '操作员A', checkTime: '2026-07-23 08:08:00' },
+      { project: '模具外观检查', standard: '无裂纹、无变形', result: '正常', checker: '操作员A', checkTime: '2026-07-23 08:10:00' },
+    ],
+  },
+  {
+    id: 2, toolingCode: 'MOLD002', toolingName: '外壳冲压模具',
+    items: [
+      { project: '模具安装牢固度', standard: '安装螺栓紧固、无松动', result: '正常', checker: '操作员B', checkTime: '2026-07-23 08:00:00' },
+      { project: '冲头刃口检查', standard: '刃口锋利、无崩刃', result: '正常', checker: '操作员B', checkTime: '2026-07-23 08:03:00' },
+      { project: '导向装置检查', standard: '导柱导套润滑良好、间隙正常', result: '正常', checker: '操作员B', checkTime: '2026-07-23 08:06:00' },
+      { project: '退料板检查', standard: '退料灵活、无卡滞', result: '正常', checker: '操作员B', checkTime: '2026-07-23 08:08:00' },
+      { project: '模具外观检查', standard: '无裂纹、无变形', result: '正常', checker: '操作员B', checkTime: '2026-07-23 08:10:00' },
+    ],
+  },
+  {
+    id: 3, toolingCode: 'MOLD003', toolingName: '端盖折弯模具',
+    items: [
+      { project: '模具安装牢固度', standard: '安装螺栓紧固、无松动', result: '正常', checker: '操作员C', checkTime: '2026-07-23 08:15:00' },
+      { project: '折弯面检查', standard: '折弯面无磨损、无压痕', result: '异常', checker: '操作员C', checkTime: '2026-07-23 08:18:00' },
+      { project: '定位装置检查', standard: '定位销无磨损、定位准确', result: '正常', checker: '操作员C', checkTime: '2026-07-23 08:20:00' },
+      { project: '回弹补偿检查', standard: '回弹补偿量正确', result: '正常', checker: '操作员C', checkTime: '2026-07-23 08:22:00' },
+      { project: '模具外观检查', standard: '无裂纹、无变形', result: '正常', checker: '操作员C', checkTime: '2026-07-23 08:25:00' },
+    ],
+  },
+  {
+    id: 4, toolingCode: 'MOLD004', toolingName: '内胆冲压模具',
+    items: [
+      { project: '模具安装牢固度', standard: '安装螺栓紧固、无松动', result: '正常', checker: '操作员A', checkTime: '2026-07-23 08:30:00' },
+      { project: '冲头刃口检查', standard: '刃口锋利、无崩刃', result: '正常', checker: '操作员A', checkTime: '2026-07-23 08:33:00' },
+      { project: '导向装置检查', standard: '导柱导套润滑良好', result: '正常', checker: '操作员A', checkTime: '2026-07-23 08:36:00' },
+      { project: '退料板检查', standard: '退料灵活、无卡滞', result: '正常', checker: '操作员A', checkTime: '2026-07-23 08:38:00' },
+      { project: '模具外观检查', standard: '无裂纹、无变形', result: '正常', checker: '操作员A', checkTime: '2026-07-23 08:40:00' },
+    ],
+  },
+  {
+    id: 5, toolingCode: 'MOLD005', toolingName: '筒身焊接模具',
+    items: [
+      { project: '模具安装牢固度', standard: '安装螺栓紧固、无松动', result: '正常', checker: '操作员D', checkTime: '2026-07-23 08:00:00' },
+      { project: '定位面检查', standard: '定位面无毛刺、平整', result: '正常', checker: '操作员D', checkTime: '2026-07-23 08:03:00' },
+      { project: '夹紧机构检查', standard: '夹紧力足够、动作顺畅', result: '正常', checker: '操作员D', checkTime: '2026-07-23 08:06:00' },
+      { project: '冷却水路检查', standard: '水路通畅无堵塞', result: '正常', checker: '操作员D', checkTime: '2026-07-23 08:08:00' },
+      { project: '模具外观检查', standard: '无裂纹、无变形', result: '正常', checker: '操作员D', checkTime: '2026-07-23 08:10:00' },
+    ],
+  },
+  {
+    id: 6, toolingCode: 'MOLD001', toolingName: '内框冲压模具',
+    items: [
+      { project: '模具安装牢固度', standard: '安装螺栓紧固、无松动', result: '正常', checker: '操作员A', checkTime: '2026-07-22 08:00:00' },
+      { project: '冲头刃口检查', standard: '刃口锋利、无崩刃', result: '正常', checker: '操作员A', checkTime: '2026-07-22 08:03:00' },
+      { project: '导向装置检查', standard: '导柱导套润滑良好', result: '正常', checker: '操作员A', checkTime: '2026-07-22 08:06:00' },
+      { project: '退料板检查', standard: '退料灵活、无卡滞', result: '正常', checker: '操作员A', checkTime: '2026-07-22 08:08:00' },
+      { project: '模具外观检查', standard: '无裂纹、无变形', result: '正常', checker: '操作员A', checkTime: '2026-07-22 08:10:00' },
+    ],
+  },
+  {
+    id: 7, toolingCode: 'MOLD002', toolingName: '外壳冲压模具',
+    items: [
+      { project: '模具安装牢固度', standard: '安装螺栓紧固、无松动', result: '正常', checker: '操作员B', checkTime: '2026-07-22 08:00:00' },
+      { project: '冲头刃口检查', standard: '刃口锋利、无崩刃', result: '正常', checker: '操作员B', checkTime: '2026-07-22 08:03:00' },
+      { project: '导向装置检查', standard: '导柱导套润滑良好', result: '正常', checker: '操作员B', checkTime: '2026-07-22 08:06:00' },
+      { project: '退料板检查', standard: '退料灵活、无卡滞', result: '正常', checker: '操作员B', checkTime: '2026-07-22 08:08:00' },
+      { project: '模具外观检查', standard: '无裂纹、无变形', result: '正常', checker: '操作员B', checkTime: '2026-07-22 08:10:00' },
+    ],
+  },
+  {
+    id: 8, toolingCode: 'MOLD003', toolingName: '端盖折弯模具',
+    items: [
+      { project: '模具安装牢固度', standard: '安装螺栓紧固、无松动', result: '正常', checker: '操作员C', checkTime: '2026-07-22 08:15:00' },
+      { project: '折弯面检查', standard: '折弯面无磨损、无压痕', result: '正常', checker: '操作员C', checkTime: '2026-07-22 08:18:00' },
+      { project: '定位装置检查', standard: '定位销无磨损', result: '正常', checker: '操作员C', checkTime: '2026-07-22 08:20:00' },
+      { project: '回弹补偿检查', standard: '回弹补偿量正确', result: '正常', checker: '操作员C', checkTime: '2026-07-22 08:22:00' },
+      { project: '模具外观检查', standard: '无裂纹、无变形', result: '正常', checker: '操作员C', checkTime: '2026-07-22 08:25:00' },
+    ],
+  },
+  {
+    id: 9, toolingCode: 'MOLD004', toolingName: '内胆冲压模具',
+    items: [
+      { project: '模具安装牢固度', standard: '安装螺栓紧固、无松动', result: '正常', checker: '操作员A', checkTime: '2026-07-22 08:30:00' },
+      { project: '冲头刃口检查', standard: '刃口锋利、无崩刃', result: '正常', checker: '操作员A', checkTime: '2026-07-22 08:33:00' },
+      { project: '导向装置检查', standard: '导柱导套润滑良好', result: '正常', checker: '操作员A', checkTime: '2026-07-22 08:36:00' },
+      { project: '退料板检查', standard: '退料灵活、无卡滞', result: '正常', checker: '操作员A', checkTime: '2026-07-22 08:38:00' },
+      { project: '模具外观检查', standard: '无裂纹、无变形', result: '正常', checker: '操作员A', checkTime: '2026-07-22 08:40:00' },
+    ],
+  },
+  {
+    id: 10, toolingCode: 'MOLD006', toolingName: '80L外壳冲压模具',
+    items: [
+      { project: '模具安装牢固度', standard: '安装螺栓紧固、无松动', result: '正常', checker: '操作员B', checkTime: '2026-07-22 08:00:00' },
+      { project: '冲头刃口检查', standard: '刃口锋利、无崩刃', result: '正常', checker: '操作员B', checkTime: '2026-07-22 08:03:00' },
+      { project: '导向装置检查', standard: '导柱导套润滑良好', result: '正常', checker: '操作员B', checkTime: '2026-07-22 08:06:00' },
+      { project: '退料板检查', standard: '退料灵活、无卡滞', result: '正常', checker: '操作员B', checkTime: '2026-07-22 08:08:00' },
+      { project: '模具外观检查', standard: '无裂纹、无变形', result: '正常', checker: '操作员B', checkTime: '2026-07-22 08:10:00' },
+    ],
+  },
 ]
 
 /* ---- 模具维保计划 ---- */
 export const mockToolingMaintList = [
-  { id: 1, toolingCode: 'MOLD003', toolingName: '端盖折弯模具', maintType: '一级保养', content: '清洗,润滑,调整', planDate: '2026-07-25', status: '待保养', remark: '使用次数超过15000次' },
-  { id: 2, toolingCode: 'MOLD008', toolingName: '460内胆冲压模具', maintType: '一级保养', content: '清洗,润滑,调整', planDate: '2026-07-26', status: '待保养', remark: '使用次数超过7500次' },
-  { id: 3, toolingCode: 'MOLD004', toolingName: '内胆冲压模具', maintType: '日常保养', content: '清洁,润滑', planDate: '2026-07-23', status: '已保养', remark: '' },
-  { id: 4, toolingCode: 'MOLD010', toolingName: '右盖冲压模具', maintType: '日常保养', content: '清洁,润滑', planDate: '2026-07-23', status: '已保养', remark: '' },
-  { id: 5, toolingCode: 'MOLD001', toolingName: '内框冲压模具', maintType: '二级保养', content: '全面检查,更换易损件', planDate: '2026-07-28', status: '待保养', remark: '使用次数超过12000次' },
+  {
+    id: 1, toolingCode: 'MOLD003', toolingName: '端盖折弯模具', maintType: '一级保养', planDate: '2026-07-25', status: '待保养',
+    items: [
+      { project: '模具拆卸检查', standard: '各部件无损坏', result: '正常', checker: '', checkTime: '' },
+      { project: '导向面清洗润滑', standard: '导向面无拉伤、润滑良好', result: '正常', checker: '', checkTime: '' },
+      { project: '冲头刃口修磨', standard: '刃口锋利、无崩刃', result: '正常', checker: '', checkTime: '' },
+      { project: '弹簧组件检查', standard: '弹性充足、无断裂', result: '正常', checker: '', checkTime: '' },
+      { project: '组装后试模', standard: '试模产品合格', result: '正常', checker: '', checkTime: '' },
+    ],
+  },
+  {
+    id: 2, toolingCode: 'MOLD008', toolingName: '460内胆冲压模具', maintType: '一级保养', planDate: '2026-07-26', status: '待保养',
+    items: [
+      { project: '模具拆卸检查', standard: '各部件无损坏', result: '正常', checker: '', checkTime: '' },
+      { project: '导向面清洗润滑', standard: '导向面无拉伤', result: '正常', checker: '', checkTime: '' },
+      { project: '冲头刃口修磨', standard: '刃口锋利', result: '正常', checker: '', checkTime: '' },
+      { project: '退料板检查', standard: '退料灵活', result: '正常', checker: '', checkTime: '' },
+      { project: '组装后试模', standard: '试模产品合格', result: '正常', checker: '', checkTime: '' },
+    ],
+  },
+  {
+    id: 3, toolingCode: 'MOLD004', toolingName: '内胆冲压模具', maintType: '日常保养', planDate: '2026-07-23', status: '已保养',
+    items: [
+      { project: '模具表面清洁', standard: '无油污、无铁屑', result: '正常', checker: '操作员A', checkTime: '2026-07-23 16:00:00' },
+      { project: '导向面润滑', standard: '润滑脂充足', result: '正常', checker: '操作员A', checkTime: '2026-07-23 16:05:00' },
+      { project: '紧固件检查', standard: '无松动', result: '正常', checker: '操作员A', checkTime: '2026-07-23 16:08:00' },
+      { project: '外观检查', standard: '无裂纹、无变形', result: '正常', checker: '操作员A', checkTime: '2026-07-23 16:10:00' },
+    ],
+  },
+  {
+    id: 4, toolingCode: 'MOLD010', toolingName: '右盖冲压模具', maintType: '日常保养', planDate: '2026-07-23', status: '已保养',
+    items: [
+      { project: '模具表面清洁', standard: '无油污', result: '正常', checker: '操作员B', checkTime: '2026-07-23 16:00:00' },
+      { project: '导向面润滑', standard: '润滑脂充足', result: '正常', checker: '操作员B', checkTime: '2026-07-23 16:05:00' },
+      { project: '紧固件检查', standard: '无松动', result: '正常', checker: '操作员B', checkTime: '2026-07-23 16:08:00' },
+      { project: '外观检查', standard: '无裂纹', result: '正常', checker: '操作员B', checkTime: '2026-07-23 16:10:00' },
+    ],
+  },
+  {
+    id: 5, toolingCode: 'MOLD001', toolingName: '内框冲压模具', maintType: '二级保养', planDate: '2026-07-28', status: '待保养',
+    items: [
+      { project: '模具全面拆解', standard: '各部件分类摆放', result: '正常', checker: '', checkTime: '' },
+      { project: '磨损件更换', standard: '按磨损标准更换', result: '正常', checker: '', checkTime: '' },
+      { project: '精度检测', standard: '各配合面间隙达标', result: '正常', checker: '', checkTime: '' },
+      { project: '重新装配', standard: '装配间隙正确', result: '正常', checker: '', checkTime: '' },
+      { project: '试模验证', standard: '试模产品合格', result: '正常', checker: '', checkTime: '' },
+    ],
+  },
 ]
