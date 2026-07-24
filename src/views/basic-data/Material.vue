@@ -68,7 +68,7 @@ const categoryOptions = [
 const showModal = ref(false)
 const submitting = ref(false)
 const editId = ref(null)
-const formData = reactive<Object>({})
+const formData = reactive({})
 
 const { tableData, loading, pagination, onSearch, onRefresh, onPageChange } = useTableData(getMaterialList)
 

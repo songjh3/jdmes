@@ -114,6 +114,8 @@ const routes = [
       /* ===== 生产追溯 ===== */
       { path: 'traceability', name: 'Traceability', component: () => import('@/views/traceability/index.vue'), meta: { title: '生产追溯' } },
 
+      /* ===== 404 ===== */
+      { path: ':pathMatch(.*)*', redirect: '/dashboard' },
     ],
   },
   ...mobileRoutes,

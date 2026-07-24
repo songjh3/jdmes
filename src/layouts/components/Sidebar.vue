@@ -179,7 +179,10 @@ import {
 const router = useRouter()
 const route = useRoute()
 const appStore = useAppStore()
-const collapsed = computed(() => appStore.collapsed)
+const collapsed = computed({
+  get: () => appStore.collapsed,
+  set: (val) => { appStore.collapsed = val }
+})
 const selectedKeys = ref([route.path])
 const openKeys = ref([])
 
@@ -206,6 +209,7 @@ watch(
       '/tooling': 'tooling',
       '/system': 'system',
       '/dashboard/production': 'reports',
+      '/dashboard/performance': 'reports',
     }
     for (const [prefix, key] of Object.entries(map)) {
       if (path.startsWith(prefix)) {

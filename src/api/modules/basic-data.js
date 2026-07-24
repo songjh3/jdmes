@@ -183,6 +183,7 @@ export function getLocationList() { return ok(d.mockLocationList) }
 /* ========== 生产领料单 ========== */
 export function getIssueOrderList() { return ok(d.mockIssueOrderList) }
 export function createIssueOrder(data) { d.mockIssueOrderList.push({ ...data, id: Date.now() }); return done() }
+export function updateIssueOrder(id, data) { const i = d.mockIssueOrderList.findIndex(r => r.id === id); if (i >= 0) Object.assign(d.mockIssueOrderList[i], data); return done() }
 
 /* ========== 完工入库单 ========== */
 export function getReceiptOrderList() { return ok(d.mockReceiptOrderList) }
@@ -191,10 +192,12 @@ export function createReceiptOrder(data) { d.mockReceiptOrderList.push({ ...data
 /* ========== 库存盘点 ========== */
 export function getCheckOrderList() { return ok(d.mockCheckOrderList) }
 export function createCheckOrder(data) { d.mockCheckOrderList.push({ ...data, id: Date.now() }); return done() }
+export function updateCheckOrder(id, data) { const i = d.mockCheckOrderList.findIndex(r => r.id === id); if (i >= 0) Object.assign(d.mockCheckOrderList[i], data); return done() }
 
 /* ========== 库存调拨 ========== */
 export function getTransferOrderList() { return ok(d.mockTransferOrderList) }
 export function createTransferOrder(data) { d.mockTransferOrderList.push({ ...data, id: Date.now() }); return done() }
+export function updateTransferOrder(id, data) { const i = d.mockTransferOrderList.findIndex(r => r.id === id); if (i >= 0) Object.assign(d.mockTransferOrderList[i], data); return done() }
 export function createLocation(data) { d.mockLocationList.push({ ...data, id: Date.now() }); return done() }
 export function updateLocation(id, data) { const i = d.mockLocationList.findIndex(r => r.id === id); if (i >= 0) Object.assign(d.mockLocationList[i], data); return done() }
 export function deleteLocation(id) { const i = d.mockLocationList.findIndex(r => r.id === id); if (i >= 0) d.mockLocationList.splice(i, 1); return done() }

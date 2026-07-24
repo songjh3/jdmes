@@ -9,7 +9,7 @@
       <AppTable :data-source="tableData" :columns="columns" :loading="loading" :pagination="pagination" @change="onPageChange">
         <template #bodyCell="{ column, record }">
           <template v-if="column.dataIndex === 'status'"><a-tag :color="record.status==='使用中'?'blue':record.status==='维修中'?'orange':record.status==='已报废'?'default':'success'">{{ record.status }}</a-tag></template>
-          <template v-if="column.dataIndex === 'action'"><a-space><a-button type="link" size="small" @click="onEdit(record)">编辑</a-button><a-popconfirm title="确认删除?"><a-button type="link" danger size="small">删除</a-button></a-popconfirm></a-space></template>
+          <template v-if="column.dataIndex === 'action'"><a-space><a-button type="link" size="small" @click="onEdit(record)">编辑</a-button><a-popconfirm title="确认删除?" @confirm="onDelete(record)"><a-button type="link" danger size="small">删除</a-button></a-popconfirm></a-space></template>
         </template>
       </AppTable>
     </a-card>

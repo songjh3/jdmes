@@ -10,7 +10,7 @@
         <template #bodyCell="{ column, record }">
           <template v-if="column.dataIndex === 'status'"><a-tag :color="record.stock <= record.safeStock ? 'orange' : 'green'">{{ record.stock <= record.safeStock ? '偏低' : '正常' }}</a-tag></template>
           <template v-if="column.dataIndex === 'action'">
-            <a-space><a-button type="link" size="small" @click="onEdit(record)">编辑</a-button><a-popconfirm title="确认删除?"><a-button type="link" danger size="small">删除</a-button></a-popconfirm></a-space>
+            <a-space><a-button type="link" size="small" @click="onEdit(record)">编辑</a-button><a-popconfirm title="确认删除?" @confirm="onDelete(record)"><a-button type="link" danger size="small">删除</a-button></a-popconfirm></a-space>
           </template>
         </template>
       </AppTable>

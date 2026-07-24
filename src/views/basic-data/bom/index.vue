@@ -63,7 +63,7 @@ import { getBomList, createBom, updateBom } from '@/api/modules/basic-data'
 const query = reactive({ bomNo: '', materialName: '' })
 const { tableData, loading, pagination, onSearch, onRefresh, onPageChange } = useTableData(getBomList)
 const showModal = ref(false); const submitting = ref(false); const editId = ref(null)
-const formData = reactive<Object>({ items: [] })
+const formData = reactive({ items: [] })
 const detailVisible = ref(false); const detailData = ref(null); const bomTreeData = ref([])
 
 const columns = [

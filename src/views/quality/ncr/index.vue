@@ -46,18 +46,20 @@
 </template>
 <script setup >
 import { ref, reactive } from 'vue'
+import { useRouter } from 'vue-router'
 import { message, Modal } from 'ant-design-vue'
 import { InfoCircleOutlined } from '@ant-design/icons-vue'
 import SearchPanel from '@/components/SearchPanel.vue'
 import AppTable from '@/components/AppTable.vue'
 import { useTableData } from '@/composables/useTableData'
 import { getNcrList, updateNcr, createReworkOrder, rejectInventory } from '@/api/modules/quality'
+const router = useRouter()
 const query = reactive({ ncrNo: '', sourceCheckNo: '', status: '' })
 const statusOptions = [{ label: '全部', value: '' }, { label: '待处理', value: '待处理' }, { label: '处理中', value: '处理中' }, { label: '已关闭', value: '已关闭' }]
 const actionOptions = [{ label: '返工', value: '返工' }, { label: '报废', value: '报废' }, { label: '让步接收', value: '让步接收' }, { label: '拒收', value: '拒收' }]
 const { tableData, loading, pagination, onSearch, onRefresh, onPageChange } = useTableData(getNcrList)
 const showModal = ref(false); const submitting = ref(false); const editId = ref(null)
-const formData = reactive<Object>({})
+const formData = reactive({})
 const columns = [
   { title: '不合格编号', dataIndex: 'ncrNo', width: 140 },
   { title: '来源检验单', dataIndex: 'sourceCheckNo', width: 140 },
@@ -70,7 +72,7 @@ const columns = [
   { title: '操作', dataIndex: 'action', width: 150, fixed: 'right' },
 ]
 function onProcess(record) { editId.value = record.id; Object.assign(formData, record); formData.action = record.action; showModal.value = true }
-function onViewRework(record) { window.location.hash = `/production/assembly/work-order?parentOrderNo=${record.workOrder}` }
+function onViewRework(record) { router.push({ path: '/production/assembly/work-order', query: { parentOrderNo: record.workOrder } }) }
 async function onSubmit() {
   if (!formData.action) { message.warning('请选择处理方式'); return }
   submitting.value = true

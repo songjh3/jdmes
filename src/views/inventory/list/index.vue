@@ -23,12 +23,14 @@
   </div>
 </template>
 <script setup >
-import { reactive } from 'vue'
+import { reactive, computed } from 'vue'
+import { useRouter } from 'vue-router'
 import { message } from 'ant-design-vue'
 import SearchPanel from '@/components/SearchPanel.vue'
 import AppTable from '@/components/AppTable.vue'
 import { useTableData } from '@/composables/useTableData'
 import { getInventoryList } from '@/api/modules/basic-data'
+const router = useRouter()
 const query = reactive({ materialNo: '', materialName: '', warehouse: '' })
 const whOptions = [
   { label: '全部', value: '' }, { label: '原材料仓', value: '原材料仓' },
@@ -36,7 +38,16 @@ const whOptions = [
   { label: '辅料仓', value: '辅料仓' },
 ]
 const { tableData, loading, pagination, onSearch, onRefresh, onPageChange } = useTableData(getInventoryList)
-const summary = { total: 12, totalQty: 28500, alertCount: 3, whCount: 4 }
+const summary = computed(() => {
+  const data = tableData.value
+  const warehouses = new Set(data.map(d => d.warehouse))
+  return {
+    total: data.length,
+    totalQty: data.reduce((sum, d) => sum + (d.stock || 0), 0),
+    alertCount: data.filter(d => d.stock <= d.safeStock).length,
+    whCount: warehouses.size,
+  }
+})
 const columns = [
   { title: '物料编码', dataIndex: 'materialNo', width: 160 }, { title: '物料名称', dataIndex: 'materialName', width: 180 },
   { title: '物料分类', dataIndex: 'category', width: 90 }, { title: '规格', dataIndex: 'spec', width: 180 },
@@ -45,6 +56,6 @@ const columns = [
   { title: '安全库存', dataIndex: 'safeStock', width: 90 }, { title: '单位', dataIndex: 'unit', width: 60 },
   { title: '操作', dataIndex: 'action', width: 80, fixed: 'right' },
 ]
-function onShowLog(record) { window.location.hash = `/inventory/log?materialNo=${record.materialNo}` }
+function onShowLog(record) { router.push({ path: '/inventory/log', query: { materialNo: record.materialNo } }) }
 onRefresh()
 </script>

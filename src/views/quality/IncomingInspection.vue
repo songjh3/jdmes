@@ -106,7 +106,7 @@ import { INSPECTION_RESULT_OPTIONS } from '@/utils/constants'
 const query = reactive({ checkNo: '', materialName: '', supplier: '', result: '' })
 const resultOptions = INSPECTION_RESULT_OPTIONS
 const typeOptions = [{ label: '全检', value: '全检' }, { label: '抽检', value: '抽检' }]
-const showAdd = ref(false); const submitting = ref(false); const formData = reactive<Object>({})
+const showAdd = ref(false); const submitting = ref(false); const formData = reactive({})
 const showReport = ref(false); const showViewReport = ref(false)
 const currentReportId = ref(null); const currentReportNo = ref('')
 const viewItem = ref(null); const viewItems = ref([])

@@ -80,7 +80,7 @@ const whOptions = [
 ]
 const { tableData, loading, pagination, onSearch, onRefresh, onPageChange } = useTableData(getPurchaseOrderList)
 const showModal = ref(false); const submitting = ref(false); const editId = ref(null)
-const formData = reactive<Object>({ items: [] })
+const formData = reactive({ items: [] })
 const detailVisible = ref(false); const detailData = ref(null)
 
 const columns = [

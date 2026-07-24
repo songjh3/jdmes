@@ -115,7 +115,7 @@ import { INSPECTION_TYPE_OPTIONS } from '@/utils/constants'
 const query = reactive({ checkNo: '', materialName: '', workOrder: '', checkType: '' })
 const typeOptions = INSPECTION_TYPE_OPTIONS
 const showAdd = ref(false); const showReport = ref(false); const showViewReport = ref(false)
-const submitting = ref(false); const formData = reactive<Object>({})
+const submitting = ref(false); const formData = reactive({})
 const currentReportId = ref(null); const currentReportNo = ref('')
 const viewItem = ref(null); const viewItems = ref([])
 

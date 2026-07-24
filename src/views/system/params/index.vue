@@ -47,7 +47,7 @@ const moduleOptions = [
   { label: '系统管理', value: 'system' }, { label: '条码规则', value: 'barcode' },
 ]
 const showModal = ref(false); const submitting = ref(false); const editId = ref(null)
-const formData = reactive<Object>({})
+const formData = reactive({})
 
 const { tableData, loading, pagination, onSearch, onRefresh, onPageChange } = useTableData(getSysParamList)
 

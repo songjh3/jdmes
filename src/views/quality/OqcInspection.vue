@@ -66,7 +66,7 @@ const query = reactive({ checkNo: '', materialName: '', result: '' })
 const resultOptions = INSPECTION_RESULT_OPTIONS
 const showAdd = ref(false)
 const submitting = ref(false)
-const formData = reactive<Object>({})
+const formData = reactive({})
 
 const { tableData, loading, pagination, onSearch, onRefresh, onPageChange } = useTableData(getOqcInspectionList)
 

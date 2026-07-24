@@ -18,7 +18,7 @@
           <template v-if="column.dataIndex === 'action'">
             <a-space>
               <a-button type="link" size="small">编辑</a-button>
-              <a-popconfirm title="确认删除?">
+              <a-popconfirm title="确认删除?" @confirm="onDelete(record)">
                 <a-button type="link" danger size="small">删除</a-button>
               </a-popconfirm>
             </a-space>
@@ -31,6 +31,7 @@
 
 <script setup >
 import { reactive } from 'vue'
+import { message } from 'ant-design-vue'
 import SearchPanel from '@/components/SearchPanel.vue'
 import AppTable from '@/components/AppTable.vue'
 import StatusTag from '@/components/StatusTag.vue'
@@ -42,6 +43,12 @@ const query = reactive({ material: '', status: '' })
 const statusOptions = PLAN_STATUS_OPTIONS
 
 const { tableData, loading, pagination, onSearch, onRefresh, onPageChange } = useTableData(getAssemblyPlanList)
+
+function onDelete(record) {
+  const idx = tableData.value.findIndex(d => d.id === record.id)
+  if (idx > -1) tableData.value.splice(idx, 1)
+  message.success('删除成功')
+}
 
 const columns = [
   { title: '计划编号', dataIndex: 'planNo', width: 150 },
