@@ -17,8 +17,17 @@ export function updateEquipment(id, data) { const i = d.mockEquipmentList.findIn
 export function deleteEquipment(id) { const i = d.mockEquipmentList.findIndex(r => r.id === id); if (i >= 0) d.mockEquipmentList.splice(i, 1); return done() }
 
 /* ========== 设备点检 ========== */
+// 归一化：兼容旧数据（无顶层 result/items）与新建记录（无 items），保证列表结论与详情一致
+function normalizeCheckRecord(r) {
+  const items = Array.isArray(r.items) && r.items.length
+    ? r.items
+    : (r.project ? [{ project: r.project, standard: r.standard || '', result: r.result || '正常', checker: r.checker || '', checkTime: r.checkTime || '' }] : [])
+  const allPass = items.length > 0 && items.every(i => i.result === '正常')
+  return { ...r, items, result: r.result || (items.length ? (allPass ? '正常' : '异常') : '') }
+}
+
 export function getEquipmentCheckList(params) {
-  let list = [...d.mockEquipmentCheckList]
+  let list = [...d.mockEquipmentCheckList].map(normalizeCheckRecord)
   if (params?.equipCode) list = list.filter(r => r.equipCode.includes(params.equipCode))
   if (params?.equipName) list = list.filter(r => r.equipName.includes(params.equipName))
   if (params?.status) list = list.filter(r => r.status === params.status)
@@ -26,7 +35,14 @@ export function getEquipmentCheckList(params) {
   return ok(list)
 }
 export function createEquipmentCheck(data) {
-  const record = { ...data, id: Date.now(), checkNo: `DEC${String(Date.now()).slice(-8)}`, status: '已完成', checkTime: now() }
+  const items = (data.items || []).map(i => ({
+    project: i.project || i.name || '',
+    standard: i.standard || '',
+    result: i.result || '正常',
+    checker: data.checker || '',
+    checkTime: data.checkTime || now(),
+  }))
+  const record = { ...data, items, id: Date.now(), checkNo: `DEC${String(Date.now()).slice(-8)}`, status: '已完成', checkTime: now() }
   d.mockEquipmentCheckList.push(record)
   // 如果点检异常，更新设备状态为维修中
   if (data.result === '异常') {

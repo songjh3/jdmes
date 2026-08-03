@@ -156,6 +156,7 @@ const menuTree = [
     key: 'inventory', label: '库存管理', icon: DatabaseOutlined,
     children: [
       { key: '/inventory/list', label: '库存列表' },
+      { key: '/inventory/summary', label: '汇总库存' },
       { key: '/inventory/log', label: '库存日志' },
       { key: '/inventory/location', label: '库位管理' },
       { key: '/inventory/purchase', label: '采购入库单' },

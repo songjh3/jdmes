@@ -38,6 +38,7 @@ const routes = [
 
       /* ===== 库存管理 ===== */
       { path: 'inventory/list', name: 'InventoryList', component: () => import('@/views/inventory/list/index.vue'), meta: { title: '库存列表' } },
+      { path: 'inventory/summary', name: 'InventorySummary', component: () => import('@/views/inventory/summary/index.vue'), meta: { title: '汇总库存' } },
       { path: 'inventory/log', name: 'InventoryLog', component: () => import('@/views/inventory/log/index.vue'), meta: { title: '库存日志' } },
       { path: 'inventory/location', name: 'InventoryLocation', component: () => import('@/views/inventory/location/index.vue'), meta: { title: '库位管理' } },
       { path: 'inventory/purchase', name: 'InventoryPurchase', component: () => import('@/views/inventory/purchase/index.vue'), meta: { title: '采购入库单' } },

@@ -162,6 +162,7 @@ async function onAddSubmit() {
       checkTime: new Date().toISOString().replace('T', ' ').substring(0, 19),
       status: '已完成',
       remark: ngItems.map(i => `${i.name}:${i.remark}`).join('; '),
+      items: checkItems.value.map(i => ({ project: i.name, result: i.result, remark: i.remark })),
     })
     message.success('点检创建成功')
     showAdd.value = false

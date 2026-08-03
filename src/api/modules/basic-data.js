@@ -169,6 +169,31 @@ export function getInventoryList(params) {
   if (params?.warehouse) list = list.filter(r => r.warehouse === params.warehouse)
   return ok(list)
 }
+
+/* ---- 汇总库存：按料号汇总，不区分库位/批次 ---- */
+export function getInventorySummaryList(params) {
+  const map = new Map()
+  d.mockInventoryList.forEach(inv => {
+    const key = inv.materialNo
+    if (!map.has(key)) {
+      map.set(key, { materialNo: inv.materialNo, materialName: inv.materialName, category: inv.category, spec: inv.spec, unit: inv.unit, stock: 0, safeStock: 0, warehouseSet: new Set(), locationSet: new Set(), batchSet: new Set() })
+    }
+    const agg = map.get(key)
+    agg.stock += inv.stock || 0
+    agg.safeStock = Math.max(agg.safeStock, inv.safeStock || 0)
+    agg.warehouseSet.add(inv.warehouse)
+    agg.locationSet.add(inv.location)
+    agg.batchSet.add(inv.batchNo)
+  })
+  let list = [...map.values()].map(a => ({
+    materialNo: a.materialNo, materialName: a.materialName, category: a.category, spec: a.spec, unit: a.unit,
+    stock: a.stock, safeStock: a.safeStock,
+    warehouseCount: a.warehouseSet.size, locationCount: a.locationSet.size, batchCount: a.batchSet.size,
+  }))
+  if (params?.materialNo) list = list.filter(r => r.materialNo.includes(params.materialNo))
+  if (params?.materialName) list = list.filter(r => r.materialName.includes(params.materialName))
+  return ok(list)
+}
 export function getInventoryLogList(params) {
   let list = [...d.mockInventoryLogList]
   if (params?.materialNo) list = list.filter(r => r.materialNo.includes(params.materialNo))
