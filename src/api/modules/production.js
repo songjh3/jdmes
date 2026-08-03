@@ -7,22 +7,25 @@ function now() { return new Date().toISOString().replace('T', ' ').substring(0, 
 /* ===== 通用：工单开工时扣减BOM子件库存 ===== */
 function deductBomOnStart(order) {
   if (!order) return
-  const bomItems = d.mockBomList.filter(b => b.productNo === order.materialNo && b.status === '启用')
-  bomItems.forEach(bom => {
-    const needQty = bom.qty * (order.qty || 1)
-    // 扣减库存
-    const invItem = d.mockInventoryList.find(i => i.materialNo === bom.materialNo)
-    if (invItem) {
-      invItem.stock = Math.max(0, invItem.stock - needQty)
-    } else {
-      d.mockInventoryList.push({ id: Date.now(), materialNo: bom.materialNo, materialName: bom.materialName, category: '原材料', spec: '', warehouse: '原材料仓', location: 'L00001', batchNo: '', stock: -needQty, safeStock: 0, unit: '件' })
-    }
-    // 写入库存日志
-    d.mockInventoryLogList.unshift({
-      id: Date.now() + Math.random(), createTime: now(), docNo: `OUT${String(Date.now()).slice(-8)}`,
-      bizType: '完工倒冲', materialNo: bom.materialNo, materialName: bom.materialName,
-      warehouse: '原材料仓', qty: -needQty, balance: invItem ? invItem.stock : -needQty,
-      orderNo: order.orderNo, operator: '系统',
+  const boms = d.mockBomList.filter(b => b.productNo === order.materialNo && b.status === '启用')
+  boms.forEach(bom => {
+    ;(bom.items || []).forEach(item => {
+      const needQty = item.qty * (order.qty || 1)
+      // 扣减库存
+      const invItem = d.mockInventoryList.find(i => i.materialNo === item.materialNo)
+      const newStock = invItem ? Math.max(0, invItem.stock - needQty) : 0
+      if (invItem) {
+        invItem.stock = newStock
+      } else {
+        d.mockInventoryList.push({ id: Date.now() + Math.random(), materialNo: item.materialNo, materialName: item.materialName, category: '原材料', spec: '', warehouse: '原材料仓', location: 'L00001', batchNo: '', stock: 0, safeStock: 0, unit: '件' })
+      }
+      // 写入库存日志
+      d.mockInventoryLogList.unshift({
+        id: Date.now() + Math.random(), createTime: now(), docNo: `OUT${String(Date.now()).slice(-8)}`,
+        bizType: '开工扣料', materialNo: item.materialNo, materialName: item.materialName,
+        warehouse: '原材料仓', qty: -needQty, balance: newStock,
+        orderNo: order.orderNo, operator: '系统',
+      })
     })
   })
 }
@@ -279,25 +282,31 @@ export function getDailyReportList(params) {
 /* ========== 工单报工（含库存入库 + 完工倒冲）========== */
 export function reportWorkOrderComplete(data) {
   const wo = [...d.mockPreProcessWorkOrderList, ...d.mockAssemblyWorkOrderList].find(o => o.orderNo === data.orderNo)
+  // 超出工单剩余数量的报工数量不入库
+  const doneQty = wo ? (wo.completedQty || 0) : 0
+  const remaining = wo ? Math.max(0, wo.qty - doneQty) : Infinity
+  const inQty = Math.min(data.qty || 1, remaining)
   if (wo) {
-    wo.completedQty = Math.min((wo.completedQty || 0) + (data.qty || 1), wo.qty)
+    wo.completedQty = doneQty + inQty
     if (wo.completedQty >= wo.qty) wo.status = '已完工'
   }
-  // 完工入库
-  const invItem = d.mockInventoryList.find(i => i.materialNo === data.materialNo)
-  const balance = invItem ? invItem.stock + (data.qty || 1) : (data.qty || 1)
-  d.mockInventoryLogList.unshift({
-    id: Date.now(), createTime: now(), docNo: `IN${String(Date.now()).slice(-8)}`,
-    bizType: '完工入库', materialNo: data.materialNo, materialName: data.materialName,
-    warehouse: data.workshop === '总装车间' ? '成品仓' : '半成品仓',
-    qty: data.qty || 1, balance, orderNo: data.orderNo, operator: '系统',
-  })
-  if (invItem) { invItem.stock += (data.qty || 1) }
-  else {
-    d.mockInventoryList.push({ id: Date.now(), materialNo: data.materialNo, materialName: data.materialName, category: '半成品', spec: '', warehouse: data.workshop === '总装车间' ? '成品仓' : '半成品仓', location: 'L99999', batchNo: data.batchNo || data.orderNo, stock: data.qty || 1, safeStock: 0, unit: '件' })
+  if (inQty > 0) {
+    // 完工入库
+    const invItem = d.mockInventoryList.find(i => i.materialNo === data.materialNo)
+    const balance = invItem ? invItem.stock + inQty : inQty
+    d.mockInventoryLogList.unshift({
+      id: Date.now() + Math.random(), createTime: now(), docNo: `IN${String(Date.now()).slice(-8)}`,
+      bizType: '完工入库', materialNo: data.materialNo, materialName: data.materialName,
+      warehouse: data.workshop === '总装车间' ? '成品仓' : '半成品仓',
+      qty: inQty, balance, orderNo: data.orderNo, operator: '系统',
+    })
+    if (invItem) { invItem.stock += inQty }
+    else {
+      d.mockInventoryList.push({ id: Date.now() + Math.random(), materialNo: data.materialNo, materialName: data.materialName, category: '半成品', spec: '', warehouse: data.workshop === '总装车间' ? '成品仓' : '半成品仓', location: 'L99999', batchNo: data.batchNo || data.orderNo, stock: inQty, safeStock: 0, unit: '件' })
+    }
+    // ===== 完工倒冲：根据BOM自动扣减子件库存 =====
+    backflushMaterial(wo || data, inQty, data.batchNo || '')
   }
-  // ===== 完工倒冲：根据BOM自动扣减子件库存 =====
-  backflushMaterial(wo || data, data.qty || 1, data.batchNo || '')
   return done()
 }
 

@@ -8,12 +8,11 @@ export function useFormModal(options) {
   const editId = ref(null)
 
   function open(data) {
+    // 先清空上次残留字段，避免编辑不同结构的数据时脏字段被一起提交
+    resetForm()
     if (data) {
       Object.assign(formData, data)
       editId.value = data.id
-    } else {
-      resetForm()
-      editId.value = null
     }
     visible.value = true
   }

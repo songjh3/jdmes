@@ -14,7 +14,13 @@ export function getIncomingInspectionList(params) {
   if (params?.result) list = list.filter(r => r.checkResult === params.result)
   return ok(list)
 }
-export function createIncomingInspection(data) { d.mockIncomingInspectionList.push({ ...data, id: Date.now() }); return done() }
+export function createIncomingInspection(data) {
+  const record = { ...data, id: Date.now() }
+  d.mockIncomingInspectionList.push(record)
+  // 来料检验不合格时自动生成NCR
+  autoCreateNcrOnFail(record, '来料')
+  return done()
+}
 
 /* ===== 通用：检验不合格时自动生成NCR ===== */
 function autoCreateNcrOnFail(checkRecord, checkType) {

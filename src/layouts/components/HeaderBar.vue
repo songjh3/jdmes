@@ -39,6 +39,7 @@
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useRoute } from 'vue-router'
 import { useAppStore } from '@/stores/app'
+import { useUserStore } from '@/stores/user'
 import {
   MenuFoldOutlined,
   MenuUnfoldOutlined,
@@ -52,6 +53,7 @@ import dayjs from 'dayjs'
 
 const route = useRoute()
 const appStore = useAppStore()
+const userStore = useUserStore()
 const collapsed = computed(() => appStore.collapsed)
 const currentTime = ref('')
 let timer = null
@@ -65,7 +67,7 @@ function toggle() {
 }
 
 function onLogout() {
-  localStorage.removeItem('token')
+  userStore.logout()
   window.location.hash = '#/login'
 }
 
