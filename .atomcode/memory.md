@@ -1,0 +1,1 @@
+- 提交代码后默认先 push 到 gitcode 的 origin 远程，成功后再 push 到 github 远程（https://github.com/songjh3/jdmes.git）
