@@ -25,17 +25,21 @@
       mode="inline"
       theme="dark"
       :inline-collapsed="collapsed"
-      :items="filteredMenu"
       @click="onMenuClick"
-    />
+    >
+      <template v-for="item in filteredMenu" :key="item.key">
+        <MenuNode :item="item" :keyword="keyword" />
+      </template>
+    </a-menu>
     <div v-else class="no-match">未找到匹配的菜单</div>
   </a-layout-sider>
 </template>
 
 <script setup>
-import { ref, watch, computed, h } from 'vue'
+import { ref, watch, computed } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { useAppStore } from '@/stores/app'
+import MenuNode from './MenuNode.vue'
 import {
   PieChartOutlined, ToolOutlined, SettingOutlined,
   DatabaseOutlined, UserOutlined, AppstoreOutlined,
@@ -57,10 +61,10 @@ const keyword = ref('')
 
 /* ===== 菜单数据 ===== */
 const menuTree = [
-  { key: '/dashboard', label: '首页', icon: () => h(PieChartOutlined) },
+  { key: '/dashboard', label: '首页', icon: PieChartOutlined },
 
   {
-    key: 'basic-data', label: '基础数据', icon: () => h(AppstoreOutlined),
+    key: 'basic-data', label: '基础数据', icon: AppstoreOutlined,
     children: [
       { key: '/basic-data/material', label: '物料管理' },
       { key: '/basic-data/material-category', label: '物料分类' },
@@ -91,7 +95,7 @@ const menuTree = [
   },
 
   {
-    key: 'pre-process', label: '前工序管理', icon: () => h(ToolOutlined),
+    key: 'pre-process', label: '前工序管理', icon: ToolOutlined,
     children: [
       { key: '/production/pre-process/plan', label: '前工序计划' },
       { key: '/production/pre-process/work-order', label: '前工序工单' },
@@ -102,7 +106,7 @@ const menuTree = [
   },
 
   {
-    key: 'assembly', label: '总装管理', icon: () => h(ContainerOutlined),
+    key: 'assembly', label: '总装管理', icon: ContainerOutlined,
     children: [
       { key: '/production/assembly/plan', label: '总装计划' },
       { key: '/production/assembly/work-order', label: '总装工单' },
@@ -118,7 +122,7 @@ const menuTree = [
   },
 
   {
-    key: 'quality', label: '质量管理', icon: () => h(SafetyCertificateOutlined),
+    key: 'quality', label: '质量管理', icon: SafetyCertificateOutlined,
     children: [
       { key: '/quality/incoming', label: 'IQC来料检' },
       { key: '/quality/process', label: 'IPQC过程检' },
@@ -129,7 +133,7 @@ const menuTree = [
   },
 
   {
-    key: 'equipment', label: '设备管理', icon: () => h(SettingOutlined),
+    key: 'equipment', label: '设备管理', icon: SettingOutlined,
     children: [
       { key: '/equipment/list', label: '设备台账' },
       { key: '/equipment/check', label: '设备点检' },
@@ -140,7 +144,7 @@ const menuTree = [
   },
 
   {
-    key: 'tooling', label: '模具管理', icon: () => h(SkinOutlined),
+    key: 'tooling', label: '模具管理', icon: SkinOutlined,
     children: [
       { key: '/tooling', label: '模具台账' },
       { key: '/tooling/record', label: '上/下机点检' },
@@ -149,7 +153,7 @@ const menuTree = [
   },
 
   {
-    key: 'inventory', label: '库存管理', icon: () => h(DatabaseOutlined),
+    key: 'inventory', label: '库存管理', icon: DatabaseOutlined,
     children: [
       { key: '/inventory/list', label: '库存列表' },
       { key: '/inventory/log', label: '库存日志' },
@@ -163,26 +167,26 @@ const menuTree = [
   },
 
   {
-    key: 'andon', label: '安灯管理', icon: () => h(AlertOutlined),
+    key: 'andon', label: '安灯管理', icon: AlertOutlined,
     children: [
       { key: '/andon', label: '安灯管理' },
     ],
   },
 
   {
-    key: 'esop', label: 'ESOP管理', icon: () => h(FileTextOutlined),
+    key: 'esop', label: 'ESOP管理', icon: FileTextOutlined,
     children: [
       { key: '/esop', label: 'SOP管理' },
       { key: '/esop/line-board', label: '产线ESOP看板' },
     ],
   },
 
-  { key: '/traceability', label: '生产追溯', icon: () => h(SearchOutlined) },
+  { key: '/traceability', label: '生产追溯', icon: SearchOutlined },
 
-  { key: '/alert', label: '预警通知', icon: () => h(BellOutlined) },
+  { key: '/alert', label: '预警通知', icon: BellOutlined },
 
   {
-    key: 'reports', label: '业务报表', icon: () => h(BarChartOutlined),
+    key: 'reports', label: '业务报表', icon: BarChartOutlined,
     children: [
       { key: '/production/daily-report', label: '生产日报' },
       { key: '/dashboard/production', label: '生产看板' },
@@ -194,7 +198,7 @@ const menuTree = [
   },
 
   {
-    key: 'system', label: '系统管理', icon: () => h(UserOutlined),
+    key: 'system', label: '系统管理', icon: UserOutlined,
     children: [
       { key: '/system/user', label: '用户管理' },
       { key: '/system/role', label: '角色权限' },
@@ -210,18 +214,6 @@ function matchLabel(label, kw) {
   return String(label).toLowerCase().includes(kw.toLowerCase())
 }
 
-// 高亮命中的文本片段
-function highlight(label, kw) {
-  if (!kw) return label
-  const idx = String(label).toLowerCase().indexOf(kw.toLowerCase())
-  if (idx === -1) return label
-  return [
-    label.slice(0, idx),
-    h('span', { class: 'menu-match' }, label.slice(idx, idx + kw.length)),
-    label.slice(idx + kw.length),
-  ]
-}
-
 // 递归过滤，保留命中节点及其父级层级
 function filterTree(items, kw) {
   const result = []
@@ -229,10 +221,10 @@ function filterTree(items, kw) {
     if (item.children) {
       const children = filterTree(item.children, kw)
       if (children.length) {
-        result.push({ ...item, label: highlight(item.label, kw), children })
+        result.push({ ...item, children })
       }
     } else if (matchLabel(item.label, kw)) {
-      result.push({ ...item, label: highlight(item.label, kw) })
+      result.push(item)
     }
   }
   return result
@@ -351,8 +343,5 @@ function onMenuClick({ key }) {
   text-align: center;
   padding: 20px 0;
   font-size: 13px;
-}
-:deep(.menu-match) {
-  color: #ffd666;
 }
 </style>
