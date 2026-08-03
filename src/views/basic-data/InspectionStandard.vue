@@ -38,26 +38,38 @@
             <span class="check-items-title">检验项目</span>
             <a-button type="link" size="small" @click="addCheckItem"><plus-outlined /> 添加检验项</a-button>
           </div>
-          <div v-for="(item, idx) in formData.checkItems" :key="idx" class="check-item-row">
-            <a-row :gutter="8" align="middle">
-              <a-col :span="5">
-                <a-input v-model:value="item.name" placeholder="项目名称" size="small" />
-              </a-col>
-              <a-col :span="4">
-                <a-select v-model:value="item.mode" size="small" style="width:100%">
+          <a-table
+            :data-source="formData.checkItems"
+            :columns="checkItemColumns"
+            :pagination="false"
+            :row-key="(_, index) => index"
+            size="small"
+            class="check-item-table"
+          >
+            <template #bodyCell="{ column, record, index }">
+              <template v-if="column.dataIndex === 'name'">
+                <a-input v-model:value="record.name" placeholder="项目名称" size="small" />
+              </template>
+              <template v-else-if="column.dataIndex === 'mode'">
+                <a-select v-model:value="record.mode" size="small" style="width:100%">
                   <a-select-option value="qualitative">定性</a-select-option>
                   <a-select-option value="quantitative">定量</a-select-option>
                 </a-select>
-              </a-col>
-              <template v-if="item.mode === 'quantitative'">
-                <a-col :span="3"><a-input v-model:value="item.unit" placeholder="单位" size="small" /></a-col>
-                <a-col :span="3"><a-input-number v-model:value="item.target" placeholder="标准值" size="small" style="width:100%" :step="1" /></a-col>
-                <a-col :span="3"><a-input-number v-model:value="item.min" placeholder="下限" size="small" style="width:100%" :step="1" /></a-col>
-                <a-col :span="3"><a-input-number v-model:value="item.max" placeholder="上限" size="small" style="width:100%" :step="1" /></a-col>
               </template>
-              <a-col :span="2"><a-button type="link" danger size="small" @click="formData.checkItems.splice(idx, 1)"><delete-outlined /></a-button></a-col>
-            </a-row>
-          </div>
+              <template v-else-if="column.dataIndex === 'unit'">
+                <a-input v-model:value="record.unit" placeholder="如 mm" size="small" :disabled="record.mode !== 'quantitative'" />
+              </template>
+              <template v-else-if="column.dataIndex === 'min'">
+                <a-input-number v-model:value="record.min" placeholder="下限" size="small" style="width:100%" :step="1" :disabled="record.mode !== 'quantitative'" />
+              </template>
+              <template v-else-if="column.dataIndex === 'max'">
+                <a-input-number v-model:value="record.max" placeholder="上限" size="small" style="width:100%" :step="1" :disabled="record.mode !== 'quantitative'" />
+              </template>
+              <template v-else-if="column.dataIndex === 'action'">
+                <a-button type="link" danger size="small" @click="formData.checkItems.splice(index, 1)"><delete-outlined /></a-button>
+              </template>
+            </template>
+          </a-table>
           <a-empty v-if="formData.checkItems.length === 0" :image-style="{height:'40px'}" description="请点击上方添加检验项" />
         </div>
       </a-form>
@@ -100,6 +112,15 @@ const columns = [
   { title: '检验项数', width: 80, align: 'center', customRender: ({ record }) => (record.checkItems || []).length },
   { title: '状态', dataIndex: 'status', width: 70 },
   { title: '操作', dataIndex: 'action', width: 120, fixed: 'right' },
+]
+
+const checkItemColumns = [
+  { title: '检验项目', dataIndex: 'name' },
+  { title: '检验方式', dataIndex: 'mode', width: 110 },
+  { title: '检测单位', dataIndex: 'unit', width: 110 },
+  { title: '上限', dataIndex: 'max', width: 110 },
+  { title: '下限', dataIndex: 'min', width: 110 },
+  { title: '操作', dataIndex: 'action', width: 60, align: 'center' },
 ]
 
 function addCheckItem() {
@@ -154,6 +175,5 @@ onRefresh()
 .check-items-section { margin-top: 12px; border: 1px solid #f0f0f0; border-radius: 6px; padding: 12px; }
 .check-items-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
 .check-items-title { font-size: 14px; font-weight: 600; }
-.check-item-row { padding: 6px 0; border-bottom: 1px dashed #f0f0f0; }
-.check-item-row:last-child { border-bottom: none; }
+.check-item-table { margin-top: 4px; }
 </style>
