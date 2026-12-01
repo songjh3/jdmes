@@ -26,7 +26,7 @@
       </AppTable>
     </a-card>
 
-    <a-modal v-model:open="showModal" :title="editId ? '编辑配置' : '新增配置'" @ok="onSubmit" :confirm-loading="submitting">
+    <a-modal class="std-modal" v-model:open="showModal" :title="editId ? '编辑配置' : '新增配置'" @ok="onSubmit" :confirm-loading="submitting">
       <a-form layout="vertical">
         <a-form-item label="配置编号"><a-input v-model:value="formData.configNo" placeholder="请输入配置编号" /></a-form-item>
         <a-form-item label="配置名称"><a-input v-model:value="formData.configName" placeholder="请输入配置名称" /></a-form-item>

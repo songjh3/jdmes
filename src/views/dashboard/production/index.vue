@@ -65,8 +65,10 @@
                 <span :style="{fontWeight:600,color: index < 3 ? ['#ff4d4f','#faad14','#1890ff'][index] : '#333'}">{{ index + 1 }}</span>
               </template>
               <template v-if="column.dataIndex === 'output'">
-                <a-progress :percent="Math.min(record.output / maxOutput * 100, 100)" size="small" :stroke-color="index < 3 ? ['#ff4d4f','#faad14','#1890ff'][index] : '#52c41a'" style="width:100px" />
-                <span style="margin-left:8px">{{ record.output }}</span>
+                <div class="output-cell">
+                  <a-progress :percent="Math.min(record.output / maxOutput * 100, 100)" size="small" :show-info="false" :stroke-color="index < 3 ? ['#ff4d4f','#faad14','#1890ff'][index] : '#52c41a'" />
+                  <span class="output-num">{{ record.output }}</span>
+                </div>
               </template>
               <template v-if="column.dataIndex === 'qualityRate'">
                 <a-tag :color="record.qualityRate >= 98 ? 'success' : record.qualityRate >= 90 ? 'warning' : 'error'">{{ record.qualityRate }}%</a-tag>
@@ -162,7 +164,7 @@ const maxOutput = computed(() => Math.max(...perfData.value.map(w => w.output), 
 const perfColumns = [
   { title: '排名', dataIndex: 'rank', width: 50 },
   { title: '操作人', dataIndex: 'worker', width: 80 },
-  { title: '产出数量', dataIndex: 'output', width: 140 },
+  { title: '产出数量', dataIndex: 'output', width: 170 },
   { title: '完成工单', dataIndex: 'orders', width: 80 },
   { title: '良率', dataIndex: 'qualityRate', width: 80 },
 ]
@@ -192,4 +194,8 @@ onMounted(async () => {
 .equip-card-body { }
 .equip-meta { display: flex; justify-content: space-between; font-size: 12px; line-height: 22px; color: #999; }
 .equip-meta span:last-child { color: #333; }
+
+.output-cell { display: flex; align-items: center; gap: 8px; }
+.output-cell :deep(.ant-progress) { flex: 1; min-width: 0; margin: 0; }
+.output-num { flex: 0 0 auto; min-width: 40px; text-align: right; font-variant-numeric: tabular-nums; font-weight: 500; color: #1f2937; }
 </style>

@@ -717,6 +717,13 @@ export const mockEquipmentMaintenanceList = [
   },
 ]
 
+/* ---- 设备维修工单 ---- */
+export const mockEquipmentRepairList = [
+  { id: 1, repairNo: 'WX202607001', equipCode: 'DJ003', equipName: '液压折弯机', faultDesc: '液压系统油压不足，折弯无力', reportBy: '操作员C', reportTime: '2026-07-23 09:10:00', priority: '紧急', status: '已完成', repairBy: '维修员A', repairResult: '更换液压泵密封件并补充液压油', finishTime: '2026-07-23 15:30:00' },
+  { id: 2, repairNo: 'WX202607002', equipCode: 'DJ005', equipName: '点焊机1号', faultDesc: '焊接电流不稳定，飞溅大', reportBy: '操作员D', reportTime: '2026-07-24 10:00:00', priority: '一般', status: '维修中', repairBy: '维修员B', repairResult: '', finishTime: '' },
+  { id: 3, repairNo: 'WX202607003', equipCode: 'DJ001', equipName: '数控冲床1号', faultDesc: '冲压时有异响，疑似导轨磨损', reportBy: '操作员A', reportTime: '2026-07-25 08:30:00', priority: '一般', status: '待维修', repairBy: '', repairResult: '', finishTime: '' },
+]
+
 /* ---- 备件管理 ---- */
 export const mockSparePartsList = [
   { id: 1, code: 'SP001', name: '冲床模具-内框', spec: 'MJ-NK-001', equipName: '数控冲床1号', stock: 5, safeStock: 2, status: '正常', remark: '' },
@@ -1054,6 +1061,53 @@ export const mockBomList = [
 export const mockPrintTemplateList = [
   { id: 1, code: 'PT001', name: '总装成品标签模板', category: '总装成品模板', scene: '总装工单打印条码、成品追溯', status: '启用', remark: '60mm×40mm 不干胶标签' },
   { id: 2, code: 'PT002', name: '前工序流转卡模板', category: '前工序完工流转卡', scene: '前工序报工打印流转卡、随工单', status: '启用', remark: 'A5 卡片纸' },
+]
+
+/* ---- 员工档案 ---- */
+export const mockEmployeeList = [
+  { id: 1, empNo: 'E001', name: '张三', gender: '男', position: '冲压工', team: '冲压一组', workshop: '钣金车间', phone: '13900001001', entryDate: '2023-03-01', status: '在职' },
+  { id: 2, empNo: 'E002', name: '李四', gender: '男', position: '折弯工', team: '折弯组', workshop: '钣金车间', phone: '13900001002', entryDate: '2023-05-12', status: '在职' },
+  { id: 3, empNo: 'E003', name: '王五', gender: '男', position: '焊接工', team: '焊接组', workshop: '钣金车间', phone: '13900001003', entryDate: '2023-07-20', status: '在职' },
+  { id: 4, empNo: 'E004', name: '赵六', gender: '男', position: '喷涂工', team: '喷涂组', workshop: '钣金车间', phone: '13900001004', entryDate: '2024-01-08', status: '在职' },
+  { id: 5, empNo: 'E005', name: '孙七', gender: '男', position: '装配工', team: '总装一班', workshop: '总装车间', phone: '13900001005', entryDate: '2024-03-15', status: '在职' },
+  { id: 6, empNo: 'E006', name: '周八', gender: '女', position: '质检员', team: 'IQC组', workshop: '质量部', phone: '13900001006', entryDate: '2022-09-01', status: '在职' },
+  { id: 7, empNo: 'E007', name: '吴九', gender: '男', position: '设备维修工', team: '设备组', workshop: '设备部', phone: '13900001007', entryDate: '2022-11-11', status: '在职' },
+]
+
+/* ---- 量具管理 ---- */
+export const mockGaugeList = [
+  { id: 1, code: 'G001', name: '数显卡尺0-150', type: '卡尺', spec: '0-150mm', accuracy: '0.01mm', calibrationCycle: 12, lastCalDate: '2026-01-10', nextCalDate: '2027-01-10', status: '在用', keeper: '周八' },
+  { id: 2, code: 'G002', name: '外径千分尺0-25', type: '千分尺', spec: '0-25mm', accuracy: '0.001mm', calibrationCycle: 6, lastCalDate: '2026-05-20', nextCalDate: '2026-11-20', status: '在用', keeper: '周八' },
+  { id: 3, code: 'G003', name: '涂层测厚仪', type: '测厚仪', spec: '0-1000μm', accuracy: '±1μm', calibrationCycle: 12, lastCalDate: '2025-12-01', nextCalDate: '2026-12-01', status: '在用', keeper: '王五' },
+  { id: 4, code: 'G004', name: '塞规组套', type: '量规', spec: '0.1-1.0mm', accuracy: '0.001mm', calibrationCycle: 24, lastCalDate: '2024-06-01', nextCalDate: '2026-06-01', status: '待检定', keeper: '赵六' },
+  { id: 5, code: 'G005', name: '电子秤30kg', type: '电子秤', spec: '0-30kg', accuracy: '1g', calibrationCycle: 12, lastCalDate: '2026-02-14', nextCalDate: '2027-02-14', status: '在用', keeper: '赵六' },
+]
+
+/* ---- SPC 过程数据 ---- */
+export const mockSpcDataList = [
+  {
+    materialNo: '330000168', materialName: '内框左盖组件', project: '尺寸长度', unit: 'mm', specMin: 944, specMax: 948, target: 946,
+    points: Array.from({ length: 25 }, (_, i) => ({ batch: i + 1, value: Math.round((946 + Math.sin(i * 1.7) * 1.1 + (i % 5 - 2) * 0.35) * 10) / 10 })),
+  },
+  {
+    materialNo: '330000025', materialName: '外壳筒身', project: '喷涂厚度', unit: 'μm', specMin: 50, specMax: 70, target: 60,
+    points: Array.from({ length: 25 }, (_, i) => ({ batch: i + 1, value: Math.round((60 + Math.cos(i * 1.3) * 2 + (i % 4 - 1.5) * 1.2) * 10) / 10 })),
+  },
+]
+
+/* ---- 库存库龄/呆滞 ---- */
+export const mockInventoryAgingList = [
+  { id: 1, materialNo: '330000168', materialName: '内框左盖组件', category: '冲压件', stock: 500, lastInboundDate: '2026-07-10', agingDays: 24, status: '正常' },
+  { id: 2, materialNo: '302202135', materialName: '内胆组件', category: '冲压件', stock: 80, lastInboundDate: '2026-03-15', agingDays: 141, status: '呆滞' },
+  { id: 3, materialNo: '330000025', materialName: '外壳筒身', category: '钣金件', stock: 120, lastInboundDate: '2026-05-28', agingDays: 67, status: '关注' },
+  { id: 4, materialNo: '302303014000013', materialName: '组合端盖', category: '冲压件', stock: 260, lastInboundDate: '2026-06-20', agingDays: 44, status: '关注' },
+  { id: 5, materialNo: '330000024', materialName: '外壳筒身(60L)', category: '钣金件', stock: 15, lastInboundDate: '2026-02-01', agingDays: 183, status: '呆滞' },
+]
+
+/* ---- 交接班记录 ---- */
+export const mockHandoverList = [
+  { id: 1, handoverNo: 'HO2026072401', workshop: '钣金车间', shift: '白班', team: '冲压一班', handoverBy: '张三', receiveBy: '李四', content: '冲压线1正常运行，模具冲头刚更换，需关注异响', abnormal: '无', createTime: '2026-07-24 16:30:00', status: '已完成' },
+  { id: 2, handoverNo: 'HO2026072402', workshop: '总装车间', shift: '夜班', team: '总装一班', handoverBy: '孙七', receiveBy: '王五', content: '总装01线第3工位传感器偶发误报，已报设备维修', abnormal: '工位3传感器误报（已报设备维修）', createTime: '2026-07-24 00:30:00', status: '已完成' },
 ]
 
 /* ==================== 系统管理 ==================== */

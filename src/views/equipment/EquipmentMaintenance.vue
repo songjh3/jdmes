@@ -34,7 +34,7 @@
         </a-form-item>
         <a-divider v-if="checkItems.length > 0">保养项目（逐项PASS/NG）</a-divider>
         <div v-for="(item, idx) in checkItems" :key="idx" class="check-item-row">
-          <div class="check-item-header"><span class="check-item-name">{{ idx + 1 }}. {{ item.name }}</span></div>
+          <div class="check-item-header"><span class="check-item-name">{{ item.name }}</span></div>
           <a-radio-group v-model:value="item.result" size="large">
             <a-radio-button value="正常" style="color:#52c41a">PASS</a-radio-button>
             <a-radio-button value="异常" style="color:#ff4d4f">NG</a-radio-button>
@@ -58,7 +58,6 @@
         <table class="report-table">
           <thead>
             <tr>
-              <th style="width:40px">序号</th>
               <th style="min-width:110px">检验项目</th>
               <th style="min-width:120px">检验标准</th>
               <th style="width:90px">检验结论</th>
@@ -68,7 +67,6 @@
           </thead>
           <tbody>
             <tr v-for="(item, idx) in detailData.items" :key="idx">
-              <td style="text-align:center">{{ idx + 1 }}</td>
               <td>{{ item.project }}</td>
               <td style="font-size:12px">{{ item.standard }}</td>
               <td><a-tag :color="item.result === '正常' ? 'success' : 'error'">{{ item.result === '正常' ? 'PASS' : 'NG' }}</a-tag></td>

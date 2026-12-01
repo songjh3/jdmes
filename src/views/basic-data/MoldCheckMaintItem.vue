@@ -19,7 +19,7 @@
         </template>
       </AppTable>
     </a-card>
-    <a-modal v-model:open="showModal" :title="editId ? '编辑点检保养项' : '新增点检保养项'" @ok="onSubmit" :confirm-loading="submitting" width="550">
+    <a-modal class="std-modal" v-model:open="showModal" :title="editId ? '编辑点检保养项' : '新增点检保养项'" @ok="onSubmit" :confirm-loading="submitting" width="550">
       <a-form layout="vertical">
         <a-row :gutter="16">
           <a-col :span="12"><a-form-item label="模具分类" :rules="[{ required: true }]"><a-select v-model:value="formData.categoryNo" placeholder="请选择分类" :options="categoryFormOptions" @change="onCategoryChange" /></a-form-item></a-col>

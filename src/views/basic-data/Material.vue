@@ -23,7 +23,7 @@
       </AppTable>
     </a-card>
 
-    <a-modal v-model:open="showModal" :title="editId ? '编辑物料' : '新增物料'" @ok="onSubmit" :confirm-loading="submitting" :width="600">
+    <a-modal class="std-modal" v-model:open="showModal" :title="editId ? '编辑物料' : '新增物料'" @ok="onSubmit" :confirm-loading="submitting" :width="600">
       <a-form layout="vertical">
         <a-form-item label="物料编码" :rules="[{ required: true }]"><a-input v-model:value="formData.code" placeholder="请输入物料编码" /></a-form-item>
         <a-form-item label="物料名称" :rules="[{ required: true }]"><a-input v-model:value="formData.name" placeholder="请输入物料名称" /></a-form-item>

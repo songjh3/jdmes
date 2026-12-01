@@ -20,8 +20,9 @@
         </template>
       </AppTable>
     </a-card>
-    <a-modal v-model:open="showModal" :title="editId ? '编辑检验标准' : '新增检验标准'" @ok="onSubmit" :confirm-loading="submitting" width="750" :body-style="{ maxHeight: '70vh', overflow: 'auto' }">
+    <a-modal class="std-modal" v-model:open="showModal" :title="editId ? '编辑检验标准' : '新增检验标准'" @ok="onSubmit" :confirm-loading="submitting" width="750" :body-style="{ maxHeight: '70vh', overflow: 'auto' }">
       <a-form layout="vertical">
+        <div class="std-section-title">基础信息</div>
         <a-row :gutter="16">
           <a-col :span="12"><a-form-item label="标准编号"><a-input v-model:value="formData.standardNo" disabled /></a-form-item></a-col>
           <a-col :span="12"><a-form-item label="标准名称" :rules="[{ required: true }]"><a-input v-model:value="formData.standardName" placeholder="如 钣金件首检标准" /></a-form-item></a-col>
@@ -32,11 +33,13 @@
         </a-row>
         <a-form-item label="状态"><a-select v-model:value="formData.status" :options="statusOptions.filter(o => o.value)" /></a-form-item>
 
-        <!-- 检验项目列表 -->
-        <div class="check-items-section">
-          <div class="check-items-header">
-            <span class="check-items-title">检验项目</span>
-            <a-button type="link" size="small" @click="addCheckItem"><plus-outlined /> 添加检验项</a-button>
+        <div class="std-section-title with-divider">
+          检验项目
+          <span class="std-section-count">共 {{ checkItemStats.total }} 项 · {{ checkItemStats.quant }} 定量 / {{ checkItemStats.qual }} 定性</span>
+        </div>
+        <div class="std-detail-box">
+          <div class="std-detail-actions">
+            <a-button type="primary" size="small" @click="addCheckItem"><plus-outlined /> 添加检验项</a-button>
           </div>
           <a-table
             :data-source="formData.checkItems"
@@ -44,26 +47,28 @@
             :pagination="false"
             :row-key="(_, index) => index"
             size="small"
-            class="check-item-table"
+            class="std-detail-table"
           >
             <template #bodyCell="{ column, record, index }">
               <template v-if="column.dataIndex === 'name'">
                 <a-input v-model:value="record.name" placeholder="项目名称" size="small" />
               </template>
               <template v-else-if="column.dataIndex === 'mode'">
-                <a-select v-model:value="record.mode" size="small" style="width:100%">
-                  <a-select-option value="qualitative">定性</a-select-option>
-                  <a-select-option value="quantitative">定量</a-select-option>
-                </a-select>
+                <div class="std-mode-cell" :class="record.mode === 'quantitative' ? 'is-quant' : 'is-qual'">
+                  <a-select v-model:value="record.mode" size="small" :options="modeOptions" />
+                </div>
               </template>
               <template v-else-if="column.dataIndex === 'unit'">
-                <a-input v-model:value="record.unit" placeholder="如 mm" size="small" :disabled="record.mode !== 'quantitative'" />
+                <a-input v-if="record.mode === 'quantitative'" v-model:value="record.unit" placeholder="如 mm" size="small" />
+                <span v-else class="na-cell">—</span>
               </template>
               <template v-else-if="column.dataIndex === 'min'">
-                <a-input-number v-model:value="record.min" placeholder="下限" size="small" style="width:100%" :step="1" :disabled="record.mode !== 'quantitative'" />
+                <a-input-number v-if="record.mode === 'quantitative'" v-model:value="record.min" placeholder="下限" size="small" style="width:100%" :step="1" />
+                <span v-else class="na-cell">—</span>
               </template>
               <template v-else-if="column.dataIndex === 'max'">
-                <a-input-number v-model:value="record.max" placeholder="上限" size="small" style="width:100%" :step="1" :disabled="record.mode !== 'quantitative'" />
+                <a-input-number v-if="record.mode === 'quantitative'" v-model:value="record.max" placeholder="上限" size="small" style="width:100%" :step="1" />
+                <span v-else class="na-cell">—</span>
               </template>
               <template v-else-if="column.dataIndex === 'action'">
                 <a-button type="link" danger size="small" @click="formData.checkItems.splice(index, 1)"><delete-outlined /></a-button>
@@ -71,6 +76,7 @@
             </template>
           </a-table>
           <a-empty v-if="formData.checkItems.length === 0" :image-style="{height:'40px'}" description="请点击上方添加检验项" />
+          <div class="std-detail-tip">定性项目不需填单位与上下限；定量项目按「下限 ≤ 实测 ≤ 上限」判定</div>
         </div>
       </a-form>
     </a-modal>
@@ -78,7 +84,7 @@
 </template>
 
 <script setup>
-import { ref, reactive, onMounted } from 'vue'
+import { ref, reactive, computed, onMounted } from 'vue'
 import { message } from 'ant-design-vue'
 import { PlusOutlined, DeleteOutlined } from '@ant-design/icons-vue'
 import SearchPanel from '@/components/SearchPanel.vue'
@@ -94,6 +100,10 @@ const inspectionTypeOptions = [
   { label: '全部', value: '' }, { label: '首检', value: '首检' },
   { label: '末检', value: '末检' }, { label: '巡检', value: '巡检' }, { label: 'OQC成品检', value: 'OQC成品检' },
 ]
+const modeOptions = [
+  { label: '定性', value: 'qualitative' },
+  { label: '定量', value: 'quantitative' },
+]
 const categoryFilterOptions = ref([])
 const categoryFormOptions = ref([])
 
@@ -102,6 +112,15 @@ const showModal = ref(false)
 const submitting = ref(false)
 const editId = ref(null)
 const formData = reactive({ standardNo: '', standardName: '', categoryNo: '', categoryName: '', inspectionType: '', checkItems: [], status: '启用', remark: '' })
+
+const checkItemStats = computed(() => {
+  const items = formData.checkItems || []
+  return {
+    total: items.length,
+    quant: items.filter(i => i.mode === 'quantitative').length,
+    qual: items.filter(i => i.mode !== 'quantitative').length,
+  }
+})
 
 const columns = [
   { title: '标准编号', dataIndex: 'standardNo', width: 110 },
@@ -115,12 +134,12 @@ const columns = [
 ]
 
 const checkItemColumns = [
-  { title: '检验项目', dataIndex: 'name' },
-  { title: '检验方式', dataIndex: 'mode', width: 110 },
-  { title: '检测单位', dataIndex: 'unit', width: 110 },
-  { title: '上限', dataIndex: 'max', width: 110 },
-  { title: '下限', dataIndex: 'min', width: 110 },
-  { title: '操作', dataIndex: 'action', width: 60, align: 'center' },
+  { title: '检验项目', dataIndex: 'name', width: 150 },
+  { title: '检验方式', dataIndex: 'mode', width: 120 },
+  { title: '单位', dataIndex: 'unit', width: 90 },
+  { title: '下限', dataIndex: 'min', width: 95 },
+  { title: '上限', dataIndex: 'max', width: 95 },
+  { title: '操作', dataIndex: 'action', width: 50, align: 'center' },
 ]
 
 function addCheckItem() {
@@ -172,8 +191,9 @@ onRefresh()
 </script>
 
 <style scoped>
-.check-items-section { margin-top: 12px; border: 1px solid #f0f0f0; border-radius: 6px; padding: 12px; }
-.check-items-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-.check-items-title { font-size: 14px; font-weight: 600; }
-.check-item-table { margin-top: 4px; }
+.std-detail-actions { display: flex; justify-content: flex-end; margin-bottom: 8px; }
+.std-detail-tip { font-size: 12px; color: #8c8c8c; margin-top: 8px; }
+.std-mode-cell.is-qual { background: #f4f4f4; border-radius: 6px; padding: 2px; }
+.std-mode-cell.is-quant { background: #e6f7ff; border-radius: 6px; padding: 2px; }
+.na-cell { color: #bfbfbf; }
 </style>

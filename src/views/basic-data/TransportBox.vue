@@ -26,7 +26,7 @@
       </AppTable>
     </a-card>
 
-    <a-modal v-model:open="showModal" :title="editId ? '编辑周转箱' : '新增周转箱'" @ok="onSubmit" :confirm-loading="submitting">
+    <a-modal class="std-modal" v-model:open="showModal" :title="editId ? '编辑周转箱' : '新增周转箱'" @ok="onSubmit" :confirm-loading="submitting">
       <a-form layout="vertical">
         <a-form-item label="周转箱编号" :rules="[{ required: true }]"><a-input v-model:value="formData.code" placeholder="请输入周转箱编号" /></a-form-item>
         <a-form-item label="周转箱名称" :rules="[{ required: true }]"><a-input v-model:value="formData.name" placeholder="请输入周转箱名称" /></a-form-item>

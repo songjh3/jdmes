@@ -30,7 +30,6 @@
         <a-divider>入库明细行</a-divider>
         <a-table :data-source="formData.items || []" :columns="itemColumns" row-key="rowNo" :pagination="false" size="small">
           <template #bodyCell="{ column, index }">
-            <template v-if="column.dataIndex === 'rowNo'">{{ index + 1 }}</template>
             <template v-if="column.dataIndex === 'materialNo'"><a-input v-model:value="formData.items[index].materialNo" size="small" /></template>
             <template v-if="column.dataIndex === 'materialName'"><a-input v-model:value="formData.items[index].materialName" size="small" /></template>
             <template v-if="column.dataIndex === 'spec'"><a-input v-model:value="formData.items[index].spec" size="small" /></template>
@@ -90,7 +89,7 @@ const columns = [
   { title: '操作', dataIndex: 'action', width: 120, fixed: 'right' },
 ]
 const itemColumns = [
-  { title: '行号', dataIndex: 'rowNo', width: 50 }, { title: '物料编码', dataIndex: 'materialNo', width: 130 },
+  { title: '物料编码', dataIndex: 'materialNo', width: 130 },
   { title: '物料名称', dataIndex: 'materialName', width: 150 }, { title: '规格', dataIndex: 'spec', width: 130 },
   { title: '图号', dataIndex: 'drawNo', width: 100 }, { title: '计划数量', dataIndex: 'planQty', width: 80 },
   { title: '实收数量', dataIndex: 'actualQty', width: 80 }, { title: '批号', dataIndex: 'batchNo', width: 130 },

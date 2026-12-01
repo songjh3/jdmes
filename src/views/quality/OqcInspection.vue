@@ -37,17 +37,43 @@
       </a-form>
     </a-modal>
 
-    <!-- 检验报告弹窗 -->
-    <a-modal v-model:open="reportVisible" title="OQC检验报告" @ok="onReportSubmit" :confirm-loading="reportSubmitting">
-      <a-form layout="vertical">
-        <a-form-item label="检验单号"><a-input :value="reportData.checkNo" disabled /></a-form-item>
-        <a-form-item label="物料名称"><a-input :value="reportData.materialName" disabled /></a-form-item>
-        <a-form-item label="物料编码"><a-input :value="reportData.materialNo" disabled /></a-form-item>
-        <a-form-item label="规格型号"><a-input :value="reportData.spec" disabled /></a-form-item>
-        <a-form-item label="数量"><a-input-number :value="reportData.qty" style="width: 100%" disabled /></a-form-item>
-        <a-form-item label="检验结果"><a-select v-model:value="reportData.checkResult" :options="resultOptions" placeholder="请选择检验结果" /></a-form-item>
-        <a-form-item label="检验人"><a-input v-model:value="reportData.checker" placeholder="请输入检验人" /></a-form-item>
-      </a-form>
+    <!-- OQC 检验报告弹窗 -->
+    <a-modal
+      v-model:open="reportVisible"
+      :width="640"
+      :footer="null"
+      :body-style="{ padding: 0 }"
+      @cancel="reportVisible = false"
+    >
+      <template #title>
+        <div class="oqc-header">
+          <span class="oqc-title">OQC 检验报告</span>
+          <span class="oqc-bill">{{ reportData.checkNo }}</span>
+        </div>
+      </template>
+
+      <div class="oqc-section-title">单据信息</div>
+      <div class="oqc-info">
+        <span class="oqc-info-item"><span class="oqc-info-label">工单号</span><span class="oqc-info-value">{{ reportData.workOrder || '-' }}</span></span>
+        <span class="oqc-info-item"><span class="oqc-info-label">物料编码</span><span class="oqc-info-value">{{ reportData.materialNo || '-' }}</span></span>
+        <span class="oqc-info-item"><span class="oqc-info-label">物料名称</span><span class="oqc-info-value">{{ reportData.materialName || '-' }}</span></span>
+        <span class="oqc-info-item"><span class="oqc-info-label">规格型号</span><span class="oqc-info-value">{{ reportData.spec || '-' }}</span></span>
+        <span class="oqc-info-item"><span class="oqc-info-label">数量</span><span class="oqc-info-value">{{ reportData.qty ?? '-' }}</span></span>
+        <span class="oqc-info-item"><span class="oqc-info-label">检验时间</span><span class="oqc-info-value">{{ reportData.checkTime || '-' }}</span></span>
+      </div>
+
+      <div class="oqc-section-title">检验结论</div>
+      <div class="oqc-form">
+        <a-form layout="vertical">
+          <a-form-item label="检验结果"><a-select v-model:value="reportData.checkResult" :options="resultOptions" placeholder="请选择检验结果" /></a-form-item>
+          <a-form-item label="检验人"><a-input v-model:value="reportData.checker" placeholder="请输入检验人" /></a-form-item>
+        </a-form>
+      </div>
+
+      <div class="oqc-footer">
+        <a-button @click="reportVisible = false">取消</a-button>
+        <a-button type="primary" :loading="reportSubmitting" @click="onReportSubmit">保存报告</a-button>
+      </div>
     </a-modal>
   </div>
 </template>
@@ -117,3 +143,21 @@ async function onReportSubmit() {
 
 onRefresh()
 </script>
+
+<style scoped>
+.oqc-header { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding-right: 8px; }
+.oqc-title { font-size: 16px; font-weight: 600; color: #1f2937; }
+.oqc-bill { font-size: 13px; color: #8c8c8c; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+.oqc-section-title { padding: 12px 20px 0; font-size: 13px; font-weight: 600; color: #1f2937; }
+.oqc-section-title::before { content: ''; display: inline-block; width: 3px; height: 12px; background: #1890ff; border-radius: 2px; margin-right: 8px; vertical-align: -1px; }
+
+.oqc-info { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 22px; margin: 10px 20px 4px; padding: 14px 16px; background: #fafafa; border-radius: 6px; }
+.oqc-info-item { display: flex; flex-direction: column; gap: 2px; white-space: nowrap; }
+.oqc-info-label { font-size: 11px; color: #8c8c8c; }
+.oqc-info-value { font-size: 13px; color: #1f2937; font-weight: 500; }
+
+.oqc-form { padding: 8px 20px 4px; }
+
+.oqc-footer { display: flex; justify-content: flex-end; gap: 10px; padding: 12px 20px; border-top: 1px solid #f0f0f0; margin-top: 8px; }
+</style>

@@ -18,7 +18,7 @@
         </template>
       </AppTable>
     </a-card>
-    <a-modal v-model:open="showModal" :title="editId ? '编辑模具分类' : '新增模具分类'" @ok="onSubmit" :confirm-loading="submitting" width="500">
+    <a-modal class="std-modal" v-model:open="showModal" :title="editId ? '编辑模具分类' : '新增模具分类'" @ok="onSubmit" :confirm-loading="submitting" width="500">
       <a-form layout="vertical">
         <a-row :gutter="16">
           <a-col :span="12"><a-form-item label="分类编码"><a-input v-model:value="formData.code" placeholder="如 MC001" /></a-form-item></a-col>

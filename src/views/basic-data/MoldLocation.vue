@@ -22,7 +22,7 @@
         </template>
       </AppTable>
     </a-card>
-    <a-modal v-model:open="showModal" :title="editId ? '编辑模具库位' : '新增模具库位'" @ok="onSubmit" :confirm-loading="submitting" width="500">
+    <a-modal class="std-modal" v-model:open="showModal" :title="editId ? '编辑模具库位' : '新增模具库位'" @ok="onSubmit" :confirm-loading="submitting" width="500">
       <a-form layout="vertical">
         <a-row :gutter="16">
           <a-col :span="12"><a-form-item label="库位编码"><a-input v-model:value="formData.code" placeholder="如 ML001" /></a-form-item></a-col>

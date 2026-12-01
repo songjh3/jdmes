@@ -50,7 +50,6 @@ const mockFetch = () => Promise.resolve({ records: mockData, total: mockData.len
 const { tableData, loading, pagination, onSearch, onRefresh, onPageChange } = useTableData(mockFetch)
 
 const columns = [
-  { title: '序号', dataIndex: 'id', width: 60 },
   { title: '操作人', dataIndex: 'operator', width: 100 },
   { title: '操作模块', dataIndex: 'module', width: 100 },
   { title: '操作类型', dataIndex: 'action', width: 150 },

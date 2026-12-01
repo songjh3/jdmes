@@ -448,3 +448,25 @@ export function completeToolingMaint(id) {
   if (r) { r.status = '已保养'; r.remark = (r.remark || '') + ' ' + now() }
   return done()
 }
+
+/* ========== 员工档案 ========== */
+export function getEmployeeList(params) {
+  let list = [...d.mockEmployeeList]
+  if (params?.empNo) list = list.filter(r => r.empNo.includes(params.empNo))
+  if (params?.name) list = list.filter(r => r.name.includes(params.name))
+  if (params?.team) list = list.filter(r => r.team.includes(params.team))
+  if (params?.status) list = list.filter(r => r.status === params.status)
+  return ok(list)
+}
+export function createEmployee(data) { d.mockEmployeeList.push({ ...data, id: Date.now() }); return done() }
+export function updateEmployee(id, data) { const i = d.mockEmployeeList.findIndex(r => r.id === id); if (i >= 0) Object.assign(d.mockEmployeeList[i], data); return done() }
+export function deleteEmployee(id) { const i = d.mockEmployeeList.findIndex(r => r.id === id); if (i >= 0) d.mockEmployeeList.splice(i, 1); return done() }
+
+/* ========== 库存库龄/呆滞分析 ========== */
+export function getInventoryAgingList(params) {
+  let list = [...d.mockInventoryAgingList]
+  if (params?.materialNo) list = list.filter(r => r.materialNo.includes(params.materialNo))
+  if (params?.materialName) list = list.filter(r => r.materialName.includes(params.materialName))
+  if (params?.status) list = list.filter(r => r.status === params.status)
+  return ok(list)
+}

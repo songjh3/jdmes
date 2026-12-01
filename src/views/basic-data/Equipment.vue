@@ -25,7 +25,7 @@
       </AppTable>
     </a-card>
 
-    <a-modal v-model:open="showModal" :title="editId ? '编辑设备' : '新增设备'" @ok="onSubmit" :confirm-loading="submitting">
+    <a-modal class="std-modal" v-model:open="showModal" :title="editId ? '编辑设备' : '新增设备'" @ok="onSubmit" :confirm-loading="submitting">
       <a-form layout="vertical">
         <a-form-item label="设备编码" :rules="[{ required: true }]"><a-input v-model:value="formData.code" placeholder="请输入设备编码" /></a-form-item>
         <a-form-item label="设备名称" :rules="[{ required: true }]"><a-input v-model:value="formData.name" placeholder="请输入设备名称" /></a-form-item>

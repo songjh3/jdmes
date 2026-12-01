@@ -133,3 +133,22 @@ export function rejectInventory(data) {
   })
   return done()
 }
+
+/* ========== 量具管理 ========== */
+export function getGaugeList(params) {
+  let list = [...d.mockGaugeList]
+  if (params?.code) list = list.filter(r => r.code.includes(params.code))
+  if (params?.name) list = list.filter(r => r.name.includes(params.name))
+  if (params?.status) list = list.filter(r => r.status === params.status)
+  return ok(list)
+}
+export function createGauge(data) { d.mockGaugeList.push({ ...data, id: Date.now() }); return done() }
+export function updateGauge(id, data) { const i = d.mockGaugeList.findIndex(r => r.id === id); if (i >= 0) Object.assign(d.mockGaugeList[i], data); return done() }
+export function deleteGauge(id) { const i = d.mockGaugeList.findIndex(r => r.id === id); if (i >= 0) d.mockGaugeList.splice(i, 1); return done() }
+
+/* ========== SPC 过程分析 ========== */
+export function getSpcDataList(params) {
+  let list = [...d.mockSpcDataList]
+  if (params?.materialNo) list = list.filter(r => r.materialNo.includes(params.materialNo))
+  return ok(list)
+}

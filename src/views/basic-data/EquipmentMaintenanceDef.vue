@@ -26,7 +26,7 @@
       </AppTable>
     </a-card>
 
-    <a-modal v-model:open="showModal" :title="editId ? '编辑定义' : '新增定义'" @ok="onSubmit" :confirm-loading="submitting">
+    <a-modal class="std-modal" v-model:open="showModal" :title="editId ? '编辑定义' : '新增定义'" @ok="onSubmit" :confirm-loading="submitting">
       <a-form layout="vertical">
         <a-form-item label="定义编号"><a-input v-model:value="formData.defNo" placeholder="请输入定义编号" /></a-form-item>
         <a-form-item label="定义名称"><a-input v-model:value="formData.defName" placeholder="请输入定义名称" /></a-form-item>

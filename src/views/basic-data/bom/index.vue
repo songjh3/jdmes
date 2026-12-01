@@ -14,21 +14,27 @@
       </AppTable>
     </a-card>
 
-    <a-modal v-model:open="showModal" :title="editId ? '编辑BOM' : '新增BOM'" @ok="onSubmit" :confirm-loading="submitting" :width="700">
+    <a-modal class="std-modal" v-model:open="showModal" :title="editId ? '编辑BOM' : '新增BOM'" @ok="onSubmit" :confirm-loading="submitting" :width="700">
       <a-form layout="vertical">
+        <div class="std-section-title">基础信息</div>
         <a-form-item label="BOM编号"><a-input v-model:value="formData.bomNo" disabled /></a-form-item>
         <a-form-item label="成品物料" :rules="[{ required: true }]"><a-input v-model:value="formData.productName" placeholder="请输入成品物料名称" /></a-form-item>
         <a-form-item label="物料编码"><a-input v-model:value="formData.productNo" placeholder="请输入成品物料编码" /></a-form-item>
-        <a-divider>子件清单</a-divider>
-        <a-table :data-source="formData.items || []" :columns="itemColumns" row-key="id" :pagination="false" size="small">
-          <template #bodyCell="{ column, index }">
-            <template v-if="column.dataIndex === 'materialNo'"><a-input v-model:value="formData.items[index].materialNo" size="small" /></template>
-            <template v-if="column.dataIndex === 'materialName'"><a-input v-model:value="formData.items[index].materialName" size="small" /></template>
-            <template v-if="column.dataIndex === 'qty'"><a-input-number v-model:value="formData.items[index].qty" size="small" :min="1" style="width: 80px" /></template>
-            <template v-if="column.dataIndex === 'action'"><a-button type="link" danger size="small" @click="formData.items.splice(index, 1)">删除</a-button></template>
-          </template>
-        </a-table>
-        <a-button type="dashed" block @click="formData.items.push({ id: Date.now(), materialNo: '', materialName: '', qty: 1 })" style="margin-top: 8px">+ 添加子件</a-button>
+
+        <div class="std-section-title with-divider">子件清单</div>
+        <div class="std-detail-box">
+          <div class="std-detail-actions">
+            <a-button type="primary" size="small" @click="formData.items.push({ id: Date.now(), materialNo: '', materialName: '', qty: 1 })"><plus-outlined /> 添加子件</a-button>
+          </div>
+          <a-table :data-source="formData.items || []" :columns="itemColumns" row-key="id" :pagination="false" size="small" class="std-detail-table">
+            <template #bodyCell="{ column, index }">
+              <template v-if="column.dataIndex === 'materialNo'"><a-input v-model:value="formData.items[index].materialNo" size="small" /></template>
+              <template v-if="column.dataIndex === 'materialName'"><a-input v-model:value="formData.items[index].materialName" size="small" /></template>
+              <template v-if="column.dataIndex === 'qty'"><a-input-number v-model:value="formData.items[index].qty" size="small" :min="1" style="width: 80px" /></template>
+              <template v-if="column.dataIndex === 'action'"><a-button type="link" danger size="small" @click="formData.items.splice(index, 1)">删除</a-button></template>
+            </template>
+          </a-table>
+        </div>
       </a-form>
     </a-modal>
 
@@ -56,6 +62,7 @@
 <script setup >
 import { ref, reactive } from 'vue'
 import { message } from 'ant-design-vue'
+import { PlusOutlined } from '@ant-design/icons-vue'
 import SearchPanel from '@/components/SearchPanel.vue'
 import AppTable from '@/components/AppTable.vue'
 import { useTableData } from '@/composables/useTableData'

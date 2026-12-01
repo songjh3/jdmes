@@ -22,8 +22,10 @@
             <div class="rank-badge" :class="'rank-' + Math.min(index + 1, 3)">{{ index + 1 }}</div>
           </template>
           <template v-if="column.dataIndex === 'output'">
-            <a-progress :percent="Math.min(record.output / maxOutput * 100, 100)" size="small" :stroke-color="index < 3 ? ['#ff4d4f','#faad14','#1890ff'][index] : '#52c41a'" style="width:120px" />
-            <span style="margin-left:8px;font-weight:600">{{ record.output }}</span>
+            <div class="output-cell">
+              <a-progress :percent="Math.min(record.output / maxOutput * 100, 100)" size="small" :show-info="false" :stroke-color="index < 3 ? ['#ff4d4f','#faad14','#1890ff'][index] : '#52c41a'" />
+              <span class="output-num">{{ record.output }}</span>
+            </div>
           </template>
           <template v-if="column.dataIndex === 'qualityRate'">
             <a-tag :color="record.qualityRate >= 98 ? 'success' : record.qualityRate >= 90 ? 'warning' : 'error'" style="font-size:13px">{{ record.qualityRate }}%</a-tag>
@@ -118,4 +120,8 @@ onMounted(async () => {
 .rank-1 { background: #fff1f0; color: #ff4d4f; }
 .rank-2 { background: #fff7e6; color: #faad14; }
 .rank-3 { background: #e6f7ff; color: #1890ff; }
+
+.output-cell { display: flex; align-items: center; gap: 8px; }
+.output-cell :deep(.ant-progress) { flex: 1; min-width: 0; margin: 0; }
+.output-num { flex: 0 0 auto; min-width: 44px; text-align: right; font-variant-numeric: tabular-nums; font-weight: 500; color: #1f2937; }
 </style>

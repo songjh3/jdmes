@@ -24,7 +24,6 @@
         <table class="report-table">
           <thead>
             <tr>
-              <th style="width:40px">序号</th>
               <th style="min-width:110px">检验项目</th>
               <th style="min-width:120px">检验标准</th>
               <th style="width:90px">检验结论</th>
@@ -34,7 +33,6 @@
           </thead>
           <tbody>
             <tr v-for="(item, idx) in detailData.items" :key="idx">
-              <td style="text-align:center">{{ idx + 1 }}</td>
               <td>{{ item.project }}</td>
               <td style="font-size:12px">{{ item.standard }}</td>
               <td><a-tag :color="item.result === '正常' ? 'success' : 'error'">{{ item.result === '正常' ? 'PASS' : 'NG' }}</a-tag></td>

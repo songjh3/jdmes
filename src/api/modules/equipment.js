@@ -44,10 +44,15 @@ export function createEquipmentCheck(data) {
   }))
   const record = { ...data, items, id: Date.now(), checkNo: `DEC${String(Date.now()).slice(-8)}`, status: '已完成', checkTime: now() }
   d.mockEquipmentCheckList.push(record)
-  // 如果点检异常，更新设备状态为维修中
+  // 如果点检异常，更新设备状态为维修中并自动生成维修工单
   if (data.result === '异常') {
     const equip = d.mockEquipmentList.find(e => e.code === data.equipCode)
     if (equip) equip.status = '维修中'
+    d.mockEquipmentRepairList.unshift({
+      id: Date.now() + Math.random(), repairNo: `WX${String(Date.now()).slice(-8)}`,
+      equipCode: data.equipCode, equipName: data.equipName, faultDesc: data.remark || '点检异常自动生成维修工单',
+      reportBy: '系统', reportTime: now(), priority: '一般', status: '待维修', repairBy: '', repairResult: '', finishTime: '',
+    })
   }
   return done()
 }
@@ -64,10 +69,15 @@ export function getEquipmentPatrolList(params) {
 export function createEquipmentPatrol(data) {
   const record = { ...data, id: Date.now(), patrolNo: `DEP${String(Date.now()).slice(-8)}`, status: '已完成', patrolTime: now() }
   d.mockEquipmentPatrolList.push(record)
-  // 如果巡检异常，更新设备状态为维修中
+  // 如果巡检异常，更新设备状态为维修中并自动生成维修工单
   if (data.result === '异常') {
     const equip = d.mockEquipmentList.find(e => e.code === data.equipCode)
     if (equip) equip.status = '维修中'
+    d.mockEquipmentRepairList.unshift({
+      id: Date.now() + Math.random(), repairNo: `WX${String(Date.now()).slice(-8)}`,
+      equipCode: data.equipCode, equipName: data.equipName, faultDesc: data.remark || '巡检异常自动生成维修工单',
+      reportBy: '系统', reportTime: now(), priority: '一般', status: '待维修', repairBy: '', repairResult: '', finishTime: '',
+    })
   }
   return done()
 }
@@ -105,3 +115,37 @@ export function getSparePartsList(params) {
 export function createSparePart(data) { d.mockSparePartsList.push({ ...data, id: Date.now() }); return done() }
 export function updateSparePart(id, data) { const i = d.mockSparePartsList.findIndex(r => r.id === id); if (i >= 0) Object.assign(d.mockSparePartsList[i], data); return done() }
 export function deleteSparePart(id) { const i = d.mockSparePartsList.findIndex(r => r.id === id); if (i >= 0) d.mockSparePartsList.splice(i, 1); return done() }
+
+/* ========== 设备维修工单 ========== */
+export function getEquipmentRepairList(params) {
+  let list = [...d.mockEquipmentRepairList]
+  if (params?.equipCode) list = list.filter(r => r.equipCode.includes(params.equipCode))
+  if (params?.equipName) list = list.filter(r => r.equipName.includes(params.equipName))
+  if (params?.status) list = list.filter(r => r.status === params.status)
+  return ok(list)
+}
+export function createEquipmentRepair(data) {
+  const record = { ...data, id: Date.now(), repairNo: `WX${String(Date.now()).slice(-8)}`, status: '待维修', reportTime: now() }
+  d.mockEquipmentRepairList.unshift(record)
+  const equip = d.mockEquipmentList.find(e => e.code === data.equipCode)
+  if (equip) equip.status = '维修中'
+  return done()
+}
+export function startEquipmentRepair(id) {
+  const r = d.mockEquipmentRepairList.find(o => o.id === id)
+  if (r) { r.status = '维修中'; r.repairBy = r.repairBy || '维修员' }
+  return done()
+}
+export function completeEquipmentRepair(id, data) {
+  const r = d.mockEquipmentRepairList.find(o => o.id === id)
+  if (r) {
+    r.status = '已完成'
+    r.repairBy = data?.repairBy || r.repairBy || '维修员'
+    r.repairResult = data?.repairResult || ''
+    r.finishTime = now()
+    // 维修完成后设备恢复运行
+    const equip = d.mockEquipmentList.find(e => e.code === r.equipCode)
+    if (equip && equip.status === '维修中') equip.status = '运行中'
+  }
+  return done()
+}

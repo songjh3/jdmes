@@ -380,3 +380,17 @@ export function createReworkOrder(data) {
   })
   return done()
 }
+
+/* ========== 交接班记录 ========== */
+export function getHandoverList(params) {
+  let list = [...d.mockHandoverList]
+  if (params?.workshop) list = list.filter(r => r.workshop.includes(params.workshop))
+  if (params?.shift) list = list.filter(r => r.shift === params.shift)
+  if (params?.team) list = list.filter(r => r.team.includes(params.team))
+  return ok(list)
+}
+export function createHandover(data) {
+  const record = { ...data, id: Date.now(), handoverNo: `HO${String(Date.now()).slice(-8)}`, createTime: now(), status: '已完成' }
+  d.mockHandoverList.unshift(record)
+  return done()
+}

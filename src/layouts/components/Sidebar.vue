@@ -73,6 +73,8 @@ const menuTree = [
       { key: '/basic-data/inspection-standard', label: '检验标准' },
       { key: '/basic-data/sampling-rule', label: '抽样规则' },
       { key: '/basic-data/transport-box', label: '周转箱定义' },
+      { key: '/basic-data/employee', label: '员工档案' },
+      { key: '/basic-data/equipment', label: '设备管理' },
       {
         key: 'equip-config', label: '设备配置',
         children: [
@@ -102,6 +104,9 @@ const menuTree = [
       { key: '/production/pre-process/workshop', label: '车间维护' },
       { key: '/production/pre-process/section', label: '工段维护' },
       { key: '/production/pre-process/team', label: '班组维护' },
+      { key: '/production/pre-process/line', label: '产线维护' },
+      { key: '/production/pre-process/workstation', label: '工位维护' },
+      { key: '/production/pre-process/handover', label: '交接班记录' },
     ],
   },
 
@@ -129,6 +134,8 @@ const menuTree = [
       { key: '/quality/oqc', label: 'OQC检验' },
       { key: '/quality/ncr', label: '不合格品处理' },
       { key: '/quality/rework-order', label: '返工工单' },
+      { key: '/quality/gauge', label: '量具管理' },
+      { key: '/quality/spc', label: 'SPC分析' },
     ],
   },
 
@@ -140,6 +147,7 @@ const menuTree = [
       { key: '/equipment/patrol', label: '设备巡检' },
       { key: '/equipment/maintenance', label: '设备保养' },
       { key: '/equipment/spare-parts', label: '备件管理' },
+      { key: '/equipment/repair', label: '维修工单' },
     ],
   },
 
@@ -147,6 +155,7 @@ const menuTree = [
     key: 'tooling', label: '模具管理', icon: SkinOutlined,
     children: [
       { key: '/tooling', label: '模具台账' },
+      { key: '/tooling/check', label: '模具点检' },
       { key: '/tooling/record', label: '上/下机点检' },
       { key: '/tooling/maintenance', label: '模具保养' },
     ],
@@ -164,6 +173,7 @@ const menuTree = [
       { key: '/inventory/receipt', label: '完工入库' },
       { key: '/inventory/check', label: '库存盘点' },
       { key: '/inventory/transfer', label: '库存调拨' },
+      { key: '/inventory/aging', label: '库龄呆滞分析' },
     ],
   },
 

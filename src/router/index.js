@@ -22,6 +22,9 @@ const routes = [
       { path: 'production/pre-process/workshop', name: 'PreProcessWorkshop', component: () => import('@/views/production/pre-process/workshop/index.vue'), meta: { title: '前工序车间' } },
       { path: 'production/pre-process/section', name: 'PreProcessSection', component: () => import('@/views/production/pre-process/section/index.vue'), meta: { title: '前工序工段' } },
       { path: 'production/pre-process/team', name: 'PreProcessTeam', component: () => import('@/views/production/pre-process/team/index.vue'), meta: { title: '前工序班组' } },
+      { path: 'production/pre-process/line', name: 'PreProcessLine', component: () => import('@/views/production/pre-process/line/index.vue'), meta: { title: '前工序产线' } },
+      { path: 'production/pre-process/workstation', name: 'PreProcessWorkstation', component: () => import('@/views/production/pre-process/workstation/index.vue'), meta: { title: '前工序工位' } },
+      { path: 'production/pre-process/handover', name: 'PreProcessHandover', component: () => import('@/views/production/pre-process/handover/index.vue'), meta: { title: '交接班记录' } },
 
       /* ===== 总装管理 ===== */
       { path: 'production/assembly/plan', name: 'AssemblyPlan', component: () => import('@/views/production/assembly/plan/index.vue'), meta: { title: '总装计划' } },
@@ -46,6 +49,7 @@ const routes = [
       { path: 'inventory/receipt', name: 'InventoryReceipt', component: () => import('@/views/inventory/receipt/index.vue'), meta: { title: '完工入库' } },
       { path: 'inventory/check', name: 'InventoryCheck', component: () => import('@/views/inventory/check/index.vue'), meta: { title: '库存盘点' } },
       { path: 'inventory/transfer', name: 'InventoryTransfer', component: () => import('@/views/inventory/transfer/index.vue'), meta: { title: '库存调拨' } },
+      { path: 'inventory/aging', name: 'InventoryAging', component: () => import('@/views/inventory/aging/index.vue'), meta: { title: '库龄呆滞分析' } },
 
       /* ===== 质量管理 ===== */
       { path: 'quality/incoming', name: 'IncomingInspection', component: () => import('@/views/quality/IncomingInspection.vue'), meta: { title: 'IQC来料检' } },
@@ -53,6 +57,8 @@ const routes = [
       { path: 'quality/ncr', name: 'QualityNcr', component: () => import('@/views/quality/ncr/index.vue'), meta: { title: '不合格品处理' } },
       { path: 'quality/oqc', name: 'QualityOqc', component: () => import('@/views/quality/OqcInspection.vue'), meta: { title: 'OQC检验' } },
       { path: 'quality/rework-order', name: 'ReworkOrder', component: () => import('@/views/quality/rework-order/index.vue'), meta: { title: '返工工单' } },
+      { path: 'quality/gauge', name: 'QualityGauge', component: () => import('@/views/quality/gauge/index.vue'), meta: { title: '量具管理' } },
+      { path: 'quality/spc', name: 'QualitySpc', component: () => import('@/views/quality/spc/index.vue'), meta: { title: 'SPC分析' } },
 
       /* ===== 设备管理 ===== */
       { path: 'equipment/list', name: 'EquipmentList', component: () => import('@/views/equipment/EquipmentList.vue'), meta: { title: '设备台账' } },
@@ -60,6 +66,7 @@ const routes = [
       { path: 'equipment/patrol', name: 'EquipmentPatrol', component: () => import('@/views/equipment/EquipmentPatrol.vue'), meta: { title: '设备巡检' } },
       { path: 'equipment/maintenance', name: 'EquipmentMaintenance', component: () => import('@/views/equipment/EquipmentMaintenance.vue'), meta: { title: '设备保养' } },
       { path: 'equipment/spare-parts', name: 'EquipmentSpareParts', component: () => import('@/views/equipment/spare-parts/index.vue'), meta: { title: '备件管理' } },
+      { path: 'equipment/repair', name: 'EquipmentRepair', component: () => import('@/views/equipment/repair/index.vue'), meta: { title: '设备维修工单' } },
 
       /* ===== 基础数据 ===== */
 	  { path: 'basic-data/material-category', name: 'BasicDataMaterialCategory', component: () => import('@/views/basic-data/MaterialCategory.vue'), meta: { title: '物料分类' } },
@@ -75,6 +82,7 @@ const routes = [
       { path: 'basic-data/mold-check-maint-item', name: 'MoldCheckMaintItem', component: () => import('@/views/basic-data/MoldCheckMaintItem.vue'), meta: { title: '上下模点检保养项' } },
       { path: 'basic-data/mold-cycle-maint-def', name: 'MoldCycleMaintDef', component: () => import('@/views/basic-data/MoldCycleMaintDef.vue'), meta: { title: '模具周期保养定义' } },
 	  { path: 'basic-data/transport-box', name: 'BasicDataTransportBox', component: () => import('@/views/basic-data/TransportBox.vue'), meta: { title: '周转箱定义' } },
+	  { path: 'basic-data/employee', name: 'BasicDataEmployee', component: () => import('@/views/basic-data/Employee.vue'), meta: { title: '员工档案' } },
       { path: 'basic-data/mold-category', name: 'MoldCategory', component: () => import('@/views/basic-data/MoldCategory.vue'), meta: { title: '模具分类' } },
 	  { path: 'basic-data/mold-location', name: 'MoldLocation', component: () => import('@/views/basic-data/MoldLocation.vue'), meta: { title: '模具库位' } },
 	  { path: 'basic-data/print-template', name: 'PrintTemplate', component: () => import('@/views/basic-data/print-template/index.vue'), meta: { title: '打印模板' } },

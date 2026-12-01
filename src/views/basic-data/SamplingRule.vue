@@ -19,7 +19,7 @@
         </template>
       </AppTable>
     </a-card>
-    <a-modal v-model:open="showModal" :title="editId ? '编辑抽样规则' : '新增抽样规则'" @ok="onSubmit" :confirm-loading="submitting" width="500">
+    <a-modal class="std-modal" v-model:open="showModal" :title="editId ? '编辑抽样规则' : '新增抽样规则'" @ok="onSubmit" :confirm-loading="submitting" width="500">
       <a-form layout="vertical">
         <a-row :gutter="16">
           <a-col :span="12"><a-form-item label="规则编号"><a-input v-model:value="formData.ruleNo" disabled /></a-form-item></a-col>

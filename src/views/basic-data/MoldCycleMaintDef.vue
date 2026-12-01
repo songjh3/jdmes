@@ -21,7 +21,7 @@
         </template>
       </AppTable>
     </a-card>
-    <a-modal v-model:open="showModal" :title="editId ? '编辑保养定义' : '新增保养定义'" @ok="onSubmit" :confirm-loading="submitting" width="550">
+    <a-modal class="std-modal" v-model:open="showModal" :title="editId ? '编辑保养定义' : '新增保养定义'" @ok="onSubmit" :confirm-loading="submitting" width="550">
       <a-form layout="vertical">
         <a-row :gutter="16">
           <a-col :span="12"><a-form-item label="定义编号"><a-input v-model:value="formData.defNo" disabled /></a-form-item></a-col>
